@@ -36,6 +36,8 @@
   ~1y-leaf vs ~10y-CA expiry trap, `certs check-expiration` / `certs renew`.
 - 📖 [`notes-rbac-auth-can-i.md`](notes-rbac-auth-can-i.md) — **verify RBAC** with
   `kubectl auth can-i` / `--list` / `--as` impersonation (lab-verified).
+- 📖 [`notes-users-and-certificates.md`](notes-users-and-certificates.md) — why Kubernetes has
+  no user registry, what `certificate approve` does, how to see issued certs.
 - 🧪 [`labs/00-first-cluster-bringup.md`](labs/00-first-cluster-bringup.md) — stand up
   the control plane by hand (kubeadm init → kubeconfig → CNI → Ready).
 - 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) — configure a bare
