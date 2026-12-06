@@ -326,6 +326,96 @@ Taints and affinity solve **opposite directions** and are often used **together*
 
 ---
 
+## 5b. Dedicated node: taint + nodeSelector, and the newer way (node affinity)
+
+Goal: `db` pods run **only** on `worker2`, and nothing else runs there.
+Two pieces are always needed, one per direction:
+
+```
+   STEP 1 (node side)                       STEP 2 (node side)
+   kubectl taint nodes worker2 \            kubectl label nodes worker2 disktype=ssd
+     dedicated=db:NoSchedule                (a label for the pod to target)
+     (keep everyone else OFF)
+
+                       ┌──────────────── worker2 ───────────────┐
+                       │  taint : dedicated=db:NoSchedule        │
+                       │  label : disktype=ssd                   │
+                       └─────────────────────────────────────────┘
+                          ▲                         ▲
+          REPEL check     │                         │   ATTRACT check
+   (does pod tolerate?)   │                         │   (does pod want this label?)
+                          │                         │
+   ┌──────────────────────┴─────────────────────────┴───────────────────┐
+   │ db pod                                                              │
+   │   tolerations: dedicated=db:NoSchedule   ← "I may enter"            │
+   │   nodeSelector: disktype=ssd   (OLD)     ← "I must go to ssd nodes" │
+   │      or                                                             │
+   │   nodeAffinity required ... In [ssd] (NEW)                          │
+   └─────────────────────────────────────────────────────────────────────┘
+
+   Result per pod and node:
+   ┌──────────────────────┬─────────────────────┬──────────────────────────┐
+   │ pod                  │ worker2 (taint+ssd) │ worker1 (no taint, hdd)  │
+   ├──────────────────────┼─────────────────────┼──────────────────────────┤
+   │ plain nginx          │ ✘ untolerated taint │ ✔ lands here             │
+   │ toleration only      │ ✔ allowed           │ ✔ allowed (may land here!)│
+   │ nodeSelector only    │ ✘ untolerated taint │ ✘ label mismatch → Pending│
+   │ toleration + selector│ ✔ ONLY option       │ ✘ label mismatch          │
+   └──────────────────────┴─────────────────────┴──────────────────────────┘
+   Only the last row gives "only db, only on worker2".
+```
+
+**Old way — `nodeSelector` (exact label match, AND only):**
+```yaml
+spec:
+  tolerations:
+  - { key: dedicated, operator: Equal, value: db, effect: NoSchedule }
+  nodeSelector:
+    disktype: ssd
+```
+
+**Newer way — node affinity (same result, richer grammar):**
+```yaml
+spec:
+  tolerations:
+  - { key: dedicated, operator: Equal, value: db, effect: NoSchedule }
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - { key: disktype, operator: In, values: [ssd, nvme] }
+```
+
+```
+   What node affinity adds over nodeSelector:
+   nodeSelector              nodeAffinity
+   ─────────────────────     ──────────────────────────────────────────────
+   key = value only     →    In, NotIn, Exists, DoesNotExist, Gt, Lt
+   AND of labels only   →    several nodeSelectorTerms = OR
+   hard only            →    required (hard) + preferred (soft, weighted)
+```
+
+- nodeSelector is **not deprecated**. It still works and is the fastest to type on
+  the exam. Use affinity when the task needs OR, NotIn, or "prefer".
+- If a pod sets both, the node must satisfy **both**.
+- The toleration is still required in both versions. Affinity does not bypass a taint.
+
+Exam speed: generate the pod, then add the fields.
+```bash
+kubectl taint nodes worker2 dedicated=db:NoSchedule
+kubectl label nodes worker2 disktype=ssd
+kubectl run db --image=nginx --dry-run=client -o yaml > db.yaml   # add tolerations + selector/affinity
+kubectl apply -f db.yaml && kubectl get pod db -o wide            # NODE = worker2
+# cleanup
+kubectl delete pod db; kubectl taint nodes worker2 dedicated=db:NoSchedule-; kubectl label nodes worker2 disktype-
+```
+
+> 🚀 Beyond exam: Kubernetes v1.35 added **numeric toleration operators** (`Gt`/`Lt`
+> on tolerations) as **Alpha**. Not exam material.
+
+---
+
 ## 6. Troubleshooting flow (exam-speed)
 
 Pod stuck `Pending`? Always start with the events:
