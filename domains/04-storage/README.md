@@ -8,6 +8,16 @@
 - [ ] Configure volume types, access modes, and reclaim policies
 - [ ] Manage persistent volumes and persistent volume claims
 
+## Objective → docs
+
+Where each official objective is covered. § = section number inside the note.
+
+| Objective | Covered in |
+|-----------|------------|
+| Implement storage classes and dynamic volume provisioning | [`notes-storage.md`](notes-storage.md) §1, §5 |
+| Configure volume types, access modes, and reclaim policies | [`notes-storage.md`](notes-storage.md) §2, §3 |
+| Manage persistent volumes and persistent volume claims | [`notes-storage.md`](notes-storage.md) §0, §1, §4, §6 |
+
 ## Study material here
 
 - 📖 [`notes-storage.md`](notes-storage.md) — the PV/PVC supply-and-demand split,
