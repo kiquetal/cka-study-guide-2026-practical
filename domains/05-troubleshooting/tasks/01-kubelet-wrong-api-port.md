@@ -87,6 +87,29 @@ sudo systemctl restart kubelet
 - `--bootstrap-kubeconfig` is only used for the first join (TLS bootstrap). After
   that the kubelet uses `--kubeconfig`.
 
+## Reference — find the real API server address and port
+
+```bash
+# on cp: what the API server is configured with
+sudo grep -E 'secure-port|advertise-address' /etc/kubernetes/manifests/kube-apiserver.yaml
+#   - --advertise-address=192.168.56.10
+#   - --secure-port=6443
+
+# on cp: what is actually listening
+sudo ss -ltnp | grep kube-apiserver
+#   LISTEN ... *:6443 ... users:(("kube-apiserver",...))
+
+# on cp: the address a working kubeconfig uses
+kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'; echo
+#   https://192.168.56.10:6443
+
+# on any node: the address this node's kubelet uses
+sudo grep server /etc/kubernetes/kubelet.conf
+
+# on a worker: test a port directly (any reply = API server is there)
+curl -k https://192.168.56.10:6443/healthz
+```
+
 See also: [`../notes-troubleshooting.md`](../notes-troubleshooting.md) §1 ·
 [`../../01-cluster-architecture/notes-kubelet-systemd-journald.md`](../../01-cluster-architecture/notes-kubelet-systemd-journald.md) ·
 [`../../../environment/notes-libvirt-nat-and-node-ips.md`](../../../environment/notes-libvirt-nat-and-node-ips.md).
