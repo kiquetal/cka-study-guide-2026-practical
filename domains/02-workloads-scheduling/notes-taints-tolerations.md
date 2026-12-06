@@ -296,6 +296,108 @@ spec:
 > - `required` → a list of **terms directly** (`labelSelector` + `topologyKey`).
 > - `preferred` → a list of **{weight, podAffinityTerm}**, with the term nested.
 
+### 4c. `topologyKey` — what "together" means
+
+Inter-pod affinity never compares pods directly. It compares the **value of a node
+label** (the `topologyKey`) between the node that runs the matching pod and the
+candidate node. Same value = same "domain".
+
+```
+   nodes and their labels:
+   ┌──── worker1 ────┐  ┌──── worker2 ────┐  ┌──── worker3 ────┐
+   │ hostname=worker1│  │ hostname=worker2│  │ hostname=worker3│
+   │ zone=a          │  │ zone=a          │  │ zone=b          │
+   │   [cache]       │  │                 │  │                 │
+   └─────────────────┘  └─────────────────┘  └─────────────────┘
+
+   web has podAffinity to app=cache. Where may web go?
+
+   topologyKey: kubernetes.io/hostname     → domain = one node
+       worker1 ✔   worker2 ✘   worker3 ✘     (only the node WITH cache)
+
+   topologyKey: topology.kubernetes.io/zone → domain = all nodes in zone a
+       worker1 ✔   worker2 ✔   worker3 ✘     (same zone as cache is enough)
+```
+
+- `hostname` = "same node". `zone` = "same zone, any node in it".
+- `topologyKey` is mandatory and can't be empty.
+- Every node needs that label. A node missing the `topologyKey` label never
+  satisfies the term. The kubelet sets `kubernetes.io/hostname` on every node; zone
+  labels come from the cloud provider, so on the kubeadm lab you add them yourself
+  (`kubectl label node worker1 topology.kubernetes.io/zone=a`).
+
+### 4d. Which pods count — namespaces
+
+The `labelSelector` only looks at pods in the **same namespace** as the pod being
+scheduled, unless you widen it:
+
+```yaml
+      - labelSelector:
+          matchLabels: { app: cache }
+        namespaces: ["backend"]          # explicit list of namespaces
+        # or: namespaceSelector: {}      # {} = all namespaces
+        topologyKey: kubernetes.io/hostname
+```
+
+Classic exam trap: the `cache` pod lives in another namespace, so `web` with
+required affinity stays `Pending` even though a cache pod is running.
+
+### 4e. Rules worth knowing
+
+- **Required anti-affinity works in both directions.** The scheduler won't place a
+  new pod next to an existing pod whose own required anti-affinity forbids it.
+- **The first pod of a self-affinity group still schedules.** If a pod has required
+  affinity to its own label (e.g. `app=web` → `app=web`) and none exist yet, the
+  scheduler allows it, otherwise the first replica could never start.
+- **`IgnoredDuringExecution` applies here too.** If the matching pod moves or dies
+  later, already-running pods stay where they are.
+- **Cost.** The Kubernetes docs warn that inter-pod affinity takes a lot of
+  scheduler work and don't recommend it in clusters larger than several hundred
+  nodes. For simple even spreading, `topologySpreadConstraints` is the lighter tool.
+
+### 4f. Hands-on — see required anti-affinity leave a pod Pending  _(run on: cp)_
+
+On this lab, `cp` keeps its control-plane taint, so only `worker1` and `worker2`
+take pods. Three replicas with required "one per node" anti-affinity → one pod
+can't fit.
+
+```bash
+kubectl create deploy web --image=nginx --replicas=3 --dry-run=client -o yaml > web.yaml
+```
+
+Add under `spec.template.spec`:
+
+```yaml
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels: { app: web }       # kubectl create deploy sets app=web
+            topologyKey: kubernetes.io/hostname
+```
+
+```bash
+kubectl apply -f web.yaml
+kubectl get pods -l app=web -o wide       # 2 Running (one per worker), 1 Pending
+kubectl describe pod <pending-pod> | grep -A5 Events
+#   FailedScheduling ... didn't match pod anti-affinity rules ...
+```
+
+Now change `required...` to the `preferred...` shape (section 4b) and re-apply:
+the third pod schedules onto a worker that already has one.
+
+Then co-location with **podAffinity**:
+
+```bash
+kubectl run cache --image=redis --labels=app=cache
+kubectl run client --image=nginx --dry-run=client -o yaml > client.yaml
+# add spec.affinity.podAffinity.required... matching app=cache, topologyKey hostname
+kubectl apply -f client.yaml
+kubectl get pods cache client -o wide     # same NODE column
+```
+
+Cleanup: `kubectl delete deploy web; kubectl delete pod cache client`.
+
 ---
 
 ## 5. Putting it together — the classic GPU example
@@ -443,6 +545,10 @@ Decode the message:
                                        fix the NODE (CNI/kubelet); taint auto-clears.
  "didn't match Pod's node affinity  → no node has the required labels. Fix labels
   /selector"                           or relax the affinity/nodeSelector.
+ "didn't match pod affinity rules"  → no node in the topologyKey domain runs a
+                                       matching pod. Check labels, NAMESPACE, topologyKey.
+ "didn't match pod anti-affinity    → every eligible domain already has a matching
+  rules"                               pod. Add nodes or switch to preferred.
  "Insufficient cpu/memory"          → not a constraint bug; no node has room.
  "node(s) had volume node affinity  → PV is pinned to a zone the pod can't reach.
   conflict"
@@ -507,6 +613,18 @@ Give two ways to get it scheduled.**
 - `podAntiAffinity` → `requiredDuringSchedulingIgnoredDuringExecution` →
   `labelSelector` matching `app: web` → `topologyKey: kubernetes.io/hostname`
   (hostname = "same node").
+
+**Q5b. `web` has required podAffinity to `app=cache`. A cache pod is Running, yet
+`web` is Pending. Two likely causes?**
+- The cache pod is in a **different namespace** (the selector only sees the pod's own
+  namespace unless you set `namespaces` / `namespaceSelector`).
+- The `topologyKey` label is **missing** from the nodes, or the key is wrong
+  (e.g. `zone` instead of `topology.kubernetes.io/zone`).
+
+**Q5c. Same rule, `topologyKey: kubernetes.io/hostname` vs
+`topology.kubernetes.io/zone` — difference?**
+- hostname → must be on the **same node** as a cache pod.
+- zone → any node in the **same zone** as a cache pod.
 
 ### Hands-on (run on the live `cp` cluster)
 
