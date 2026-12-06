@@ -90,7 +90,7 @@ Find the exam objective, click the file. Ordered by exam weight. Each domain's R
 
 | Objective | Go to |
 |-----------|-------|
-| Troubleshoot clusters and nodes | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §1 · [`01-cluster-architecture/notes-kubelet-systemd-journald.md`](domains/01-cluster-architecture/notes-kubelet-systemd-journald.md) · real case: [`environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md`](environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md) §9 (swap) |
+| Troubleshoot clusters and nodes | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §1 · [`01-cluster-architecture/notes-kubelet-systemd-journald.md`](domains/01-cluster-architecture/notes-kubelet-systemd-journald.md) · real case: [`environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md`](environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md) §9 (swap) · 🧪 [`tasks/01-kubelet-wrong-api-port.md`](domains/05-troubleshooting/tasks/01-kubelet-wrong-api-port.md) |
 | Troubleshoot cluster components | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §2, §5 · [`01-cluster-architecture/notes-interacting-with-control-plane.md`](domains/01-cluster-architecture/notes-interacting-with-control-plane.md) · [`01-cluster-architecture/notes-kubeadm-certificates.md`](domains/01-cluster-architecture/notes-kubeadm-certificates.md) |
 | Monitor cluster and application resource usage | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §6 |
 | Manage and evaluate container output streams | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §3, §5 |

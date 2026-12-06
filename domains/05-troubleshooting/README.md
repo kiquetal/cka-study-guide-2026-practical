@@ -16,7 +16,7 @@ Where each official objective is covered. § = section number inside the note.
 
 | Objective | Covered in |
 |-----------|------------|
-| Troubleshoot clusters and nodes | [`notes-troubleshooting.md`](notes-troubleshooting.md) §1 · [`../01-cluster-architecture/notes-kubelet-systemd-journald.md`](../01-cluster-architecture/notes-kubelet-systemd-journald.md) · real case: [`../../environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md`](../../environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md) §9 (swap) |
+| Troubleshoot clusters and nodes | [`notes-troubleshooting.md`](notes-troubleshooting.md) §1 · [`../01-cluster-architecture/notes-kubelet-systemd-journald.md`](../01-cluster-architecture/notes-kubelet-systemd-journald.md) · real case: [`../../environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md`](../../environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md) §9 (swap) · 🧪 [`tasks/01-kubelet-wrong-api-port.md`](tasks/01-kubelet-wrong-api-port.md) |
 | Troubleshoot cluster components | [`notes-troubleshooting.md`](notes-troubleshooting.md) §2, §5 · [`../01-cluster-architecture/notes-interacting-with-control-plane.md`](../01-cluster-architecture/notes-interacting-with-control-plane.md) · [`../01-cluster-architecture/notes-kubeadm-certificates.md`](../01-cluster-architecture/notes-kubeadm-certificates.md) |
 | Monitor cluster and application resource usage | [`notes-troubleshooting.md`](notes-troubleshooting.md) §6 |
 | Manage and evaluate container output streams | [`notes-troubleshooting.md`](notes-troubleshooting.md) §3, §5 |

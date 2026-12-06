@@ -105,6 +105,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | etcd backup/restore, RBAC, upgrades | `domains/01-cluster-architecture/notes-cluster-architecture.md` |
 | cert expired / kubeadm PKI / renew certs | `domains/01-cluster-architecture/notes-kubeadm-certificates.md` |
 | check if a user/SA can do X (RBAC) | `domains/01-cluster-architecture/notes-rbac-auth-can-i.md` |
+| node NotReady, kubelet running but can't reach API | `domains/05-troubleshooting/tasks/01-kubelet-wrong-api-port.md` |
 | place pods with/away from other pods (inter-pod affinity, topologyKey) | `domains/02-workloads-scheduling/notes-taints-tolerations.md` §4 |
 | why users have no object / which certs were issued | `domains/01-cluster-architecture/notes-users-and-certificates.md` |
 | create a user certificate / CSR and connect as them | `domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md` |
