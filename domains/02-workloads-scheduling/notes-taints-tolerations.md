@@ -329,6 +329,18 @@ Taints and affinity solve **opposite directions** and are often used **together*
 ## 5b. Dedicated node: taint + nodeSelector, and the newer way (node affinity)
 
 Goal: `db` pods run **only** on `worker2`, and nothing else runs there.
+
+**Quick overview — the three pieces:**
+```
+   TAINT          lives on the NODE   → pushes pods away
+   TOLERATION     lives on the POD    → lets the pod ignore that taint
+   NODESELECTOR   lives on the POD    → pod only accepts nodes with this label
+```
+
+A toleration lets a pod in but doesn't send it there. A nodeSelector sends the pod
+to a labelled node but can't get it past a taint. You need both to make a pod land
+only on that node.
+
 Two pieces are always needed, one per direction:
 
 ```
