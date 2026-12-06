@@ -14,6 +14,19 @@
 > **Note (2025 overhaul):** the **Gateway API** is now an explicit competency
 > alongside Ingress. Know the `GatewayClass → Gateway → HTTPRoute` split.
 
+## Objective → docs
+
+Where each official objective is covered. § = section number inside the note.
+
+| Objective | Covered in |
+|-----------|------------|
+| Understand connectivity between Pods | [`notes-services-networking.md`](notes-services-networking.md) §0 · [`../../environment/notes-libvirt-nat-and-node-ips.md`](../../environment/notes-libvirt-nat-and-node-ips.md) (pod/service CIDRs) |
+| Define and enforce Network Policies | [`notes-services-networking.md`](notes-services-networking.md) §3 |
+| Use ClusterIP, NodePort, LoadBalancer service types and endpoints | [`notes-services-networking.md`](notes-services-networking.md) §0, §1 |
+| Use the Gateway API to manage Ingress traffic | [`notes-services-networking.md`](notes-services-networking.md) §2 |
+| Know how to use Ingress controllers and Ingress resources | [`notes-services-networking.md`](notes-services-networking.md) §2 |
+| Understand and use CoreDNS | [`notes-services-networking.md`](notes-services-networking.md) §4 |
+
 ## Study material here
 
 - 📖 [`notes-services-networking.md`](notes-services-networking.md) — why Services
