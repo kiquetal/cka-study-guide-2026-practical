@@ -24,6 +24,8 @@ Where each official objective is covered. § = section number inside the note.
 
 ## Study material here
 
+- 📋 [`tasks/BACKLOG.md`](tasks/BACKLOG.md) — every break/fix problem to practice, with status.
+  Solved ones become task files in [`tasks/`](tasks/).
 - 📖 [`notes-troubleshooting.md`](notes-troubleshooting.md) — triage order, node
   NotReady, control-plane static-pod recovery, pod STATUS decode, service
   endpoints, `crictl`, resource exhaustion.
