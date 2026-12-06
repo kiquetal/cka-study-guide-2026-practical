@@ -128,7 +128,7 @@ Find the exam objective, click the file. Ordered by exam weight. Each domain's R
 | Use ConfigMaps and Secrets to configure applications | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §3 |
 | Configure workload autoscaling | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §1 (HPA, scale-to-zero), §7 |
 | Understand the primitives used to create robust, self-healing application deployments | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §0 (controllers), §5 (probes) |
-| Configure Pod admission and scheduling (limits, node affinity, etc.) | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §4 (requests/limits) · [`notes-taints-tolerations.md`](domains/02-workloads-scheduling/notes-taints-tolerations.md) (taints, nodeSelector, node/pod affinity; §5b dedicated node) |
+| Configure Pod admission and scheduling (limits, node affinity, etc.) | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §4 (requests/limits) · [`notes-taints-tolerations.md`](domains/02-workloads-scheduling/notes-taints-tolerations.md) (taints, nodeSelector, node affinity; §4 inter-pod affinity; §5b dedicated node) |
 
 ### Domain 04 — Storage (10%) · [folder](domains/04-storage/)
 
