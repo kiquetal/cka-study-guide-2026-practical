@@ -158,7 +158,7 @@ Take notes freely in [`course-notes/`](course-notes/) as you watch/read.
 |---------|--------------|--------|
 | [`course-notes/`](course-notes/) | Free-form notes + a questions queue for Kiro | ✅ Ready |
 | [`environment/`](environment/) | Isolated lab setup: kubeadm VMs + kind | ✅ Ready |
-| [`roadmap/`](roadmap/2027-study-plan.md) | Phased timeline to the 2027 exam | 🕓 Later |
+| [`roadmap/`](roadmap/2027-study-plan.md) | Phased timeline to the 2027 exam, with status | ✅ Ready |
 | [`domains/`](domains/) | 🎯 Per-domain notes + hands-on labs | 🕓 Later |
 | [`exam-prep/`](exam-prep/) | 🎯 Logistics, global cheatsheet, mock-exam tracker | 🕓 Later |
 | [`beyond-exam/istio-ambient/`](beyond-exam/istio-ambient/) | 🚀 Istio Ambient mesh (real-world) | 🕓 Later |
