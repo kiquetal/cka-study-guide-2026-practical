@@ -278,5 +278,41 @@ vagrant ssh cp -c 'kubectl get nodes -o wide'
 
 ---
 
+## 9. After a VM reboot: kubelet crash-loops, `kubectl` says `connection refused`
+
+**Symptom** — all VMs are `running`, but `kubectl` fails with
+`dial tcp 192.168.56.10:6443: connect: connection refused`. On the node,
+`systemctl is-active kubelet` shows `activating` (restart loop) and:
+
+```
+journalctl -u kubelet:
+  failed to run Kubelet: running with swap on is not supported,
+  please disable swap or set --fail-swap-on flag to false
+```
+
+**Root cause** — `common.sh` ran `swapoff -a`, which only lasts until reboot. Its
+`sed -i '/ swap / s/^/#/' /etc/fstab` never matched: Ubuntu's `/etc/fstab` separates
+fields with **tabs**, and the pattern needed literal spaces. So `/swap.img` came back
+on every boot. No kubelet means nobody starts the apiserver static pod, so port 6443
+refuses connections.
+
+**Fix (per node)**:
+
+```bash
+sudo swapoff -a
+sudo sed -ri '/\sswap\s/ s/^([^#])/#\1/' /etc/fstab
+grep swap /etc/fstab          # line must start with '#'
+sudo systemctl restart kubelet
+```
+
+`common.sh` now uses the `\s` pattern, so freshly built nodes are not affected. Nodes
+built before the fix need the manual commands above.
+
+> Same diagnosis path as the exam: `kubectl` dead → `systemctl status kubelet` →
+> `journalctl -u kubelet`. See
+> [`notes-kubelet-systemd-journald.md`](../../domains/01-cluster-architecture/notes-kubelet-systemd-journald.md).
+
+---
+
 Back to [vagrant-kubeadm README](README.md) · [environment overview](../README.md)
 · [repo index](../../README.md).

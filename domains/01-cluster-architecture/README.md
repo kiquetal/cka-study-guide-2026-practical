@@ -41,6 +41,8 @@
 - 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) — configure a bare
   Ubuntu worker node by hand (swap, kernel modules, sysctls, containerd, kube
   packages) and join it with `kubeadm join`. The exam/real-world node-prep skill.
+- 🧪 [`labs/01-user-csr-and-kubeconfig.md`](labs/01-user-csr-and-kubeconfig.md) — create a
+  user via the CSR API, build a kubeconfig for them, connect, then grant RBAC and verify.
 - 🧪 Planned labs: RBAC, etcd backup & restore, `kubeadm upgrade`, Helm/Kustomize,
   a CRD + operator install.
 

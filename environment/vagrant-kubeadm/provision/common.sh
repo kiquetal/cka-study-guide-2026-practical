@@ -25,7 +25,7 @@ EOF
 
 echo "[common] Disabling swap (kubelet requires it off)"
 swapoff -a
-sed -i '/ swap / s/^/#/' /etc/fstab || true
+sed -ri '/\sswap\s/ s/^([^#])/#\1/' /etc/fstab   # fstab uses TABs, so match \s (not literal spaces)
 
 echo "[common] Loading kernel modules for container networking"
 cat <<'EOF' >/etc/modules-load.d/k8s.conf
