@@ -17,6 +17,21 @@
 > CRDs/Operators were added/emphasized in the 2025 curriculum. etcd
 > backup/restore remains a high-value exam task under cluster lifecycle.
 
+## Objective → docs
+
+Where each official objective is covered. § = section number inside the note.
+
+| Objective | Covered in |
+|-----------|------------|
+| Manage role based access control (RBAC) | [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §2 · [`notes-rbac-auth-can-i.md`](notes-rbac-auth-can-i.md) · [`notes-users-and-certificates.md`](notes-users-and-certificates.md) · 🧪 [`labs/01-user-csr-and-kubeconfig.md`](labs/01-user-csr-and-kubeconfig.md) |
+| Prepare underlying infrastructure for installing a Kubernetes cluster | 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) · [`notes-kubelet-systemd-journald.md`](notes-kubelet-systemd-journald.md) · [`../../environment/notes-libvirt-nat-and-node-ips.md`](../../environment/notes-libvirt-nat-and-node-ips.md) |
+| Create and manage Kubernetes clusters using kubeadm | [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §1, §5 · [`notes-cluster-architecture-diagram.md`](notes-cluster-architecture-diagram.md) · [`notes-interacting-with-control-plane.md`](notes-interacting-with-control-plane.md) · [`notes-kubeadm-certificates.md`](notes-kubeadm-certificates.md) · 🧪 [`labs/00-first-cluster-bringup.md`](labs/00-first-cluster-bringup.md) · 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) |
+| Manage the lifecycle of Kubernetes clusters (upgrades, etc.) | [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §3 (etcd backup/restore), §4 (upgrade), §7 (v1.37) · [`notes-kubeadm-certificates.md`](notes-kubeadm-certificates.md) (cert renewal) · [`notes-interacting-with-control-plane.md`](notes-interacting-with-control-plane.md) (etcdctl) |
+| Implement and configure a highly-available control plane | _no notes yet_ |
+| Use Helm and Kustomize to install cluster components | _no notes yet_ |
+| Understand extension interfaces (CNI, CSI, CRI, etc.) | partial: [`notes-cluster-architecture-diagram.md`](notes-cluster-architecture-diagram.md) (CNI, runtime) · 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) (CNI via DaemonSet, containerd/CRI) |
+| Understand CRDs, install and configure operators | _no notes yet_ |
+
 ## Study material here
 
 - 📖 [`notes-cluster-architecture.md`](notes-cluster-architecture.md) — control-plane
