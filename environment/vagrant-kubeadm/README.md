@@ -101,6 +101,35 @@ vagrant destroy -f && vagrant up --provider=libvirt
   sg libvirt -c "vagrant up --provider=libvirt"
   ```
 
+  **Why `sg libvirt` is needed** — groups are fixed when you log in:
+
+  ```
+   1. You log in to Pop!_OS        session groups = [kiquetal, sudo, ...]
+                                                     (no libvirt yet)
+   2. sudo usermod -aG libvirt $USER
+                                   /etc/group now lists you in libvirt
+                                   BUT the running session is NOT updated
+                                   (Linux reads your groups only at login)
+
+   3a. plain vagrant               3b. sg libvirt -c "vagrant ..."
+       ─────────────────               ─────────────────────────────
+       you ──▶ vagrant                 you ──▶ sg ──▶ vagrant
+                 │                             (adds libvirt for
+                 ▼                              this ONE command)
+       /var/run/libvirt/libvirt-sock             │
+       owner root, group libvirt                 ▼
+                 │                     /var/run/libvirt/libvirt-sock
+                 ▼                               │
+       ✘ Permission denied                       ▼
+         (session lacks libvirt)       ✔ allowed → libvirt starts the VMs
+
+   4. Log out + log back in        session groups = [..., libvirt]
+                                   → plain `vagrant` works; sg no longer needed
+  ```
+
+  Check your current session: `id -nG`. If `libvirt` is listed, drop the `sg`.
+  `newgrp libvirt` gives one shell with the group, without logging out.
+
 - **Tight on RAM?** Bring up a subset instead of all three nodes (cp + one worker
   ≈ 3 GB with the trimmed sizing in the Vagrantfile):
 
