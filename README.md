@@ -7,7 +7,7 @@ engineering depth.
 
 > **Legend:** 🎯 = exam scope &nbsp;|&nbsp; 🚀 = beyond exam / real-world
 
-> 🔎 **Looking for a specific doc?** See [`INDEX.md`](INDEX.md) — a flat, fast-lookup
+> 🔎 **Studying an exam objective?** Use the [study map](#study-map-domain--objective--file-) below. **Looking for a specific doc?** See [`INDEX.md`](INDEX.md) — a flat, fast-lookup
 > list of everything in the repo, plus a "topic → doc" map.
 
 ---
@@ -79,6 +79,64 @@ these sections get built out.
 | 03 | Services & Networking (incl. Gateway API) | **20%** | [`domains/03-services-networking/`](domains/03-services-networking/) |
 | 02 | Workloads & Scheduling | **15%** | [`domains/02-workloads-scheduling/`](domains/02-workloads-scheduling/) |
 | 04 | Storage | **10%** | [`domains/04-storage/`](domains/04-storage/) |
+
+## Study map: domain → objective → file 🎯
+
+Find the exam objective, click the file. Ordered by exam weight. Each domain's README has the same table.
+
+> Legend: 📖 note · 🧪 lab · § = section inside the note · _no notes yet_ = gap to fill.
+
+### Domain 05 — Troubleshooting (30%) · [folder](domains/05-troubleshooting/)
+
+| Objective | Go to |
+|-----------|-------|
+| Troubleshoot clusters and nodes | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §1 · [`01-cluster-architecture/notes-kubelet-systemd-journald.md`](domains/01-cluster-architecture/notes-kubelet-systemd-journald.md) · real case: [`environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md`](environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md) §9 (swap) |
+| Troubleshoot cluster components | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §2, §5 · [`01-cluster-architecture/notes-interacting-with-control-plane.md`](domains/01-cluster-architecture/notes-interacting-with-control-plane.md) · [`01-cluster-architecture/notes-kubeadm-certificates.md`](domains/01-cluster-architecture/notes-kubeadm-certificates.md) |
+| Monitor cluster and application resource usage | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §6 |
+| Manage and evaluate container output streams | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §3, §5 |
+| Troubleshoot services and networking | [`notes-troubleshooting.md`](domains/05-troubleshooting/notes-troubleshooting.md) §4 · [`03-services-networking/notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) · [`02-workloads-scheduling/notes-taints-tolerations.md`](domains/02-workloads-scheduling/notes-taints-tolerations.md) §6 (Pending pods) |
+
+### Domain 01 — Cluster Architecture, Installation & Configuration (25%) · [folder](domains/01-cluster-architecture/)
+
+| Objective | Go to |
+|-----------|-------|
+| Manage role based access control (RBAC) | [`notes-cluster-architecture.md`](domains/01-cluster-architecture/notes-cluster-architecture.md) §2 · [`notes-rbac-auth-can-i.md`](domains/01-cluster-architecture/notes-rbac-auth-can-i.md) · [`notes-users-and-certificates.md`](domains/01-cluster-architecture/notes-users-and-certificates.md) · 🧪 [`labs/01-user-csr-and-kubeconfig.md`](domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md) |
+| Prepare underlying infrastructure for installing a Kubernetes cluster | 🧪 [`labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) · [`notes-kubelet-systemd-journald.md`](domains/01-cluster-architecture/notes-kubelet-systemd-journald.md) · [`environment/notes-libvirt-nat-and-node-ips.md`](environment/notes-libvirt-nat-and-node-ips.md) |
+| Create and manage Kubernetes clusters using kubeadm | [`notes-cluster-architecture.md`](domains/01-cluster-architecture/notes-cluster-architecture.md) §1, §5 · [`notes-cluster-architecture-diagram.md`](domains/01-cluster-architecture/notes-cluster-architecture-diagram.md) · [`notes-interacting-with-control-plane.md`](domains/01-cluster-architecture/notes-interacting-with-control-plane.md) · [`notes-kubeadm-certificates.md`](domains/01-cluster-architecture/notes-kubeadm-certificates.md) · 🧪 [`labs/00-first-cluster-bringup.md`](domains/01-cluster-architecture/labs/00-first-cluster-bringup.md) · 🧪 [`labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) |
+| Manage the lifecycle of Kubernetes clusters (upgrades, etc.) | [`notes-cluster-architecture.md`](domains/01-cluster-architecture/notes-cluster-architecture.md) §3 (etcd backup/restore), §4 (upgrade), §7 (v1.37) · [`notes-kubeadm-certificates.md`](domains/01-cluster-architecture/notes-kubeadm-certificates.md) (cert renewal) · [`notes-interacting-with-control-plane.md`](domains/01-cluster-architecture/notes-interacting-with-control-plane.md) (etcdctl) |
+| Implement and configure a highly-available control plane | _no notes yet_ |
+| Use Helm and Kustomize to install cluster components | _no notes yet_ |
+| Understand extension interfaces (CNI, CSI, CRI, etc.) | partial: [`notes-cluster-architecture-diagram.md`](domains/01-cluster-architecture/notes-cluster-architecture-diagram.md) (CNI, runtime) · 🧪 [`labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) (CNI via DaemonSet, containerd/CRI) |
+| Understand CRDs, install and configure operators | _no notes yet_ |
+
+### Domain 03 — Services & Networking (20%) · [folder](domains/03-services-networking/)
+
+| Objective | Go to |
+|-----------|-------|
+| Understand connectivity between Pods | [`notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) §0 · [`environment/notes-libvirt-nat-and-node-ips.md`](environment/notes-libvirt-nat-and-node-ips.md) (pod/service CIDRs) |
+| Define and enforce Network Policies | [`notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) §3 |
+| Use ClusterIP, NodePort, LoadBalancer service types and endpoints | [`notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) §0, §1 |
+| Use the Gateway API to manage Ingress traffic | [`notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) §2 |
+| Know how to use Ingress controllers and Ingress resources | [`notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) §2 |
+| Understand and use CoreDNS | [`notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) §4 |
+
+### Domain 02 — Workloads & Scheduling (15%) · [folder](domains/02-workloads-scheduling/)
+
+| Objective | Go to |
+|-----------|-------|
+| Understand application deployments and how to perform rolling updates and rollbacks | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §0, §1, §2 |
+| Use ConfigMaps and Secrets to configure applications | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §3 |
+| Configure workload autoscaling | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §1 (HPA, scale-to-zero), §7 |
+| Understand the primitives used to create robust, self-healing application deployments | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §0 (controllers), §5 (probes) |
+| Configure Pod admission and scheduling (limits, node affinity, etc.) | [`notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) §4 (requests/limits) · [`notes-taints-tolerations.md`](domains/02-workloads-scheduling/notes-taints-tolerations.md) (taints, nodeSelector, node/pod affinity; §5b dedicated node) |
+
+### Domain 04 — Storage (10%) · [folder](domains/04-storage/)
+
+| Objective | Go to |
+|-----------|-------|
+| Implement storage classes and dynamic volume provisioning | [`notes-storage.md`](domains/04-storage/notes-storage.md) §1, §5 |
+| Configure volume types, access modes, and reclaim policies | [`notes-storage.md`](domains/04-storage/notes-storage.md) §2, §3 |
+| Manage persistent volumes and persistent volume claims | [`notes-storage.md`](domains/04-storage/notes-storage.md) §0, §1, §4, §6 |
 
 ## Primary learning resources (O'Reilly)
 
