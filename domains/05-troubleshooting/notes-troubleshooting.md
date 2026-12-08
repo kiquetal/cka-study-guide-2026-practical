@@ -194,4 +194,29 @@ New failure modes to recognize after a v1.37 upgrade:
 - **`kubectl top` is stable** — Metrics API (`metrics.k8s.io`) reached v1; still needs
   metrics-server installed.
 
+## 9. Diagrams — who does what in the control plane
+
+Editable sources are the `.drawio` files next to the PNGs in [`diagrams/`](diagrams/).
+
+**Control plane map.** Everything goes through the API server. The scheduler picks the
+node, the controller-manager creates the pods, the kubelet starts them.
+
+![Control plane map](diagrams/01-control-plane-map.png)
+
+**What happens on `kubectl scale`.** Shows where each drill stops: controller-manager
+down (C4) means no new Pod objects; scheduler down (C3) means Pods stay `Pending`
+with no events.
+
+![Scale flow](diagrams/02-scale-flow.png)
+
+**Scheduler: filter, score, bind.** Hard rules (resources, nodeSelector, required
+affinity, taints) remove nodes. Soft rules (preferred affinity, spread) rank the rest.
+
+![Scheduling filter and score](diagrams/03-scheduling-filter-score.png)
+
+**Static pods.** The kubelet runs the four control plane pods from
+`/etc/kubernetes/manifests/`. A flag that points to a missing file crashes the pod.
+
+![Static pods](diagrams/04-static-pods.png)
+
 Back to [domain index](README.md) · [repo index](../../README.md).
