@@ -27,7 +27,7 @@ and [cka-pass-lab](https://github.com/MOHAMMED-MOSTAFA-ELSAEED/cka-pass-lab).
 | N5 | wrong runtime socket | kubelet can't reach containerd; check `--container-runtime-endpoint` in `/var/lib/kubelet/kubeadm-flags.env` | Troubleshoot clusters and nodes | ☐ |
 | N6 | bad `/var/lib/kubelet/config.yaml` | kubelet crash-loops; error in `journalctl -u kubelet` | Troubleshoot clusters and nodes | ☐ |
 | N7 | CNI broken on a node | `network plugin is not ready` | Troubleshoot clusters and nodes | ☐ |
-| N8 | expired certificates | `x509: certificate has expired` | Troubleshoot cluster components | ☐ |
+| N8 | expired certificates | `x509: certificate has expired` | Troubleshoot cluster components | ✅ [`05-expired-apiserver-cert.md`](05-expired-apiserver-cert.md) |
 
 ## Control plane — `kubectl` itself fails
 
