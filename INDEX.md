@@ -107,6 +107,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | check if a user/SA can do X (RBAC) | `domains/01-cluster-architecture/notes-rbac-auth-can-i.md` |
 | what troubleshooting problems are left to practice | `domains/05-troubleshooting/tasks/BACKLOG.md` |
 | node NotReady, kubelet running but can't reach API | `domains/05-troubleshooting/tasks/01-kubelet-wrong-api-port.md` |
+| kubectl refused, API server static pod crash-loops | `domains/05-troubleshooting/tasks/02-apiserver-bad-flag.md` |
 | place pods with/away from other pods (inter-pod affinity, topologyKey) | `domains/02-workloads-scheduling/notes-taints-tolerations.md` §4 |
 | why users have no object / which certs were issued | `domains/01-cluster-architecture/notes-users-and-certificates.md` |
 | create a user certificate / CSR and connect as them | `domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md` |

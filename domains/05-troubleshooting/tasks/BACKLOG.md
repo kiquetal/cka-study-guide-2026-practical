@@ -33,7 +33,7 @@ and [cka-pass-lab](https://github.com/MOHAMMED-MOSTAFA-ELSAEED/cka-pass-lab).
 
 | # | Problem | Symptom | Objective | Status |
 |---|---------|---------|-----------|--------|
-| C1 | bad flag in `kube-apiserver.yaml` | `connection refused` on 6443 cluster-wide | Troubleshoot cluster components | ☐ **next** |
+| C1 | bad flag in `kube-apiserver.yaml` | `connection refused` on 6443 cluster-wide | Troubleshoot cluster components | ✅ [`02-apiserver-bad-flag.md`](02-apiserver-bad-flag.md) |
 | C2 | apiserver points at wrong etcd port/cert | apiserver container crash-loops | Troubleshoot cluster components | ☐ |
 | C3 | kube-scheduler down | new pods stay `Pending`, no scheduling events | Troubleshoot cluster components | ☐ |
 | C4 | kube-controller-manager down | deleted pods of a Deployment aren't recreated | Troubleshoot cluster components | ☐ |
