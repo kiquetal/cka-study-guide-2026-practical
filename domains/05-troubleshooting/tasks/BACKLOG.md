@@ -44,7 +44,7 @@ and [cka-pass-lab](https://github.com/MOHAMMED-MOSTAFA-ELSAEED/cka-pass-lab).
 |---|---------|---------|-----------|--------|
 | P1 | node can't resolve the registry | `ErrImagePull`; node `/etc/resolv.conf` = `127.0.0.53` | Troubleshoot clusters and nodes | ✅ real incident on worker2 (2026-12-06), not written up yet |
 | P2 | wrong image tag | `ImagePullBackOff`, `manifest unknown` | Manage and evaluate container output streams | ☐ |
-| P3 | container crashes | `CrashLoopBackOff`; `Last State` = `Error` / `OOMKilled` / `Completed` | Manage and evaluate container output streams | ☐ |
+| P3 | container crashes | `CrashLoopBackOff`; `Last State` = `Error` / `OOMKilled` / `Completed` | Manage and evaluate container output streams |✅ [`04-crashloop-missing-env.md`](04-crashloop-missing-env.md) (Error case) |
 | P4 | readiness probe on wrong port/path | `Running 0/1` | Manage and evaluate container output streams | ☐ |
 | P5 | can't schedule | `Pending`: insufficient cpu, taint, affinity, missing PVC | Troubleshoot clusters and nodes | ◐ anti-affinity seen live |
 
