@@ -90,6 +90,25 @@ sudo cp /root/.lab-backup/apiserver.crt /root/.lab-backup/apiserver.key /etc/kub
 
 ---
 
+## Muscle memory — type these without looking
+
+```bash
+# 1. find the cert file the apiserver uses
+sudo grep tls-cert-file /etc/kubernetes/manifests/kube-apiserver.yaml
+# 2. read its dates, subject, issuer
+sudo openssl x509 -in /etc/kubernetes/pki/apiserver.crt -noout -subject -issuer -dates
+# 3. compare with today
+date
+# 4. check every cert at once (works with the apiserver down)
+sudo kubeadm certs check-expiration
+# 5. renew one cert, or all
+sudo kubeadm certs renew apiserver
+sudo kubeadm certs renew all
+# 6. verify
+kubectl get nodes
+sudo openssl x509 -in /etc/kubernetes/pki/apiserver.crt -noout -enddate
+```
+
 ## Lessons
 
 - **Read the error side:** `x509: certificate has expired` printed by kubectl means
