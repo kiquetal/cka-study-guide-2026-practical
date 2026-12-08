@@ -104,6 +104,8 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 |------|------|
 | Scale | `k scale deploy web --replicas=5` |
 | Set image (rollout) | `k set image deploy/web web=nginx:1.27` |
+| Add / list / remove env var | `k set env deploy/web KEY=val` / `k set env deploy/web --list` / `k set env deploy/web KEY-` |
+| Env from ConfigMap / Secret | `k set env deploy/web --from=configmap/cfg` / `--from=secret/s` |
 | Rollout status / undo | `k rollout status deploy/web` / `k rollout undo deploy/web` |
 | Edit live | `k edit deploy web` |
 | Delete fast | `k delete pod <p> $now` |
