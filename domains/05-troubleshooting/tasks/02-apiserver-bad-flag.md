@@ -71,6 +71,19 @@ sudo cp /root/.lab-backup/kube-apiserver.yaml /etc/kubernetes/manifests/kube-api
 
 ## Lessons
 
+- ⭐ **Key lesson: the API server's settings live in one file on `cp`,
+  `/etc/kubernetes/manifests/kube-apiserver.yaml`.** It's a static pod: the kubelet
+  reads that YAML from disk and runs it. No API object or `kubectl edit` is involved.
+  Every flag is in that file, so that's where you fix it. The same applies to the
+  other control-plane components:
+  ```
+  /etc/kubernetes/manifests/
+    kube-apiserver.yaml            ← API server flags (this task)
+    etcd.yaml
+    kube-controller-manager.yaml
+    kube-scheduler.yaml
+  ```
+  Save the file and the kubelet recreates the pod by itself.
 - **API server down → `kubectl` is useless. Go to the node.**
   ```
   kubectl "connection refused" on 6443   → API server not listening
