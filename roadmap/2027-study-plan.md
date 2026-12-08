@@ -24,7 +24,8 @@ session, 7-minute budget, cause unknown in advance. Write each up as a task file
 
 - [x] N3 kubelet wrong API port → [`tasks/01`](../domains/05-troubleshooting/tasks/01-kubelet-wrong-api-port.md)
 - [x] C1 API server bad flag → [`tasks/02`](../domains/05-troubleshooting/tasks/02-apiserver-bad-flag.md)
-- [ ] P3 CrashLoopBackOff, S1 Service with no endpoints, S3 CoreDNS
+- [x] S1 Service selector mismatch → [`tasks/03`](../domains/05-troubleshooting/tasks/03-service-selector-mismatch.md)
+- [ ] P3 CrashLoopBackOff, S3 CoreDNS
 - [ ] the rest of the backlog
 - [ ] Write up P1 (ErrImagePull from node DNS, seen live 2026-12-06)
 

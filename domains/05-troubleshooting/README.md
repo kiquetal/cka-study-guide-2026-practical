@@ -20,7 +20,7 @@ Where each official objective is covered. § = section number inside the note.
 | Troubleshoot cluster components | [`notes-troubleshooting.md`](notes-troubleshooting.md) §2, §5 · [`../01-cluster-architecture/notes-interacting-with-control-plane.md`](../01-cluster-architecture/notes-interacting-with-control-plane.md) · [`../01-cluster-architecture/notes-kubeadm-certificates.md`](../01-cluster-architecture/notes-kubeadm-certificates.md) · 🧪 [`tasks/02-apiserver-bad-flag.md`](tasks/02-apiserver-bad-flag.md) |
 | Monitor cluster and application resource usage | [`notes-troubleshooting.md`](notes-troubleshooting.md) §6 |
 | Manage and evaluate container output streams | [`notes-troubleshooting.md`](notes-troubleshooting.md) §3, §5 |
-| Troubleshoot services and networking | [`notes-troubleshooting.md`](notes-troubleshooting.md) §4 · [`../03-services-networking/notes-services-networking.md`](../03-services-networking/notes-services-networking.md) · [`../02-workloads-scheduling/notes-taints-tolerations.md`](../02-workloads-scheduling/notes-taints-tolerations.md) §6 (Pending pods) |
+| Troubleshoot services and networking | [`notes-troubleshooting.md`](notes-troubleshooting.md) §4 · [`../03-services-networking/notes-services-networking.md`](../03-services-networking/notes-services-networking.md) · [`../02-workloads-scheduling/notes-taints-tolerations.md`](../02-workloads-scheduling/notes-taints-tolerations.md) §6 (Pending pods) · 🧪 [`tasks/03-service-selector-mismatch.md`](tasks/03-service-selector-mismatch.md) |
 
 ## Study material here
 

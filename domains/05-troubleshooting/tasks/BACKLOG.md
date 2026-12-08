@@ -52,7 +52,7 @@ and [cka-pass-lab](https://github.com/MOHAMMED-MOSTAFA-ELSAEED/cka-pass-lab).
 
 | # | Problem | Symptom | Objective | Status |
 |---|---------|---------|-----------|--------|
-| S1 | Service selector doesn't match pods | `kubectl get endpoints` → `<none>` | Troubleshoot services and networking | ☐ |
+| S1 | Service selector doesn't match pods | `kubectl get endpoints` → `<none>` | Troubleshoot services and networking |✅ [`03-service-selector-mismatch.md`](03-service-selector-mismatch.md) |
 | S2 | `targetPort` ≠ container port | endpoints exist, traffic fails | Troubleshoot services and networking | ☐ |
 | S3 | CoreDNS down or Corefile broken | `nslookup` fails inside pods | Troubleshoot services and networking | ☐ |
 | S4 | NetworkPolicy blocks DNS (53 to kube-system) | DNS fails in one namespace only | Troubleshoot services and networking | ☐ |
