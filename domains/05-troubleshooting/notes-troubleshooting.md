@@ -198,8 +198,11 @@ New failure modes to recognize after a v1.37 upgrade:
 
 Editable sources are the `.drawio` files next to the PNGs in [`diagrams/`](diagrams/).
 
-**Control plane map.** Everything goes through the API server. The scheduler picks the
-node, the controller-manager creates the pods, the kubelet starts them.
+**Control plane map.** What runs where on the v1.37 kubeadm lab, and who talks to whom.
+Everything goes through the API server. The scheduler picks the node, the
+controller-manager creates the pods (Deployment → ReplicaSet → Pods), the kubelet starts
+them. kubelet, containerd, kube-proxy and calico-node run on every node, cp included.
+Only cp has the four static pod manifests.
 
 ![Control plane map](diagrams/01-control-plane-map.png)
 
