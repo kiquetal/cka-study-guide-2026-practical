@@ -99,6 +99,7 @@ exit                                                                 # back to v
 See also: [`02-apiserver-bad-flag.md`](02-apiserver-bad-flag.md) ·
 [`01-kubelet-wrong-api-port.md`](01-kubelet-wrong-api-port.md) ·
 [`../notes-troubleshooting.md`](../notes-troubleshooting.md) §2 ·
+diagram [`../diagrams/06-apiserver-down.png`](../diagrams/06-apiserver-down.png) ·
 [`../../01-cluster-architecture/notes-interacting-with-control-plane.md`](../../01-cluster-architecture/notes-interacting-with-control-plane.md).
 
 Back to [domain index](../README.md).

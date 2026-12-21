@@ -227,4 +227,12 @@ path from drills C1–C4. If `kubectl` works, read `kubectl logs`. If not, use
 
 ![Static pod debugging](diagrams/05-static-pods-debug.png)
 
+**API server down: what to check.** Step 1 reads the `kubectl` error. `localhost:8080`
+means no kubeconfig (often root), `x509` means a bad cert, and `connection refused` on
+6443 means the API server is down. Step 2 checks on `cp` that the kubelet runs and the
+container exists. Step 3 reads the API server's own log and matches the error to tasks
+02, 05 and 08.
+
+![API server down](diagrams/06-apiserver-down.png)
+
 Back to [domain index](README.md) · [repo index](../../README.md).

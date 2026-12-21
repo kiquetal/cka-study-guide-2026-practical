@@ -117,6 +117,7 @@ journalctl -u kubelet -n 50 --no-pager | grep -i apiserver
 ```
 
 See also: [`../notes-troubleshooting.md`](../notes-troubleshooting.md) §2, §5 ·
+diagram [`../diagrams/06-apiserver-down.png`](../diagrams/06-apiserver-down.png) ·
 [`../../01-cluster-architecture/notes-interacting-with-control-plane.md`](../../01-cluster-architecture/notes-interacting-with-control-plane.md) ·
 [`01-kubelet-wrong-api-port.md`](01-kubelet-wrong-api-port.md).
 
