@@ -62,7 +62,8 @@
     "file://domains/**/*.md",
     "file://environment/**/*.md",
     "file://beyond-exam/**/*.md",
-    "file://exam-prep/**/*.md"
+    "file://exam-prep/**/*.md",
+    "file://scripts/README.md"
   ],
   "welcomeMessage": "CKA tutor ready. Tell me a domain to drill (Troubleshooting 30%, Cluster Architecture 25%, Networking 20%, Workloads 15%, Storage 10%), ask a question, or say 'review my questions' to work through course-notes/questions-for-kiro.md."
 }
