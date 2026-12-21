@@ -219,4 +219,12 @@ affinity, taints) remove nodes. Soft rules (preferred affinity, spread) rank the
 
 ![Static pods](diagrams/04-static-pods.png)
 
+**Static pods: how they run, and where to look when one breaks.** Left: a normal pod
+goes through the API, controller-manager and scheduler. A static pod goes straight from
+the file to the kubelet, which publishes a read-only mirror pod. Right: the debugging
+path from drills C1–C4. If `kubectl` works, read `kubectl logs`. If not, use
+`/var/log/pods/` as root. Then match the error to what you check.
+
+![Static pod debugging](diagrams/05-static-pods-debug.png)
+
 Back to [domain index](README.md) · [repo index](../../README.md).
