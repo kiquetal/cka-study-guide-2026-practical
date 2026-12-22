@@ -76,6 +76,8 @@ roleRef:
 
 ![Create a user](../domains/01-cluster-architecture/diagrams/03-user-csr.png)
 
+*Commands for each box: just below, numbered `# 1.` to `# 7.` like the boxes.*
+
 ```
  private key → CSR file → k8s CSR object → approve → extract cert → kubeconfig → act as user
 ```

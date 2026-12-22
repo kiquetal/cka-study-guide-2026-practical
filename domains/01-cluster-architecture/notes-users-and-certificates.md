@@ -41,6 +41,8 @@ Authentication and authorization are separate steps:
 
 ![Create a user](diagrams/03-user-csr.png)
 
+*Commands numbered 1–7 like the boxes: [course notes, ch.3](../../course-notes/notes.md#creating-a-user-the-7-steps-crowell-fig-312-with-the-commands).*
+
 ## How it works / flow — what `kubectl certificate approve` does
 
 1. `approve` sets the CSR condition to `Approved`.

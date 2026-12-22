@@ -20,6 +20,8 @@ and authorization separately.
 
 ![Create a user: key, CSR, approve, cert, kubeconfig](../diagrams/03-user-csr.png)
 
+*Commands numbered 1–7 like the boxes: [course notes, ch.3](../../../course-notes/notes.md#creating-a-user-the-7-steps-crowell-fig-312-with-the-commands). This lab groups them into fewer steps.*
+
 ---
 
 ## Step 1 — Create the user's key and CSR  _(run on: cp)_
