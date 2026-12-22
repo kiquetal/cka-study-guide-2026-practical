@@ -49,6 +49,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | 🧪 | Lab: first cluster bring-up by hand | [`domains/01-cluster-architecture/labs/00-first-cluster-bringup.md`](domains/01-cluster-architecture/labs/00-first-cluster-bringup.md) |
 | 🧪 | Lab: configure a bare worker node + join | [`domains/01-cluster-architecture/labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) |
 | 🧪 | Lab: user via CSR + kubeconfig + RBAC | [`domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md`](domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md) |
+| 🧪 | Lab: etcd snapshot save + restore (+ diagram) | [`domains/01-cluster-architecture/labs/02-etcd-backup-restore.md`](domains/01-cluster-architecture/labs/02-etcd-backup-restore.md) |
 
 ## Domain 03 — Services & Networking (20%) 🎯
 
@@ -102,6 +103,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | why two IPs? join IP vs node IP / NAT / CIDRs | `environment/notes-libvirt-nat-and-node-ips.md` |
 | add/prep a worker node (swap, containerd, join) | `domains/01-cluster-architecture/labs/configuring-worker2.md` |
 | bring up the control plane by hand | `domains/01-cluster-architecture/labs/00-first-cluster-bringup.md` |
+| etcd backup/restore (hands-on) | `domains/01-cluster-architecture/labs/02-etcd-backup-restore.md` |
 | etcd backup/restore, RBAC, upgrades | `domains/01-cluster-architecture/notes-cluster-architecture.md` |
 | cert expired / kubeadm PKI / renew certs | `domains/01-cluster-architecture/notes-kubeadm-certificates.md` |
 | check if a user/SA can do X (RBAC) | `domains/01-cluster-architecture/notes-rbac-auth-can-i.md` |

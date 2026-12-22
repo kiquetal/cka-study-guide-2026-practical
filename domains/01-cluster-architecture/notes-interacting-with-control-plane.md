@@ -176,14 +176,14 @@ export E="--cacert=/etc/kubernetes/pki/etcd/ca.crt \
   --cert=/etc/kubernetes/pki/etcd/server.crt \
   --key=/etc/kubernetes/pki/etcd/server.key \
   --endpoints=https://127.0.0.1:2379"
-ETCDCTL_API=3 etcdctl $E member list -w table
-ETCDCTL_API=3 etcdctl $E endpoint health
+etcdctl $E member list -w table
+etcdctl $E endpoint health
 
-# backup (high-value exam task)
-ETCDCTL_API=3 etcdctl $E snapshot save /tmp/etcd-backup.db
-ETCDCTL_API=3 etcdctl snapshot status /tmp/etcd-backup.db -w table
-# restore to a NEW data dir, then point etcd.yaml's hostPath at it
-ETCDCTL_API=3 etcdctl snapshot restore /tmp/etcd-backup.db --data-dir /var/lib/etcd-restore
+# backup (high-value exam task) — full walkthrough: labs/02-etcd-backup-restore.md
+etcdctl $E snapshot save /tmp/etcd-backup.db
+etcdutl snapshot status /tmp/etcd-backup.db -w table      # etcdutl: file only, no certs
+# restore to a NEW data dir, point etcd.yaml's hostPath at it, then restart the apiserver
+etcdutl snapshot restore /tmp/etcd-backup.db --data-dir /var/lib/etcd-restore
 
 # --- when the API server is DOWN (kubectl can't help) ---
 sudo ls /etc/kubernetes/manifests/          # the control-plane manifests

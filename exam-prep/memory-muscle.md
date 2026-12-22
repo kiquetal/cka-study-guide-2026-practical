@@ -87,8 +87,14 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Join a worker (on worker) | `sudo kubeadm join <API>:6443 --token ... --discovery-token-ca-cert-hash sha256:...` |
 | Reset a node to redo a join | `sudo kubeadm reset -f` |
 | Upgrade plan | `sudo kubeadm upgrade plan` |
-| etcd snapshot save | `ETCDCTL_API=3 etcdctl snapshot save snap.db --cacert ... --cert ... --key ...` |
-| etcd snapshot restore | `ETCDCTL_API=3 etcdctl snapshot restore snap.db --data-dir /var/lib/etcd-new` |
+| etcd: which version to match | `grep image: /etc/kubernetes/manifests/etcd.yaml` |
+| etcd: test the connection first | `etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key member list` |
+| etcd snapshot save (server, needs certs) | `etcdctl <same flags> snapshot save /opt/backup/etcd-snap.db` |
+| etcd snapshot verify (file, no certs) | `etcdutl snapshot status /opt/backup/etcd-snap.db -w table` |
+| etcd snapshot restore (file, no certs) | `etcdutl snapshot restore /opt/backup/etcd-snap.db --data-dir /var/lib/etcd-restore` |
+| use the restored data | `vim /etc/kubernetes/manifests/etcd.yaml` → `etcd-data` hostPath only |
+| restart the apiserver after a restore | `mv /etc/kubernetes/manifests/kube-apiserver.yaml /root/ && sleep 15 && mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/` |
+| etcdctl hangs with no error | add `--dial-timeout=5s` (missing/wrong TLS flags) |
 
 ## Storage (10%)
 

@@ -96,24 +96,32 @@ kubectl auth can-i list pods -n dev --as=jane
 
 etcd holds the entire cluster state. Snapshot it, and you can restore.
 
+![etcd backup and restore](diagrams/01-etcd-backup-restore.png)
+
+Done live in [Lab 02](labs/02-etcd-backup-restore.md). Since etcd 3.5, `snapshot status`
+and `snapshot restore` belong to **`etcdutl`** (file only, no certs). In etcd 3.7 they
+are gone from `etcdctl`, which keeps `snapshot save`. `ETCDCTL_API=3` is the default
+since 3.4, and 3.7 warns that the variable is unrecognized.
+
 ```bash
 # SAVE a snapshot (run on the control-plane; certs live in /etc/kubernetes/pki/etcd)
-ETCDCTL_API=3 etcdctl snapshot save /tmp/etcd-backup.db \
+etcdctl snapshot save /tmp/etcd-backup.db \
   --endpoints=https://127.0.0.1:2379 \
   --cacert=/etc/kubernetes/pki/etcd/ca.crt \
   --cert=/etc/kubernetes/pki/etcd/server.crt \
   --key=/etc/kubernetes/pki/etcd/server.key
 
-# verify
-ETCDCTL_API=3 etcdctl snapshot status /tmp/etcd-backup.db --write-out=table
+# verify (etcdutl reads the file; no endpoint, no certs)
+etcdutl snapshot status /tmp/etcd-backup.db --write-out=table
 
-# RESTORE to a new data dir
-ETCDCTL_API=3 etcdctl snapshot restore /tmp/etcd-backup.db \
-  --data-dir=/var/lib/etcd-restore
+# RESTORE to a new data dir (always give --data-dir, else it writes to the current folder)
+etcdutl snapshot restore /tmp/etcd-backup.db --data-dir=/var/lib/etcd-restore
 ```
-To use the restored data: edit `/etc/kubernetes/manifests/etcd.yaml` so its
-`hostPath` volume points at `/var/lib/etcd-restore`, then the kubelet restarts
-etcd against the restored state.
+To use the restored data: edit `/etc/kubernetes/manifests/etcd.yaml` so the `etcd-data`
+`hostPath` points at `/var/lib/etcd-restore`. Leave `--data-dir` and `mountPath` at
+`/var/lib/etcd` (paths inside the container). The kubelet restarts etcd on the restored
+data. Then **restart the API server** (move its manifest out and back), otherwise its
+cache can still list objects that the restore removed.
 
 > Know where the certs are (`/etc/kubernetes/pki/etcd/`) and the endpoint
 > (`https://127.0.0.1:2379`) cold — the exam gives you a broken cluster and a
@@ -163,7 +171,7 @@ kubectl config set-context --current --namespace=dev   # change default ns
 ```
  add a node              → kubeadm token create --print-join-command → kubeadm join
  back up cluster         → etcdctl snapshot save (API=3, etcd certs, :2379)
- restore cluster         → etcdctl snapshot restore → point etcd.yaml at new data dir
+ restore cluster         → etcdutl snapshot restore → etcd.yaml hostPath → restart apiserver
  grant permissions       → Role/ClusterRole + *Binding ; test with auth can-i
  upgrade                 → kubeadm first, control plane before workers, drain workers
  switch cluster/ns       → kubectl config use-context / set-context --current -n

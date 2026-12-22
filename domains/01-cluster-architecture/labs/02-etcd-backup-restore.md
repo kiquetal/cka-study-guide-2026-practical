@@ -15,6 +15,8 @@ clusters**. ⏱️ Budget: **20 min** · 🖥️ Environment: **vagrant-kubeadm*
 > Restore the snapshot to `/var/lib/etcd-restore` and make the cluster use it.
 > Afterwards, `before-backup` must exist and `after-backup` must not.
 
+![etcd backup and restore](../diagrams/01-etcd-backup-restore.png)
+
 Allowed docs, as on the exam: kubernetes.io ("Operating etcd clusters for Kubernetes")
 and `--help` in the terminal. **etcd.io is not allowed on the CKA** (only on the CKS;
 see the [LF allowed resources page](https://docs.linuxfoundation.org/tc-docs/certification/certification-resources-allowed)).
@@ -78,7 +80,7 @@ container looks for a path that isn't mounted.
 
 ```bash
 kubectl create deploy before-backup --image=nginx
-ETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379 \
+etcdctl --endpoints=https://127.0.0.1:2379 \
   --cacert=/etc/kubernetes/pki/etcd/ca.crt \
   --cert=/etc/kubernetes/pki/etcd/server.crt \
   --key=/etc/kubernetes/pki/etcd/server.key \
@@ -87,7 +89,9 @@ etcdutl snapshot status /opt/backup/etcd-snap.db -w table
 kubectl create deploy after-backup --image=nginx
 etcdutl snapshot restore /opt/backup/etcd-snap.db --data-dir /var/lib/etcd-restore
 vim /etc/kubernetes/manifests/etcd.yaml      # etcd-data hostPath.path: /var/lib/etcd-restore
-# wait ~1 min
+# wait ~1 min, then restart the apiserver so its cache matches etcd
+mv /etc/kubernetes/manifests/kube-apiserver.yaml /root/ && sleep 15 \
+  && mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/
 kubectl get deploy before-backup after-backup
 ```
 

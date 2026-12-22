@@ -60,7 +60,10 @@ Where each official objective is covered. § = section number inside the note.
   packages) and join it with `kubeadm join`. The exam/real-world node-prep skill.
 - 🧪 [`labs/01-user-csr-and-kubeconfig.md`](labs/01-user-csr-and-kubeconfig.md) — create a
   user via the CSR API, build a kubeconfig for them, connect, then grant RBAC and verify.
-- 🧪 Planned labs: RBAC, etcd backup & restore, `kubeadm upgrade`, Helm/Kustomize,
+- 🧪 [`labs/02-etcd-backup-restore.md`](labs/02-etcd-backup-restore.md) — etcd snapshot
+  save, verify and restore, with the real path and the
+  [diagram](diagrams/01-etcd-backup-restore.png).
+- 🧪 Planned labs: RBAC, `kubeadm upgrade`, Helm/Kustomize,
   a CRD + operator install.
 
 ## Recommended labs
@@ -71,7 +74,7 @@ Run on the **kubeadm VM cluster** (real control plane, certs, static pods).
 |---|-----|---------------------|-------------|
 | 1 | Bring up the control plane by hand (`kubeadm init` → kubeconfig → CNI → Ready) | Create clusters using kubeadm | kubeadm |
 | 2 | Join `worker1` with `kubeadm join`; regenerate a token when it expires | Create/manage clusters | kubeadm |
-| 3 | `etcdctl snapshot save` then `snapshot restore` to a new data dir; repoint `etcd.yaml` | Manage cluster lifecycle | kubeadm |
+| 3 | ✅ [`labs/02-etcd-backup-restore.md`](labs/02-etcd-backup-restore.md): `etcdctl snapshot save`, `etcdutl snapshot restore` to a new data dir, repoint `etcd.yaml` | Manage cluster lifecycle | kubeadm |
 | 4 | Create a `Role`/`RoleBinding` for a user in one namespace; verify with `kubectl auth can-i --as=` | Manage RBAC | kind or kubeadm |
 | 5 | `kubeadm upgrade` one minor version: control plane first, then drain/upgrade a worker | Manage cluster lifecycle (upgrades) | kubeadm |
 | 6 | Install a component with Helm and render/patch with Kustomize | Use Helm and Kustomize | kind |
