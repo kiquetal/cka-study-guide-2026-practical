@@ -69,6 +69,26 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Can this SA/user do X? | `k auth can-i <verb> <resource> --as=<user>` |
 | Resource usage | `k top nodes` / `k top pods` |
 
+## RBAC — create, then prove with `auth can-i`
+
+| Goal | Line |
+|------|------|
+| Role (apps + core in one go) | `k create role rs-and-pods --verb=get,list,watch --resource=replicasets.apps,pods -n dev` |
+| Bind it to a user | `k create rolebinding jane-rs --role=rs-and-pods --user=jane -n dev` |
+| Bind it to a ServiceAccount | `k create rolebinding build-rs --role=rs-and-pods --serviceaccount=dev:build -n dev` |
+| Cluster-wide | `k create clusterrole node-reader --verb=get,list --resource=nodes` / `k create clusterrolebinding jane-nodes --clusterrole=node-reader --user=jane` |
+| Which API group is a resource in? | `k api-resources \| grep -E 'NAME\|replicasets\|pods'` (`apps/v1` vs `v1` = core `""`) |
+| Can I? | `k auth can-i create pods` |
+| Am I cluster-admin? | `k auth can-i '*' '*'` |
+| Can jane? (allowed → yes) | `k auth can-i list replicasets.apps --as=jane -n dev` |
+| Can jane? (not granted → no) | `k auth can-i delete pods --as=jane -n dev` |
+| Can a ServiceAccount? | `k auth can-i list pods --as=system:serviceaccount:dev:build -n dev` |
+| Can a group? | `k auth can-i list pods --as=jane --as-group=devs -n dev` |
+| Everything jane can do | `k auth can-i --list --as=jane -n dev` |
+| Script check (exit 0 = yes) | `k auth can-i get pods --as=jane -n dev --quiet; echo $?` |
+
+> Always pass `-n` for namespaced checks. `apiGroups: ["core"]` is wrong; core is `""`.
+
 ## Nodes / scheduling
 
 | Goal | Line |
