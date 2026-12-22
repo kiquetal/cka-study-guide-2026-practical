@@ -53,6 +53,25 @@ permissions. You extract the cert, build the kubeconfig, and bind a Role yoursel
 
 If the controller-manager is down, the CSR stays `Approved` but never `Issued`.
 
+## Which `signerName`?
+
+The `signerName` in the CSR says what kind of certificate you want. Each signer has its
+own rules for what it accepts and who approves it.
+
+| `signerName` | Used for | Approved how |
+|---|---|---|
+| `kubernetes.io/kube-apiserver-client` | **people and tools logging in to the API** (a user like jane) | you approve it by hand |
+| `kubernetes.io/kube-apiserver-client-kubelet` | a kubelet's client cert, when a node joins | approved automatically for node bootstrap |
+| `kubernetes.io/kubelet-serving` | the kubelet's own HTTPS server cert (`kubectl logs`/`exec` connect to it) | not approved automatically by default |
+| your own name, e.g. `example.com/my-signer` | custom certificates | your own signer controller; otherwise stuck at `Approved`, never `Issued` |
+
+- 🎯 For the exam, a new user is always `kubernetes.io/kube-apiserver-client` with
+  `usages: ["client auth"]`.
+- `signerName` is required in `certificates.k8s.io/v1`. A signer that doesn't fit the
+  request (e.g. `kubelet-serving` for a user) gets the CSR rejected or a cert that
+  can't log in.
+- Full list: kubernetes.io → "Certificates and Certificate Signing Requests".
+
 ## Key parts — where you can see issued certificates
 
 | Where | What it shows | Limit |
