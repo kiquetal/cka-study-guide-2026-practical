@@ -4,6 +4,80 @@
 
 ---
 
+## 2026-12-22 — Crowell ch.3 (Identity and access management)
+
+- a **Role** only DEFINES permissions (verbs on resources). It gives nothing to anyone by itself.
+- the **RoleBinding** is what GRANTS them: it attaches the Role to a user / group / ServiceAccount.
+  Role = WHAT, RoleBinding = WHO. No binding → no access.
+
+### API groups: where "core" is
+
+Every resource belongs to an API group. The group is the part before `/` in `apiVersion`.
+The **core** group has NO name: `apiVersion: v1` means "core group, version v1".
+
+```
+  apiVersion:   apps/v1                      v1
+                └─┬─┘└┬┘                     └┬┘
+               group version          (no group = CORE) version
+
+  ┌──────────── apps group ────────────┐   ┌──────────── core group "" ─────────┐
+  │ apiVersion: apps/v1                 │   │ apiVersion: v1                     │
+  │   Deployment                        │   │   Pod                              │
+  │   ReplicaSet   ── creates ─────────────────▶ Pod                             │
+  │   StatefulSet, DaemonSet            │   │   Service, ConfigMap, Secret       │
+  │                                     │   │   Namespace, Node, PVC, SA         │
+  │ REST: /apis/apps/v1/...             │   │ REST: /api/v1/...   (no "s", no group)
+  │ in a Role:  apiGroups: ["apps"]     │   │ in a Role:  apiGroups: [""]        │
+  └─────────────────────────────────────┘   └────────────────────────────────────┘
+```
+
+So a ReplicaSet (apps) and the Pods it creates (core) are in DIFFERENT groups.
+A Role that should cover both needs two rules:
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1      # RBAC objects have their own group too
+kind: Role
+metadata:
+  name: rs-and-pods
+  namespace: dev
+rules:
+- apiGroups: ["apps"]                         # ReplicaSet → apiVersion: apps/v1
+  resources: ["replicasets"]
+  verbs: ["get", "list", "watch", "create"]
+- apiGroups: [""]                             # Pod → apiVersion: v1 = core = ""
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding                             # ← this is what actually grants it
+metadata:
+  name: jane-rs-and-pods
+  namespace: dev
+subjects:
+- kind: User
+  name: jane
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: rs-and-pods
+  apiGroup: rbac.authorization.k8s.io
+```
+
+- gotcha: `apiGroups: ["core"]` is WRONG. The core group is the empty string `""`.
+- gotcha: put `replicasets` under `[""]` → never matches, jane gets `Forbidden`.
+- find the group of any resource: `kubectl api-resources | grep -E 'NAME|replicasets|pods'`
+  (APIVERSION column: `apps/v1` vs `v1`).
+- imperative is faster and picks the group for you:
+  `kubectl create role rs-and-pods --verb=get,list,watch --resource=replicasets.apps,pods -n dev`
+- verify: `kubectl auth can-i list replicasets.apps --as=jane -n dev` → yes;
+  `kubectl auth can-i delete pods --as=jane -n dev` → no.
+
+📎 **related:**
+[`domains/01-cluster-architecture/notes-rbac-auth-can-i.md`](../domains/01-cluster-architecture/notes-rbac-auth-can-i.md) ·
+[RBAC diagram](../domains/01-cluster-architecture/diagrams/02-rbac.png)
+
+---
+
 ## 2026-10-27 — RBAC verify: `kubectl auth can-i`
 
 - `kubectl auth can-i <verb> <resource>` → yes/no for ME (current kubeconfig user). no action taken, just a permission check.
