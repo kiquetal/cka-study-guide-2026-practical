@@ -13,6 +13,10 @@ and [cka-pass-lab](https://github.com/MOHAMMED-MOSTAFA-ELSAEED/cka-pass-lab).
 > **How to run one:** someone (Kiro) breaks it without telling you the cause, after
 > backing up the file under `/root/.lab-backup/` on the node. You get 7 minutes.
 > Save your real path, wrong turns included.
+>
+> **Reset after a drill:** restore the `clean-v1.37.1` snapshot (about 1 minute,
+> see [`vagrant-kubeadm/README.md`](../../../environment/vagrant-kubeadm/README.md#snapshots--reset-the-whole-lab-in-about-a-minute)).
+> Check `kubectl get pods -n kube-system` before every drill.
 
 ---
 
