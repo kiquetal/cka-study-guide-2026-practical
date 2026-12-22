@@ -79,10 +79,16 @@ the scheduler relies on).
 
 ```bash
 swapoff -a
-sed -i '/ swap / s/^/#/' /etc/fstab   # persist across reboots
+sed -ri '/\sswap\s/ s/^([^#])/#\1/' /etc/fstab   # persist across reboots
 ```
 
-Verify: `free -h` shows `Swap: 0B`.
+Verify: `free -h` shows `Swap: 0B`, and `grep swap /etc/fstab` shows the line starting
+with `#`.
+
+> ⚠️ The common pattern `sed -i '/ swap / s/^/#/'` matches only spaces. Ubuntu's
+> `/etc/fstab` uses **tabs**, so it silently does nothing and swap returns after a
+> reboot (the kubelet then refuses to start). `\s` matches both. Real incident:
+> [`TROUBLESHOOTING-SETUP.md`](../../../environment/vagrant-kubeadm/TROUBLESHOOTING-SETUP.md) §9.
 
 ---
 
