@@ -162,6 +162,17 @@ kubectl auth can-i list pods --as=jane -n dev      # same check, from the admin 
 - `Forbidden` at step 7 is GOOD news: authentication worked, RBAC just hasn't granted anything yet.
   `Unauthorized` would mean the cert is wrong.
 - the 3 CSR fields you must get right: `request`, `signerName`, `usages: ["client auth"]`.
+- `signerName` = what kind of cert you want. For a user it is ALWAYS `kube-apiserver-client`:
+
+  | `signerName` | Used for | Approved how |
+  |---|---|---|
+  | `kubernetes.io/kube-apiserver-client` | **people and tools logging in to the API** (a user like jane) | you approve it by hand |
+  | `kubernetes.io/kube-apiserver-client-kubelet` | a kubelet's client cert, when a node joins | approved automatically for node bootstrap |
+  | `kubernetes.io/kubelet-serving` | the kubelet's own HTTPS server cert (`kubectl logs`/`exec` connect to it) | not approved automatically by default |
+  | your own name, e.g. `example.com/my-signer` | custom certificates | your own signer controller; otherwise stuck at `Approved`, never `Issued` |
+
+  `signerName` is required in `certificates.k8s.io/v1`. Built-in list: kubernetes.io page
+  "Certificates and Certificate Signing Requests".
 - `ca.crt` is root-only: run step 6 with `sudo`, or copy it first (`sudo cat .../ca.crt > ca.crt`).
 - full walkthrough: [`labs/01-user-csr-and-kubeconfig.md`](../domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md)
 
