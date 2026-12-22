@@ -77,7 +77,7 @@ cka-study-guide-2026-practical/
    check, libvirt + vagrant + `vagrant-libvirt` install; kubeadm-VM vs kind guidance.
 5. **`environment/kind/`** — `kind-cluster.yaml` (1 cp + 2 workers) + docs.
 6. **`environment/vagrant-kubeadm/`** — Vagrantfile (libvirt) + provision scripts
-   (containerd, kubeadm/kubelet/kubectl pinned to v1.31, `kubeadm init`, Calico CNI,
+   (containerd, kubeadm/kubelet/kubectl pinned to v1.31 at the time; now v1.37, `kubeadm init`, Calico CNI,
    worker join) + README (lifecycle, verify, version bump, troubleshooting).
 7. **`PLAN.md`** — this file.
 

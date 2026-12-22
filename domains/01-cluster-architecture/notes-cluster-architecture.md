@@ -137,11 +137,12 @@ Upgrade order: **control plane first, then workers**, one minor version at a tim
 
 ```bash
 # on control plane:
-apt-get update && apt-get install -y kubeadm=1.31.x-*   # bump kubeadm first
+apt-mark unhold kubeadm && apt-get update && apt-get install -y kubeadm=1.37.4-*   # bump kubeadm first
 kubeadm upgrade plan                                      # see what's available
-kubeadm upgrade apply v1.31.x                             # upgrade control plane
+kubeadm upgrade apply v1.37.4                             # upgrade control plane
 # then kubelet+kubectl on the node:
-apt-get install -y kubelet=1.31.x-* kubectl=1.31.x-*
+apt-mark unhold kubelet kubectl && apt-get install -y kubelet=1.37.4-* kubectl=1.37.4-*
+apt-mark hold kubeadm kubelet kubectl
 systemctl daemon-reload && systemctl restart kubelet
 
 # on each worker (drain first from control plane):

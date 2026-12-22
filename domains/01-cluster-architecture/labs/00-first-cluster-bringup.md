@@ -79,7 +79,7 @@ Expected:
 
 ```
 NAME   STATUS     ROLES           AGE   VERSION
-cp     NotReady   control-plane   ...   v1.31.x
+cp     NotReady   control-plane   ...   v1.37.x
 ```
 
 ✅ `kubectl` now talks to the API server. The node is **`NotReady`** — that's
@@ -153,7 +153,7 @@ Expected:
 
 ```
 NAME   STATUS   ROLES           AGE   VERSION
-cp     Ready    control-plane   ...   v1.31.x
+cp     Ready    control-plane   ...   v1.37.x
 ```
 
 🎉 Single-node control plane is up and `Ready`.

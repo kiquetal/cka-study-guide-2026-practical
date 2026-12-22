@@ -58,9 +58,9 @@ vagrant destroy -f
 ```bash
 vagrant ssh cp -c 'kubectl get nodes'
 # NAME      STATUS   ROLES           AGE   VERSION
-# cp        Ready    control-plane   ...   v1.31.x
-# worker1   Ready    <none>          ...   v1.31.x
-# worker2   Ready    <none>          ...   v1.31.x
+# cp        Ready    control-plane   ...   v1.37.x
+# worker1   Ready    <none>          ...   v1.37.x
+# worker2   Ready    <none>          ...   v1.37.x
 
 vagrant ssh cp -c 'kubectl get pods -n kube-system'
 # calico-* , coredns-*, etcd-cp, kube-apiserver-cp, etc. all Running
@@ -70,8 +70,8 @@ If a worker is missing, re-run its provisioner: `vagrant provision worker1`.
 
 ## Changing the Kubernetes version
 
-Edit `K8S_MINOR` in [`provision/common.sh`](provision/common.sh) (e.g. `v1.31` →
-`v1.32`), then rebuild:
+Edit `K8S_MINOR` in [`provision/common.sh`](provision/common.sh) (e.g. `v1.37` →
+`v1.38`), then rebuild:
 
 ```bash
 vagrant destroy -f && vagrant up --provider=libvirt
