@@ -122,6 +122,43 @@ kubectl --kubeconfig=jane.kubeconfig get pods      # Forbidden until a RoleBindi
 kubectl auth can-i list pods --as=jane -n dev      # same check, from the admin side
 ```
 
+### What happens inside the cluster when you approve a CSR
+
+```
+  YOU (on cp)                 API SERVER + etcd              kube-controller-manager
+  ───────────                 ─────────────────              (CSR signing controller)
+  jane.key  (never leaves     │                              │
+  jane.csr   your machine)    │                              │
+     │                        │                              │
+     │ 1. kubectl apply CSR   │                              │
+     ├───────────────────────▶│ CSR object "jane" stored     │
+     │                        │ CONDITION: Pending           │
+     │                        │                              │
+     │ 2. kubectl certificate │                              │
+     │    approve jane        │                              │
+     ├───────────────────────▶│ CONDITION: Approved          │
+     │                        │── watch: "approved CSR" ────▶│
+     │                        │                              │ 3. signs it with the
+     │                        │                              │    cluster CA key
+     │                        │                              │    /etc/kubernetes/pki/ca.key
+     │                        │◀── writes status.certificate─┤
+     │                        │ CONDITION: Approved,Issued   │
+     │                        │                              │
+     │ 4. kubectl get csr jane -o jsonpath=                  │
+     │    '{.status.certificate}' | base64 -d > jane.crt     │
+     │◀───────────────────────┤                              │
+     │                        │                              │
+     │ 5. request with jane.crt + jane.key                   │
+     ├───────────────────────▶│ AUTHN: signed by ca.crt? → user=jane (CN), group=dev (O)
+     │                        │ AUTHZ: RBAC binding for jane? → no → 403 Forbidden
+     │                        │                               yes → allowed
+```
+
+- approve only flips the condition. The **controller-manager** does the signing.
+  controller-manager down → stuck at `Approved`, never `Issued` (drill C4 would show this).
+- the private key never goes to the cluster. Only the CSR (public key + CN/O) does.
+- nothing creates a "user" object. jane exists only as the CN inside a cert the CA signed.
+
 - `Forbidden` at step 7 is GOOD news: authentication worked, RBAC just hasn't granted anything yet.
   `Unauthorized` would mean the cert is wrong.
 - the 3 CSR fields you must get right: `request`, `signerName`, `usages: ["client auth"]`.
