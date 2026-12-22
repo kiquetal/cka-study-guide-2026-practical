@@ -68,6 +68,53 @@ vagrant ssh cp -c 'kubectl get pods -n kube-system'
 
 If a worker is missing, re-run its provisioner: `vagrant provision worker1`.
 
+## Snapshots — reset the whole lab in about a minute
+
+A known-good state is saved as a libvirt snapshot on all three VMs. After a drill that
+goes wrong, restore it instead of repairing by hand. Run on the **host**, in this folder.
+
+| Snapshot | Taken | State |
+|----------|-------|-------|
+| `clean-v1.37.1` | 2026-12-21 | v1.37.1, all `kube-system` Running, etcd on `/var/lib/etcd`, etcdctl/etcdutl 3.7.0 on cp, no test objects (only Deployment `web` in `default`) |
+
+```bash
+sg libvirt -c "vagrant snapshot list"                         # what exists
+sg libvirt -c "vagrant halt cp worker1"                       # stop first (see below)
+sg libvirt -c "vagrant snapshot restore clean-v1.37.1 --no-start"   # all VMs
+sg libvirt -c "vagrant up cp worker1 --no-provision"
+# wait ~2 min, then on cp: kubectl get pods -n kube-system
+```
+
+Restore one VM only: `vagrant snapshot restore cp clean-v1.37.1 --no-start`.
+
+Take a new one after a healthy milestone (e.g. after the `kubeadm upgrade` lab), and
+add a row to the table:
+
+```bash
+sg libvirt -c "vagrant halt cp worker1"
+sg libvirt -c "vagrant snapshot save clean-v1.37.4"           # name = version + state
+sg libvirt -c "vagrant up cp worker1 --no-provision"
+```
+
+Delete an old one: `vagrant snapshot delete clean-v1.37.1`.
+
+**Rules:**
+- **Snapshot and restore with the VMs halted.** A live snapshot also saves RAM.
+  Restoring it puts the guest clock back in time, which confuses etcd leases and TLS
+  "not yet valid" checks.
+- **Check health before saving.** A snapshot of a broken cluster is a broken backup
+  (the controller-manager once sat in CrashLoopBackOff for 12 days unnoticed).
+- **Restore all three VMs together.** cp and the workers must agree: a worker restored
+  without cp can hold node certs or state the control plane no longer knows.
+- **Right after boot**, `kubectl` may say `Forbidden` and pods show `Unknown` for
+  1–2 minutes. Wait; it's the API server warming up and kubelets reporting in.
+- Snapshots are internal qcow2 snapshots. They live inside the disk images under
+  `/var/lib/libvirt/images/` and grow as the VM writes data; `vagrant destroy` removes
+  them too.
+
+> 🎯 Exam note: the exam has no snapshots. This is only to save lab time. Still fix
+> drills by hand first; restore only when the fix is done or you're stuck.
+
 ## Changing the Kubernetes version
 
 Edit `K8S_MINOR` in [`provision/common.sh`](provision/common.sh) (e.g. `v1.37` →
