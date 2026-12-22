@@ -72,6 +72,62 @@ roleRef:
 - verify: `kubectl auth can-i list replicasets.apps --as=jane -n dev` → yes;
   `kubectl auth can-i delete pods --as=jane -n dev` → no.
 
+### Creating a user: the 7 steps (Crowell fig. 3.12), with the commands
+
+```
+ private key → CSR file → k8s CSR object → approve → extract cert → kubeconfig → act as user
+```
+
+```bash
+# run on: cp
+# 1. generate a private key
+openssl genrsa -out jane.key 2048
+
+# 2. create the CSR file  (CN = username, O = group)
+openssl req -new -key jane.key -subj "/CN=jane/O=dev" -out jane.csr
+
+# 3. create the Kubernetes CSR object
+cat <<EOF2 | kubectl apply -f -
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: jane
+spec:
+  request: $(base64 -w0 < jane.csr)
+  signerName: kubernetes.io/kube-apiserver-client
+  expirationSeconds: 86400
+  usages: ["client auth"]
+EOF2
+kubectl get csr jane                      # CONDITION: Pending
+
+# 4. approve the request
+kubectl certificate approve jane          # CONDITION: Approved,Issued
+
+# 5. extract the signed certificate
+kubectl get csr jane -o jsonpath='{.status.certificate}' | base64 -d > jane.crt
+openssl x509 -in jane.crt -noout -subject -dates     # check CN/O and expiry
+
+# 6. add jane to a kubeconfig (a separate file, so the admin config stays untouched)
+kubectl config set-credentials jane --client-certificate=jane.crt \
+  --client-key=jane.key --embed-certs=true --kubeconfig=jane.kubeconfig
+kubectl config set-cluster kubernetes --server=https://192.168.56.10:6443 \
+  --certificate-authority=/etc/kubernetes/pki/ca.crt --embed-certs=true \
+  --kubeconfig=jane.kubeconfig
+kubectl config set-context jane@kubernetes --cluster=kubernetes --user=jane \
+  --kubeconfig=jane.kubeconfig
+kubectl config use-context jane@kubernetes --kubeconfig=jane.kubeconfig
+
+# 7. assume the user
+kubectl --kubeconfig=jane.kubeconfig get pods      # Forbidden until a RoleBinding exists
+kubectl auth can-i list pods --as=jane -n dev      # same check, from the admin side
+```
+
+- `Forbidden` at step 7 is GOOD news: authentication worked, RBAC just hasn't granted anything yet.
+  `Unauthorized` would mean the cert is wrong.
+- the 3 CSR fields you must get right: `request`, `signerName`, `usages: ["client auth"]`.
+- `ca.crt` is root-only: run step 6 with `sudo`, or copy it first (`sudo cat .../ca.crt > ca.crt`).
+- full walkthrough: [`labs/01-user-csr-and-kubeconfig.md`](../domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md)
+
 📎 **related:**
 [`domains/01-cluster-architecture/notes-rbac-auth-can-i.md`](../domains/01-cluster-architecture/notes-rbac-auth-can-i.md) ·
 [RBAC diagram](../domains/01-cluster-architecture/diagrams/02-rbac.png)
