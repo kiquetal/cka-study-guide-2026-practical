@@ -3,8 +3,8 @@
 🎯 **Domain 01 — Cluster Architecture (25%)** → **Manage the lifecycle of Kubernetes
 clusters**. ⏱️ Budget: **20 min** · 🖥️ Environment: **vagrant-kubeadm** (cp)
 
-> 🕓 **In progress** (2026-12-21). Snapshot save done. Restore not yet done. The path
-> below is the real one, wrong turns included.
+> ✅ Solved live on 2026-12-21 (about 35 min including setup; the 20 min budget ran
+> over). The path below is the real one, wrong turns included.
 
 ---
 
@@ -52,11 +52,57 @@ ships inside the etcd image.
 | 5 | same flags, `snapshot save /opt/backup/etcd-snap.db` | `Snapshot saved`, 4.1 MB, `etcd-version 3.7.0` | saved. |
 | 6 | `kubectl get deploy before-backup` | `NotFound` | ⚠️ **Order mistake:** the marker Deployment was never created, so the snapshot doesn't contain it. Create it, then save the snapshot again. |
 
-_Restore: to be filled in._
+## Path I actually took — verify, restore, switch  _(run on: cp)_
+
+| # | Command | What I saw | What it told me |
+|---|---------|-----------|-----------------|
+| 1 | `kubectl create deploy before-backup --image=nginx`, then `snapshot save` again to the same path | new file at 01:07 | the snapshot now contains the marker. Any image works; the Deployment only proves which data the cluster runs on. |
+| 2 | `etcdctl snapshot --help` | only `save` | in etcd 3.7, `status` and `restore` are gone from `etcdctl`. |
+| 3 | `sudo etcdutl snapshot --write-out=table status /opt/backup/etcd-snap.db` | revision 918796, 570 keys, 4.1 MB, 3.7.0 | verified. No endpoint or certs: `etcdutl` only reads the file. |
+| 4 | `kubectl create deploy after-backup --image=nginx` | — | this one is NOT in the snapshot. |
+| 5 | `sudo etcdutl --data-dir /var/lib/etcd-restored snapshot restore /opt/backup/etcd-snap.db` | restore ran | ⚠️ **Typo:** `etcd-restored` instead of `etcd-restore`. The grader checks the exact path. Ran it again with the right name (restore refuses an existing folder). |
+| 6 | edit `/etc/kubernetes/manifests/etcd.yaml`: the `etcd-data` volume `hostPath.path` → `/var/lib/etcd-restore` | — | only the node-side path changes. Inside the container it is still `/var/lib/etcd`, so `--data-dir` and `mountPath` stay. |
+| 7 | wait ~1 min, `kubectl get deploy before-backup after-backup` | `before-backup 1/1`, `after-backup NotFound` | the cluster runs on the restored data. Done. |
+
+```
+hostPath  /var/lib/etcd-restore   (folder on the node)  ← the only change
+   │ mounted into the container at
+mountPath /var/lib/etcd           (inside the container)
+   │ etcd reads
+--data-dir=/var/lib/etcd
+```
+Changing all three consistently also works. Changing only `--data-dir` breaks it: the
+container looks for a path that isn't mounted.
+
+## Solution (short)  _(run on: cp, as root)_
+
+```bash
+kubectl create deploy before-backup --image=nginx
+ETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379 \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  snapshot save /opt/backup/etcd-snap.db
+etcdutl snapshot status /opt/backup/etcd-snap.db -w table
+kubectl create deploy after-backup --image=nginx
+etcdutl snapshot restore /opt/backup/etcd-snap.db --data-dir /var/lib/etcd-restore
+vim /etc/kubernetes/manifests/etcd.yaml      # etcd-data hostPath.path: /var/lib/etcd-restore
+# wait ~1 min
+kubectl get deploy before-backup after-backup
+```
+
+## Reset  _(run on: cp)_
+
+```bash
+cp /root/.lab-backup/manifests-2026-12-21/etcd.yaml /etc/kubernetes/manifests/etcd.yaml
+# wait ~1 min: back on /var/lib/etcd (after-backup exists again)
+kubectl delete deploy before-backup after-backup
+rm -rf /var/lib/etcd-restored
+```
 
 ---
 
-## Lessons so far
+## Lessons
 
 - **`apt install etcd` on Ubuntu installs a second etcd server.** Never install the
   server package on a kubeadm node. Use the release tarball matching the image tag.
@@ -69,6 +115,12 @@ _Restore: to be filled in._
   Grep the whole file; `tail -n 20` misses it because etcd logs a lot.
 - **Test with `member list` before `snapshot save`.**
 - **`sudo -i` drops your variables** (`$ENDPOINTS`). Set them again as root.
+- **Snapshot order matters.** Create what must survive *before* `snapshot save`.
+- **Without `--data-dir`, restore writes into the current folder.** Always give it, and
+  check with `ls <dir>` (expect `member`).
+- **Change the `hostPath`, not just `--data-dir`.** The flag is a path inside the
+  container; the volume decides which node folder that is.
+- **`kubectl` is down ~1 min after the manifest edit.** Wait; don't edit again.
 - **`apply request took too long`** in the etcd log = slow disk. Harmless on the lab;
   on a real cluster it points at the disk under etcd.
 
