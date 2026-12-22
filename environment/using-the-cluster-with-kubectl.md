@@ -48,7 +48,7 @@ Keep the lab config in its own file and point at it only when you want the lab.
 
 ```bash
 # One-time: pull the admin kubeconfig off the control-plane into a SEPARATE file
-cd /mydata/codes/2026/cka-study-guide-2026-practical/environment/vagrant-kubeadm
+cd environment/vagrant-kubeadm        # from the repo root
 sg libvirt -c "vagrant ssh cp -c 'cat /home/vagrant/.kube/config'" \
   | grep -v -E 'Unrecognized|^\[fog\]' > ~/.kube/cka-lab.config
 chmod 600 ~/.kube/cka-lab.config      # it holds admin creds — treat as a secret
@@ -89,7 +89,7 @@ No host config involved at all. This is also how the real CKA exam works: you SS
 to a node and run `kubectl` there.
 
 ```bash
-cd /mydata/codes/2026/cka-study-guide-2026-practical/environment/vagrant-kubeadm
+cd environment/vagrant-kubeadm        # from the repo root
 sg libvirt -c "vagrant ssh cp"
 # inside cp:
 kubectl get nodes          # ~/.kube/config already set up on the node
