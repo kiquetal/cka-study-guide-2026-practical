@@ -87,6 +87,9 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Join a worker (on worker) | `sudo kubeadm join <API>:6443 --token ... --discovery-token-ca-cert-hash sha256:...` |
 | Reset a node to redo a join | `sudo kubeadm reset -f` |
 | Upgrade plan | `sudo kubeadm upgrade plan` |
+| Which kube packages are frozen? | `apt-mark showhold` |
+| Upgrade a held package | `apt-mark unhold kubeadm && apt-get update && apt-get install -y kubeadm='1.37.4-*' && apt-mark hold kubeadm` |
+| Error "Held packages were changed" | you forgot `apt-mark unhold` |
 | etcd: which version to match | `grep image: /etc/kubernetes/manifests/etcd.yaml` |
 | etcd: test the connection first | `etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key member list` |
 | etcd snapshot save (server, needs certs) | `etcdctl <same flags> snapshot save /opt/backup/etcd-snap.db` |

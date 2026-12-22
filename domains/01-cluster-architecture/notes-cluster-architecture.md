@@ -151,6 +151,12 @@ kubectl drain <worker> --ignore-daemonsets
 kubectl uncordon <worker>
 ```
 
+> **Why `apt-mark`?** kubeadm installs hold the kube packages (`apt-mark showhold`) so a
+> plain `apt-get upgrade` can't move them out of order. A held package refuses a new
+> version: `E: Held packages were changed and -y was used without
+> --allow-change-held-packages`. So: `unhold` → install the exact version → `hold`
+> again, one package at a time, as on the kubernetes.io upgrade page.
+
 ---
 
 ## 5. kubeconfig & contexts
