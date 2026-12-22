@@ -59,6 +59,8 @@ Then install a CNI (the node stays `NotReady` until you do).
 
 ## 2. RBAC — who can do what
 
+![RBAC](diagrams/02-rbac.png)
+
 ```
    SUBJECT (user / group / serviceaccount)
         │  bound by

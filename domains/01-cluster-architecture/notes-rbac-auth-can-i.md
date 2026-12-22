@@ -6,6 +6,8 @@ identity or, via impersonation, for any user/group/ServiceAccount.
 
 ---
 
+![RBAC: who can do what, where, and how to prove it](diagrams/02-rbac.png)
+
 ## The idea (theory)
 
 `kubectl auth can-i <verb> <resource>` asks the API server's authorization layer
