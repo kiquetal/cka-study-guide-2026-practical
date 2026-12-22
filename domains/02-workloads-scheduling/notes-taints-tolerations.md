@@ -3,7 +3,7 @@
 🎯 **Exam scope:** Workloads & Scheduling (15%), and a very common clue in
 Troubleshooting (30%) when a pod is stuck `Pending`.
 
-> **Seen live:** during [Lab 00 — first cluster bring-up](../../01-cluster-architecture/labs/00-first-cluster-bringup.md),
+> **Seen live:** during [Lab 00 — first cluster bring-up](../01-cluster-architecture/labs/00-first-cluster-bringup.md),
 > CoreDNS stayed `Pending` right after installing the CNI. The event said:
 > `FailedScheduling ... 1 node(s) had untolerated taint {node.kubernetes.io/not-ready}`.
 > Once Calico made the node `Ready`, the taint was removed and CoreDNS scheduled
@@ -658,4 +658,4 @@ spec:
 Exam speed: `kubectl run web --image=nginx --dry-run=client -o yaml > web.yaml`,
 then add the `nodeSelector`.
 
-Back to [domain index](../README.md) · [repo index](../../README.md).
+Back to [domain index](README.md) · [repo index](../../README.md).
