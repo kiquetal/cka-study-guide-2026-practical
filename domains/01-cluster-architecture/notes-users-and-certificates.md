@@ -39,6 +39,8 @@ Authentication and authorization are separate steps:
     that user exists. It matches nobody until someone presents `CN=jane`.
   - ServiceAccounts are different: they are real namespaced objects.
 
+![Create a user](diagrams/03-user-csr.png)
+
 ## How it works / flow — what `kubectl certificate approve` does
 
 1. `approve` sets the CSR condition to `Approved`.

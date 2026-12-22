@@ -74,6 +74,8 @@ roleRef:
 
 ### Creating a user: the 7 steps (Crowell fig. 3.12), with the commands
 
+![Create a user](../domains/01-cluster-architecture/diagrams/03-user-csr.png)
+
 ```
  private key → CSR file → k8s CSR object → approve → extract cert → kubeconfig → act as user
 ```

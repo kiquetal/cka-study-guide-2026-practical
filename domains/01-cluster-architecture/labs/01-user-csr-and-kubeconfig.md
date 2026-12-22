@@ -18,6 +18,8 @@ and authorization separately.
 > sg libvirt -c "vagrant ssh cp"
 > ```
 
+![Create a user: key, CSR, approve, cert, kubeconfig](../diagrams/03-user-csr.png)
+
 ---
 
 ## Step 1 — Create the user's key and CSR  _(run on: cp)_
