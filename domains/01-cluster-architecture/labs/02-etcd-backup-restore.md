@@ -91,13 +91,28 @@ vim /etc/kubernetes/manifests/etcd.yaml      # etcd-data hostPath.path: /var/lib
 kubectl get deploy before-backup after-backup
 ```
 
-## Reset  _(run on: cp)_
+## After the restore — three surprises  _(run on: cp)_
+
+| What I saw | Why |
+|---|---|
+| `etcd-cp` missing from `kubectl get pods` for a moment | the restored data held the **old mirror pod**. The kubelet deleted it (`Deleted mirror pod as it didn't match the static Pod`) and created a new one. The etcd container kept running. |
+| `kubectl logs etcd-cp` → `container "etcd" ... is not available` | the new mirror pod's status didn't list the container yet. The log file was fine, in a **new folder** (the pod UID changed): `/var/log/pods/kube-system_etcd-cp_<new-uid>/etcd/0.log`. |
+| `kubectl get deploy after-backup` → `NotFound`, but `kubectl get deploy` **lists it** | the API server's **watch cache** still held the pre-restore state. A GET by name reads etcd; a LIST is served from the cache. The kubernetes.io page says to restart the API server after a restore for this reason. |
+
+Restart the API server after a restore (move its manifest out of the folder and back):
+```bash
+mv /etc/kubernetes/manifests/kube-apiserver.yaml /root/ && sleep 15 \
+  && mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/
+```
+
+## Reset  _(run on: cp, as root)_
 
 ```bash
 cp /root/.lab-backup/manifests-2026-12-21/etcd.yaml /etc/kubernetes/manifests/etcd.yaml
-# wait ~1 min: back on /var/lib/etcd (after-backup exists again)
+sleep 60                                    # etcd back on /var/lib/etcd
+# restart the API server (see above) so its cache matches etcd again
 kubectl delete deploy before-backup after-backup
-rm -rf /var/lib/etcd-restored
+rm -rf /var/lib/etcd-restore /var/lib/etcd-restored
 ```
 
 ---
@@ -121,6 +136,8 @@ rm -rf /var/lib/etcd-restored
 - **Change the `hostPath`, not just `--data-dir`.** The flag is a path inside the
   container; the volume decides which node folder that is.
 - **`kubectl` is down ~1 min after the manifest edit.** Wait; don't edit again.
+- **Restart the API server after a restore.** Its watch cache can keep showing objects
+  that are no longer in etcd (LIST shows them, GET says `NotFound`).
 - **`apply request took too long`** in the etcd log = slow disk. Harmless on the lab;
   on a real cluster it points at the disk under etcd.
 
