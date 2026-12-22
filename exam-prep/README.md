@@ -1,8 +1,15 @@
 # Exam Prep (planned — later increment)
 
-> **Status:** Placeholder. Content will be added in a later increment.
+> **Status:** Partly built. `memory-muscle.md` is ready; the rest is planned.
 
-Planned files:
+## Ready
+
+- **[`memory-muscle.md`](memory-muscle.md)** — one-liners to drill until they're
+  reflex: exam setup (alias, `$do`), contexts, YAML generation, debugging,
+  troubleshooting, nodes, kubeadm lifecycle (etcd save, verify, restore, apiserver
+  restart), storage. Cover the right column and type from memory.
+
+## Planned
 
 - **`logistics.md`** — booking the exam, the PSI proctored environment, allowed
   documentation during the exam, [killer.sh](https://killer.sh) practice sessions,
