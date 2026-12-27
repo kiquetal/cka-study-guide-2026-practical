@@ -21,6 +21,19 @@ on the exam.
 - **Isolation:** nodes sit on a private network `192.168.56.0/24`; nothing is published
   to your host. `vagrant destroy` removes everything.
 
+## Current working setup
+
+- **Active nodes: `cp` + `worker1` only.** `worker2` stays halted to save RAM. Start
+  the lab with:
+  ```bash
+  sg libvirt -c "vagrant up cp worker1 --no-provision"
+  ```
+- **Kubeconfig:** on the host at `~/.kube/cka-lab.config` (alias `kcka`), copied from
+  `cp` as described in
+  [`../using-the-cluster-with-kubectl.md`](../using-the-cluster-with-kubectl.md). It is
+  not in the repo on purpose: it holds cluster-admin credentials, and `.gitignore`
+  excludes `kubeconfig*`. A timeout on `192.168.56.10:6443` usually means the VMs are off.
+
 ## Files
 
 ```
