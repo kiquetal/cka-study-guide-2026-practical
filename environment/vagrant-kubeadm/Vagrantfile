@@ -4,10 +4,13 @@
 # CKA lab: 1 control-plane + 2 workers, exam-realistic (real kubeadm + systemd kubelet).
 # Provider: libvirt/KVM (best on Pop!_OS). See ../preflight-check.md first.
 #
-# Lifecycle:
-#   vagrant up --provider=libvirt     # build all 3 nodes
-#   vagrant ssh cp                     # shell into the control-plane
-#   vagrant destroy -f                 # remove everything (host untouched)
+# Daily use (the cluster is already built): ONLY cp + worker1. worker2 stays halted.
+#   sg libvirt -c "vagrant up cp worker1 --no-provision"   # start the lab
+#   sg libvirt -c "vagrant halt cp worker1"                # stop the lab
+#   vagrant ssh cp                                         # shell into the control-plane
+#
+# Full rebuild only (destroys state, re-runs provisioning on all 3 nodes):
+#   vagrant destroy -f && vagrant up --provider=libvirt
 #
 # All nodes live on a private network 192.168.56.0/24. Nothing is exposed to your host
 # beyond that private net, so the cluster is fully isolated.
