@@ -152,6 +152,37 @@ kubectl get pods -n kube-system -l k8s-app=kube-dns    # CoreDNS healthy?
 ```
 CoreDNS down → every in-cluster name fails. Classic cascading symptom.
 
+### How a short name like `web` gets resolved
+
+![DNS search list and CoreDNS](diagrams/01-dns-search-coredns.png)
+
+*Commands numbered 1–6 like the boxes: [just below](#dns-lookup-commands). Seen live in
+[task 09](../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md).*
+
+<a id="dns-lookup-commands"></a>
+```bash
+# 1. the app asks for a short name
+kubectl -n dns-lab run t --image=busybox:1.28 --rm -it --restart=Never -- nslookup web
+# 2. what the pod's resolver will use (written by the kubelet)
+kubectl -n dns-lab run t --image=busybox:1.28 --rm -it --restart=Never -- cat /etc/resolv.conf
+# 3. skip the search list: ask for the FQDN (trailing dot = absolute)
+kubectl -n dns-lab run t --image=busybox:1.28 --rm -it --restart=Never -- nslookup web.dns-lab.svc.cluster.local.
+# 4. the DNS Service and its pods
+kubectl -n kube-system get svc kube-dns
+kubectl -n kube-system get pods -l k8s-app=kube-dns -o wide
+# 5. the Corefile (a ConfigMap, not a static pod manifest)
+kubectl -n kube-system get cm coredns -o yaml
+# 6. the domain the kubelet hands to pods; must match the Corefile's `kubernetes` line
+sudo grep -A1 clusterDNS /var/lib/kubelet/config.yaml; sudo grep clusterDomain /var/lib/kubelet/config.yaml
+```
+
+- `ndots:5`: a name with fewer than 5 dots is tried with each `search` domain first.
+  `web` → `web.dns-lab.svc.cluster.local` → `web.svc.cluster.local` → `web.cluster.local` → `web`.
+- When every try fails, busybox only prints the name you typed (`can't resolve 'web'`).
+- CoreDNS answers only for the zone on its `kubernetes` line. Anything else goes to
+  `forward . /etc/resolv.conf` (the node's resolvers), which returns NXDOMAIN for
+  cluster names.
+
 ---
 
 ## 5. Exam-speed checklist

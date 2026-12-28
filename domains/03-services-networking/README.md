@@ -25,7 +25,7 @@ Where each official objective is covered. § = section number inside the note.
 | Use ClusterIP, NodePort, LoadBalancer service types and endpoints | [`notes-services-networking.md`](notes-services-networking.md) §0, §1 |
 | Use the Gateway API to manage Ingress traffic | [`notes-services-networking.md`](notes-services-networking.md) §2 |
 | Know how to use Ingress controllers and Ingress resources | [`notes-services-networking.md`](notes-services-networking.md) §2 |
-| Understand and use CoreDNS | [`notes-services-networking.md`](notes-services-networking.md) §4 |
+| Understand and use CoreDNS | [`notes-services-networking.md`](notes-services-networking.md) §4 ([diagram](diagrams/01-dns-search-coredns.png)) · 🧪 [`../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md`](../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md) |
 
 ## Study material here
 
