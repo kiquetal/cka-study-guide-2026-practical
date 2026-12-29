@@ -107,6 +107,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | etcd backup/restore, RBAC, upgrades | `domains/01-cluster-architecture/notes-cluster-architecture.md` |
 | cert expired / kubeadm PKI / renew certs | `domains/01-cluster-architecture/notes-kubeadm-certificates.md` |
 | check if a user/SA can do X (RBAC) | `domains/01-cluster-architecture/notes-rbac-auth-can-i.md` |
+| get a ServiceAccount token / what changed since v1.24 | `domains/01-cluster-architecture/notes-serviceaccount-tokens.md` |
 | what troubleshooting problems are left to practice | `domains/05-troubleshooting/tasks/BACKLOG.md` |
 | node NotReady, kubelet running but can't reach API | `domains/05-troubleshooting/tasks/01-kubelet-wrong-api-port.md` |
 | kubectl refused, API server static pod crash-loops | `domains/05-troubleshooting/tasks/02-apiserver-bad-flag.md` |

@@ -23,7 +23,7 @@ Where each official objective is covered. § = section number inside the note.
 
 | Objective | Covered in |
 |-----------|------------|
-| Manage role based access control (RBAC) | [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §2 · [`notes-rbac-auth-can-i.md`](notes-rbac-auth-can-i.md) · [`notes-users-and-certificates.md`](notes-users-and-certificates.md) · 🧪 [`labs/01-user-csr-and-kubeconfig.md`](labs/01-user-csr-and-kubeconfig.md) |
+| Manage role based access control (RBAC) | [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §2 · [`notes-rbac-auth-can-i.md`](notes-rbac-auth-can-i.md) · [`notes-users-and-certificates.md`](notes-users-and-certificates.md) · [`notes-serviceaccount-tokens.md`](notes-serviceaccount-tokens.md) · 🧪 [`labs/01-user-csr-and-kubeconfig.md`](labs/01-user-csr-and-kubeconfig.md) |
 | Prepare underlying infrastructure for installing a Kubernetes cluster | 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) · [`notes-kubelet-systemd-journald.md`](notes-kubelet-systemd-journald.md) · [`../../environment/notes-libvirt-nat-and-node-ips.md`](../../environment/notes-libvirt-nat-and-node-ips.md) |
 | Create and manage Kubernetes clusters using kubeadm | [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §1, §5 · [`notes-cluster-architecture-diagram.md`](notes-cluster-architecture-diagram.md) · [`notes-interacting-with-control-plane.md`](notes-interacting-with-control-plane.md) · [`notes-kubeadm-certificates.md`](notes-kubeadm-certificates.md) · 🧪 [`labs/00-first-cluster-bringup.md`](labs/00-first-cluster-bringup.md) · 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) |
 | Manage the lifecycle of Kubernetes clusters (upgrades, etc.) | 🧪 [`labs/02-etcd-backup-restore.md`](labs/02-etcd-backup-restore.md) · [`notes-cluster-architecture.md`](notes-cluster-architecture.md) §3 (etcd backup/restore), §4 (upgrade), §7 (v1.37) · [`notes-kubeadm-certificates.md`](notes-kubeadm-certificates.md) (cert renewal) · [`notes-interacting-with-control-plane.md`](notes-interacting-with-control-plane.md) (etcdctl) |
@@ -53,6 +53,8 @@ Where each official objective is covered. § = section number inside the note.
   `kubectl auth can-i` / `--list` / `--as` impersonation (lab-verified).
 - 📖 [`notes-users-and-certificates.md`](notes-users-and-certificates.md) — why Kubernetes has
   no user registry, what `certificate approve` does, how to see issued certs.
+- 📖 [`notes-serviceaccount-tokens.md`](notes-serviceaccount-tokens.md) — SA tokens since
+  v1.24 (no Secret, TokenRequest), `create token`, and how to list what an SA/user can do.
 - 🧪 [`labs/00-first-cluster-bringup.md`](labs/00-first-cluster-bringup.md) — stand up
   the control plane by hand (kubeadm init → kubeconfig → CNI → Ready).
 - 🧪 [`labs/configuring-worker2.md`](labs/configuring-worker2.md) — configure a bare

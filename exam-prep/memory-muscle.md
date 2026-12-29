@@ -87,6 +87,11 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Everything jane can do | `k auth can-i --list --as=jane -n dev` |
 | Script check (exit 0 = yes) | `k auth can-i get pods --as=jane -n dev --quiet; echo $?` |
 
+| Token for a ServiceAccount (no Secret since v1.24) | `k -n dev create token build --duration=10m` |
+| Who am I / who is this identity? | `k auth whoami` / `k auth whoami --as=jane` |
+| Which bindings name an SA? | `k get rolebindings,clusterrolebindings -A -o wide \| grep -E 'NAME\|dev/build'` |
+| Everything an SA can do | `k auth can-i --list --as=system:serviceaccount:dev:build -n dev` |
+
 > Always pass `-n` for namespaced checks. `apiGroups: ["core"]` is wrong; core is `""`.
 
 ## Nodes / scheduling
