@@ -177,6 +177,81 @@ A pod stuck `Running 0/1` is almost always a failing **readiness** probe.
 
 ---
 
+## 5b. Sidecar containers — an init container with `restartPolicy: Always`  🆕
+
+A **sidecar** is an `initContainers` entry with `restartPolicy: Always`. It starts in the
+init sequence, then keeps running next to the app. GA since v1.33.
+
+```
+ time ───────────────────────────────────────────────────────────────────▶
+
+ regular init   [wait-init ████]  exits 0 ─┐
+ (no policy)                               │ next init starts when it FINISHES
+                                           ▼
+ sidecar        . . . . . . . . . [log-shipper ███████████████████████████████]
+ (init +                           │ restarts itself if it exits               │
+  restartPolicy:                   │                                           │
+  Always)                          │ next one starts when it has STARTED       │ stopped
+                                   │ (or its startupProbe passed)              │ AFTER the
+                                   ▼                                           │ app
+ app            . . . . . . . . . . . . . . . . [app ██████████████████████]   │
+ (containers:)                                    │ runs, can exit              │
+                                                  ▼                             ▼
+ pod phase      Init:0/2 ─────── Init:1/2 ─────── Running (2/2) ──── app exits ─ sidecar stopped
+
+ STARTUP order  : init containers in order  →  sidecars count as "done" once STARTED
+ SHUTDOWN order : app first, then sidecars (reverse order)
+ JOB            : completes when the app finishes; the sidecar does not block it
+```
+
+| | regular init | sidecar (`restartPolicy: Always`) | old trick: 2nd entry in `containers:` |
+|---|---|---|---|
+| Runs | once, must exit 0 | whole pod life | whole pod life |
+| Next step waits for | it to finish | it to **start** | nothing (no ordering) |
+| Crashes | pod policy retries | restarted on its own | pod policy |
+| Blocks a Job from finishing | n/a | **no** | **yes** |
+| Stops | n/a | after the app | with the pod |
+
+```yaml
+spec:
+  initContainers:
+  - name: wait-init            # regular init: runs once
+    image: busybox:1.36
+    command: ["sh","-c","sleep 5"]
+  - name: log-shipper          # sidecar: this one field is the whole difference
+    image: busybox:1.36
+    command: ["sh","-c","tail -F /logs/app.log"]
+    restartPolicy: Always
+    volumeMounts: [{name: logs, mountPath: /logs}]
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","while true; do date >> /logs/app.log; sleep 2; done"]
+    volumeMounts: [{name: logs, mountPath: /logs}]
+  volumes: [{name: logs, emptyDir: {}}]
+```
+
+Verified on the lab (v1.37, 2026-12-28):
+
+```text
+0/2 Init:0/2   → 0/2 Init:1/2   → 2/2 Running          # 2/2 = sidecar + app
+wait-init    terminated  Completed  exitCode 0
+log-shipper  running     ready=true                     # still running
+kubectl logs demo -c log-shipper  → shows the app's lines (shared emptyDir)
+```
+
+- Field names: **container-level** `restartPolicy` (inside `initContainers[]`) is a
+  different field from the **pod-level** `spec.restartPolicy`.
+- ⚠️ On v1.37 the API **accepted** `restartPolicy: OnFailure` on an init container
+  (`kubectl explain pod.spec.initContainers.restartPolicy`: "overrides the pod-level
+  restart policy"). Per-container restart policy exists now, with `restartPolicyRules`.
+  Only `Always` on an init container gives the sidecar lifecycle above. I did not test
+  what `OnFailure`/`Never` change on an init container.
+- Debug a sidecar like any container: `kubectl logs <pod> -c <name>`, and
+  `kubectl get pod <pod> -o jsonpath='{.status.initContainerStatuses}'`.
+
+---
+
 ## 6. Exam-speed checklist
 
 ```
