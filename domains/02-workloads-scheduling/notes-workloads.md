@@ -211,10 +211,20 @@ init sequence, then keeps running next to the app. GA since v1.33.
 | | regular init | sidecar (`restartPolicy: Always`) | old trick: 2nd entry in `containers:` |
 |---|---|---|---|
 | Runs | once, must exit 0 | whole pod life | whole pod life |
-| Next step waits for | it to finish | it to **start** | nothing (no ordering) |
+| Next step (next init, then the app) waits for | it to **finish** | it to **start** | nothing (no ordering) |
 | Crashes | pod policy retries | restarted on its own | pod policy |
 | Blocks a Job from finishing | n/a | **no** | **yes** |
 | Stops | n/a | after the app | with the pod |
+
+**The rule: the app starts only after every init step before it is done.**
+
+- Regular init: the app waits until it has **finished** (exit 0). If it fails, the app never starts.
+- Sidecar: the app waits only until it has **started**, or until its `startupProbe` passes.
+  A sidecar never finishes, so "finished" would block forever.
+- Order matters: `initContainers[]` run top to bottom. A sidecar listed before a regular init is
+  already running when that init runs. Listed after it, the sidecar starts only once the init is done.
+- Want the app to wait until the sidecar is really ready, not just launched? Give the sidecar a
+  `startupProbe`.
 
 <a id="sidecar-yaml"></a>
 ```yaml
