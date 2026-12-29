@@ -192,6 +192,79 @@ spec:
 > the node's labels change later, a running pod is **not** evicted. (Contrast with
 > a `NoExecute` taint, which *does* evict.)
 
+### 3a. YAML map — what nests under what
+
+```
+spec
+├─ nodeSelector:                      ← flat map, AND only (key: value)
+│     disk: ssd
+│
+└─ affinity
+   └─ nodeAffinity
+      │
+      ├─ requiredDuringSchedulingIgnoredDuringExecution        HARD (FILTER)
+      │    └─ nodeSelectorTerms:                  ← LIST   items are OR'd
+      │         └─ - matchExpressions:            ← LIST   items are AND'd
+      │               - key: disk
+      │                 operator: In              (In NotIn Exists DoesNotExist Gt Lt)
+      │                 values: ["ssd"]           ← always a LIST of strings
+      │
+      └─ preferredDuringSchedulingIgnoredDuringExecution       SOFT (SCORE)
+           └─ - weight: 50                        ← LIST item, weight 1-100
+                preference:                       ← NODE affinity nests under "preference"
+                  matchExpressions:
+                  - key: disk
+                    operator: In
+                    values: ["ssd"]
+
+   shape differences to memorize
+   ─────────────────────────────────────────────────────────────────────────
+   required  : no weight, starts at nodeSelectorTerms
+   preferred : a list of {weight, preference}; "preference" has the same
+               matchExpressions as a term
+   pod (anti)affinity preferred uses  podAffinityTerm  instead of  preference
+   (section 4b), and its required form is a list of terms directly.
+```
+
+### 3b. Mix `required` + `preferred` — "prefer X, but run elsewhere if no match"
+
+Use both in one pod. `required` is the wall (FILTER). `preferred` only ranks the nodes
+that passed the wall (SCORE). If no node matches the preference, the pod still schedules
+on one of the allowed nodes.
+
+```
+   nodes:  A (zone a, disk=ssd)   B (zone a, disk=hdd)   C (zone c, disk=ssd)
+
+   required  : zone In [a]          → FILTER   : C is dropped (wrong zone)
+   preferred : disk In [ssd] (50)   → SCORE    : A gets +50, B gets +0
+
+   ┌──────── FILTER (required) ────────┐   ┌────── SCORE (preferred) ──────┐
+   │ A ✔   B ✔   C ✘ (zone c)          │ → │ A ★ +50   B +0                │ → pod on A
+   └───────────────────────────────────┘   └───────────────────────────────┘
+
+   A is full or has no ssd label?   B is still allowed → pod goes to B (not Pending).
+   Zone a has no nodes at all?      required fails      → pod Pending.
+```
+
+- The preference is a **bias**, not a promise. `weight` (1–100) adds to the node's score
+  next to other scoring rules, so a heavily loaded ssd node can still lose.
+- Several `preferred` terms add up: a node matching both `weight: 80` and `weight: 20`
+  gets 100.
+- Only `required` can leave a pod `Pending`. `preferred` never does.
+
+Verified on the lab (only `worker1` schedulable: `cp` tainted, `worker2` halted),
+2026-12-28. Two pods, same label `disk=ssd`, no node carries it:
+
+```text
+NAME  READY  STATUS   NODE
+pref  1/1    Running  worker1     ← preferred: no match, still scheduled
+req   0/1    Pending  <none>      ← required: FailedScheduling
+  0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector,
+  2 node(s) had untolerated taint(s).
+```
+After `kubectl label node worker1 disk=ssd` and recreating both pods, both landed on
+`worker1`. (Placement can't be changed on a running pod, so delete and recreate.)
+
 ---
 
 ## 4. Pod affinity / anti-affinity — place relative to OTHER pods
