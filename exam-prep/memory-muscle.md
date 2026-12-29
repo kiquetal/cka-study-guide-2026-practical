@@ -86,13 +86,60 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Can a group? | `k auth can-i list pods --as=jane --as-group=devs -n dev` |
 | Everything jane can do | `k auth can-i --list --as=jane -n dev` |
 | Script check (exit 0 = yes) | `k auth can-i get pods --as=jane -n dev --quiet; echo $?` |
-
 | Token for a ServiceAccount (no Secret since v1.24) | `k -n dev create token build --duration=10m` |
 | Who am I / who is this identity? | `k auth whoami` / `k auth whoami --as=jane` |
 | Which bindings name an SA? | `k get rolebindings,clusterrolebindings -A -o wide \| grep -E 'NAME\|dev/build'` |
 | Everything an SA can do | `k auth can-i --list --as=system:serviceaccount:dev:build -n dev` |
 
 > Always pass `-n` for namespaced checks. `apiGroups: ["core"]` is wrong; core is `""`.
+
+### Role fast: dry-run, edit, apply (when one `create role` line is not enough)
+
+`k create role` splits the rules by API group for you (core `""` and `apps` become two
+rules). Generate the file, change what the task needs, apply, then prove it.
+
+```bash
+# 1. generate (nothing is created; -n is saved in the file)
+k create role dev-role --verb=get,list --resource=pods,deployments.apps -n dev $do > role.yaml
+# 2. edit: change verbs, add a rule, add resourceNames
+vim role.yaml
+# 3. apply
+k apply -f role.yaml
+# 4. bind (same trick for the binding) and prove it
+k create rolebinding dev-rb --role=dev-role --user=jane --serviceaccount=dev:build -n dev
+k auth can-i list deployments.apps --as=jane -n dev       # yes
+k auth can-i delete pods --as=jane -n dev                 # no
+```
+
+What `$do` printed on the lab (v1.37), the part you edit:
+
+```yaml
+rules:
+- apiGroups: [""]          # core group: pods
+  resources: [pods]
+  verbs: [get, list]
+- apiGroups: [apps]        # apps group: deployments
+  resources: [deployments]
+  verbs: [get, list]
+```
+
+| Change the task wants | Do this |
+|---|---|
+| different verbs per resource | edit the `verbs:` of that rule, or run `create role` twice with different verbs and merge |
+| only one named object | add `--resource-name=web` (writes `resourceNames: [web]`), or add it by hand |
+| a subresource (`pods/log`) | `--resource=pods/log` |
+| all verbs / all resources | `--verb='*' --resource='*'` |
+| cluster-wide instead of namespaced | `create clusterrole` + `create clusterrolebinding`, no `-n` |
+| role exists, add one more rule | `k edit role dev-role -n dev` and append a rule |
+
+- `--resource=<name>.<group>` (`deployments.apps`) picks the right `apiGroups` for you.
+  Not sure of the group? `k api-resources | grep -E 'NAME|deployments'`.
+- `--dry-run=client` also prints `namespace: dev` for a namespace that does not exist. It
+  is only checked on apply.
+- A `RoleBinding` can take `--user`, `--group` and `--serviceaccount=<ns>:<name>` in one
+  command (repeat the flag for several subjects).
+- Faster than editing a file when it is one tiny change:
+  `k create role r --verb=get --resource=pods -n dev` then `k edit role r -n dev`.
 
 ## Nodes / scheduling
 
