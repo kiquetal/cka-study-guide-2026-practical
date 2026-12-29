@@ -530,6 +530,72 @@ kubectl delete pod db; kubectl taint nodes worker2 dedicated=db:NoSchedule-; kub
 
 ---
 
+## 5c. Pick a node: by label or by name? (and which tool when)
+
+`nodeSelector` and node affinity match **labels**, never names. The two ways to target
+a node by name are the built-in label `kubernetes.io/hostname` and the field `nodeName`.
+
+```
+   POD wants "node worker1"
+        │
+        ├── nodeName: worker1                        ── bypasses the scheduler ──────────┐
+        │                                                                                 ▼
+        │                                              no FILTER, no SCORE, no taint check for
+        │                                              NoSchedule; full node → kubelet rejects it
+        │
+        └── nodeSelector / affinity (LABEL match) ── goes through the scheduler ─────────┐
+              │                                                                            ▼
+              ├─ own label     disk=ssd                  FILTER (labels, taints, resources)
+              └─ built-in      kubernetes.io/hostname      → SCORE → BIND → kubelet runs it
+                  (value = node name on this lab)
+
+   Same target, different path:
+     safe   nodeSelector: {kubernetes.io/hostname: worker1}   taints + resources still checked
+     blunt  nodeName: worker1                                  only when the task says so
+```
+
+```bash
+kubectl get nodes -L kubernetes.io/hostname      # read the hostname label first
+kubectl get nodes --show-labels
+kubectl get nodes -l disk=ssd                    # which nodes match a selector
+kubectl label node worker1 disk=ssd              # add
+kubectl label node worker1 disk-                 # remove (trailing '-')
+```
+
+> On cloud clusters the node name can differ from the `kubernetes.io/hostname` value.
+> Read the label with `-L` before you put it in a manifest.
+
+**Which tool when**
+
+```
+ the task says...                                       use
+ ───────────────────────────────────────────────────────────────────────────────
+ "on nodes labeled k=v"                                 nodeSelector
+ "in one of several values / NOT a value / label exists" nodeAffinity required
+                                                        (In, NotIn, Exists, Gt, Lt)
+ "prefer, but still run if none match"                  nodeAffinity preferred (weight)
+ "keep other pods off this node"                        taint on the node
+ "only these pods, only on this node"                   taint + toleration + selector/affinity
+ "near / away from other pods"                          podAffinity / podAntiAffinity + topologyKey
+ "on node X" (name given)                               nodeSelector on kubernetes.io/hostname
+                                                        (nodeName only if told to skip the scheduler)
+```
+
+**Exam tricks**
+
+- No imperative command writes affinity. Generate the pod (`k run x --image=nginx $do > p.yaml`),
+  then paste the block from kubernetes.io → "Assigning Pods to Nodes".
+- Forgot the shape: `kubectl explain pod.spec.affinity.nodeAffinity --recursive | less`.
+- AND vs OR: several `matchExpressions` in one term = **AND**; several `nodeSelectorTerms` =
+  **OR**; `nodeSelector` = AND. A pod with both `nodeSelector` and affinity must satisfy both.
+- `values` is always a list. For `Gt`/`Lt` it is one number as a string (`["3"]`).
+- `preferred` nests under `preference` and has a `weight`. It never leaves a pod `Pending`.
+- Placement fields can't be edited on a running pod. Recreate it (a Deployment does this
+  itself when you edit the template).
+- `nodeName` ignores `NoSchedule` taints, but a `NoExecute` taint still evicts the pod.
+
+---
+
 ## 6. Troubleshooting flow (exam-speed)
 
 Pod stuck `Pending`? Always start with the events:

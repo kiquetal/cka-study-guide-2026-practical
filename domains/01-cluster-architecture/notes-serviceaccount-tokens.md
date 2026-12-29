@@ -49,6 +49,55 @@ kubectl -n sa-lab create token build --duration=10m       # 10m is the minimum
 kubectl -n sa-lab create token build --bound-object-kind=Pod --bound-object-name=t
 ```
 
+## How to see a token: old way vs new way
+
+Nothing is stored now, so there is no Secret to read. You request a token, or read the
+copy mounted in a running pod.
+
+```bash
+# OLD (before v1.24): read the stored Secret
+kubectl -n dev get secret build-token-xxxxx -o jsonpath='{.data.token}' | base64 -d
+
+# NEW, option 1: request one (the exam answer). Each call makes a new token; nothing is saved.
+TOKEN=$(kubectl -n dev create token build --duration=10m)
+
+# NEW, option 2: read the token the kubelet mounted into a running pod
+kubectl -n dev exec <pod> -- cat /var/run/secrets/kubernetes.io/serviceaccount/token
+
+# read what is inside (JWT payload: sub, exp, aud, bound pod and node)
+echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | python3 -m json.tool
+```
+
+Only if a task asks for a stored, never-expiring token (the old behavior), create the
+Secret yourself. Then the old `get secret ... | base64 -d` works again:
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: build-token
+  annotations:
+    kubernetes.io/service-account.name: build
+type: kubernetes.io/service-account-token
+```
+
+## How the token gets into the pod (the mount)
+
+The kubelet adds a projected volume `kube-api-access-xxxxx` to every pod. You do not
+write it. It has three sources, all mounted at `/var/run/secrets/kubernetes.io/serviceaccount/`:
+
+| File | Source |
+|---|---|
+| `token` | `serviceAccountToken` (requested by the kubelet, `expirationSeconds: 3607`, refreshed) |
+| `ca.crt` | ConfigMap `kube-root-ca.crt` |
+| `namespace` | downward API (`metadata.namespace`) |
+
+Turn it off for a pod that never calls the API (SA-level setting works too):
+```yaml
+spec:
+  automountServiceAccountToken: false
+```
+
 ## What can this ServiceAccount or user do?  _(muscle memory)_
 
 ```bash
