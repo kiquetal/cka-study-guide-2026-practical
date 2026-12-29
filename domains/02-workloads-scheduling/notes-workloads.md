@@ -182,6 +182,10 @@ A pod stuck `Running 0/1` is almost always a failing **readiness** probe.
 A **sidecar** is an `initContainers` entry with `restartPolicy: Always`. It starts in the
 init sequence, then keeps running next to the app. GA since v1.33.
 
+![Init containers: regular vs sidecar vs old trick](diagrams/01-sidecar-vs-init.png)
+
+*Timeline and comparison. The YAML and the lab output are [just below](#sidecar-yaml).*
+
 ```
  time ───────────────────────────────────────────────────────────────────▶
 
@@ -212,6 +216,7 @@ init sequence, then keeps running next to the app. GA since v1.33.
 | Blocks a Job from finishing | n/a | **no** | **yes** |
 | Stops | n/a | after the app | with the pod |
 
+<a id="sidecar-yaml"></a>
 ```yaml
 spec:
   initContainers:
