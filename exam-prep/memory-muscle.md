@@ -171,6 +171,19 @@ rules:
 | restart the apiserver after a restore | `mv /etc/kubernetes/manifests/kube-apiserver.yaml /root/ && sleep 15 && mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/` |
 | etcdctl hangs with no error | add `--dial-timeout=5s` (missing/wrong TLS flags) |
 
+## Metrics (`kubectl top`, HPA)
+
+Detail: [`notes-troubleshooting.md` §6b](../domains/05-troubleshooting/notes-troubleshooting.md). Not yet run on the lab.
+
+| Goal | Line |
+|------|------|
+| Install metrics-server | `k apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml` |
+| Allow the kubelet self-signed cert (lab) | `k -n kube-system patch deploy metrics-server --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'` |
+| Wait for it | `k -n kube-system rollout status deploy/metrics-server` |
+| Is the Metrics API up? | `k get apiservice v1beta1.metrics.k8s.io` (AVAILABLE = True) |
+| Why is it not Ready? | `k -n kube-system logs deploy/metrics-server \| tail` (`x509` = needs the flag) |
+| Use it | `k top nodes` / `k top pods -A --sort-by=cpu` / `k top pod <p> --containers` |
+
 ## Storage (10%)
 
 | Goal | Line |

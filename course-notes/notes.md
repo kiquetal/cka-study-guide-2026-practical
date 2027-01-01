@@ -20,8 +20,17 @@
   were off). Run the commands and update the note.
 
 📎 **formalized in:**
-[`domains/02-workloads-scheduling/strategies/`](../domains/02-workloads-scheduling/strategies/README.md) (4 ASCII files) ·
+[`domains/02-workloads-scheduling/strategies/`](../domains/02-workloads-scheduling/strategies/README.md) (4 ASCII files + `yaml/`) ·
 [`exam-prep/memory-muscle.md`](../exam-prep/memory-muscle.md) (Deployments section)
+
+- ch.5 also: **metrics-server**. `kubectl top` and the HPA need it. On kubeadm it stays
+  not-Ready with `x509 ... doesn't contain any IP SANs` because the kubelet cert is
+  self-signed. Lab fix: add `--kubelet-insecure-tls` to the metrics-server container args
+  (JSON patch, `args/-`). Not for production.
+
+📎 **also formalized in:**
+[`notes-troubleshooting.md` §6b](../domains/05-troubleshooting/notes-troubleshooting.md) ·
+[`exam-prep/memory-muscle.md`](../exam-prep/memory-muscle.md) (Metrics section)
 
 ---
 

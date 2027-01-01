@@ -157,6 +157,62 @@ free -h ; df -h ; top
 `Insufficient cpu/memory` in Pending events = no node has room, not a config bug.
 `disk-pressure` / `memory-pressure` node taints come from here.
 
+### 6b. metrics-server: install, and the `--kubelet-insecure-tls` patch
+
+🎯 Exam scope (Monitor cluster and application resource usage; HPA needs it too).
+Source: Crowell ch.5. "Docs-verified, **not run on the v1.37 lab**" (VMs were off).
+
+`kubectl top` and the HPA read CPU/memory from the Metrics API. Nothing serves it until
+you install metrics-server.
+
+```
+ kubectl top ─▶ API server ─▶ aggregation layer ─▶ metrics-server pod (kube-system)
+                APIService v1beta1.metrics.k8s.io        │  scrapes every ~15s
+                                                         ▼
+                                       every kubelet  https://<node-ip>:10250/metrics/resource
+```
+
+```bash
+# 1. install (official manifest)
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+# 2. on a kubeadm lab it stays 0/1 Ready: check why
+kubectl -n kube-system get deploy metrics-server
+kubectl -n kube-system logs deploy/metrics-server | tail
+#   x509: cannot validate certificate for 192.168.121.x because it doesn't contain any IP SANs
+
+# 3. patch: append the flag to the container args
+kubectl -n kube-system patch deploy metrics-server --type=json \
+  -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+#    or by hand: kubectl -n kube-system edit deploy metrics-server  → add under args:
+
+# 4. wait, then verify (allow 30-60s for the first scrape)
+kubectl -n kube-system rollout status deploy/metrics-server
+kubectl get apiservice v1beta1.metrics.k8s.io       # AVAILABLE must be True
+kubectl top nodes ; kubectl top pods -A --sort-by=cpu
+```
+
+Why it fails: metrics-server connects to each kubelet on port 10250 and verifies its
+serving certificate. On a kubeadm cluster the kubelet's serving cert is self-signed
+(not signed by the cluster CA, no IP SAN), so verification fails. `--kubelet-insecure-tls`
+tells metrics-server to skip that check.
+
+| Symptom | Cause |
+|---------|-------|
+| `error: Metrics API not available` | metrics-server not installed, or APIService not `Available` |
+| metrics-server `0/1` Ready, `x509` in logs | kubelet cert not verifiable → the flag above |
+| `kubectl top` works for nodes after ~1 min, `<unknown>` before | first scrape not done yet, wait |
+| logs show `connection refused` / timeout to `:10250` | node IP or firewall (see the two-IP note in `environment/notes-libvirt-nat-and-node-ips.md`) |
+
+- The flag is fine for a lab and exam. **Not for production**: it accepts any cert, so a
+  man-in-the-middle on the node network is not detected.
+- Proper fix (🚀 real-world): set `serverTLSBootstrap: true` in the kubelet config, then
+  approve the `kubernetes.io/kubelet-serving` CSRs (`kubectl certificate approve <csr>`).
+  See the `signerName` table in `course-notes/notes.md` (ch.3).
+- Metrics Server is for autoscaling and `kubectl top` only. Use Prometheus for monitoring.
+- Version note: the metrics-server README lists release 0.9.x for Kubernetes 1.34+ and the
+  API as `metrics.k8s.io/v1beta1`. Check `kubectl get apiservice | grep metrics` on the lab.
+
 ---
 
 ## 7. Exam-speed checklist
