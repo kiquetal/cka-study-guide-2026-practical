@@ -90,8 +90,10 @@ Done when: you can solve any backlog item in under 7 minutes without hints.
 ## Phase 6 — Mock exams (last 2–4 weeks)
 
 - [ ] Re-check the exam version (LF CKA page, CNCF curriculum repo). If it moved past
-      v1.37, bump `K8S_MINOR` and the kind image, rebuild.
-- [ ] Simulator attempt 1 (included with the exam purchase) → list weak spots
+      v1.37, bump `K8S_MINOR` and the kind image, rebuild. Last checked **2027-01-01: v1.37**.
+      The LF page says the exam follows the newest minor within ~4-8 weeks of release, so
+      re-check right before booking.
+- [ ] Simulator attempt 1 (2 attempts included with the exam purchase, verified 2027-01-01) → list weak spots
 - [ ] Fix weak spots, re-run the matching backlog tasks
 - [ ] Simulator attempt 2
 - [ ] Book the exam

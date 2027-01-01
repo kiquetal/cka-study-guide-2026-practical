@@ -23,6 +23,7 @@ engineering depth.
 | Delivery | Remote, proctored (PSI) |
 | Curriculum | CNCF 2025 overhaul (adds Gateway API, CRDs/Operators emphasis) |
 | Kubernetes version | **v1.37** — current curriculum is `CKA_Curriculum_v1.37.pdf` ([CNCF repo](https://github.com/cncf/curriculum)). Tracks ~latest stable; **re-verify before booking** (new minor ~every 4 months). |
+| Verified 2027-01-01 | LF CKA page: exam based on **v1.37**; includes **2 exam simulator attempts**, 2 exam attempts, 12 months to schedule; $445 exam only. The LF page says the exam moves to the newest minor within ~4-8 weeks of its release, so **re-check the version right before booking**. |
 
 > ✅ **Lab matches exam version:** both lab environments are pinned to **v1.37**
 > (`environment/vagrant-kubeadm/provision/common.sh` → `K8S_MINOR`, and
