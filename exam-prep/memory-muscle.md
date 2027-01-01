@@ -165,6 +165,10 @@ rules:
 | Fresh worker join command (on cp) | `kubeadm token create --print-join-command` |
 | Join a worker (on worker) | `sudo kubeadm join <API>:6443 --token ... --discovery-token-ca-cert-hash sha256:...` |
 | Reset a node to redo a join | `sudo kubeadm reset -f` |
+| Token expired / list tokens | `kubeadm token list` / `kubeadm token create --print-join-command` |
+| Recompute the CA hash | `openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt \| openssl rsa -pubin -outform der 2>/dev/null \| openssl dgst -sha256 -hex \| sed 's/^.* //'` |
+| Join another control-plane node | `kubeadm init phase upload-certs --upload-certs`, then join with `--control-plane --certificate-key <key>` |
+| Remove a worker (order matters) | `k drain <n> --ignore-daemonsets --delete-emptydir-data` → `k delete node <n>` → on the node `sudo kubeadm reset -f` |
 | Upgrade plan | `sudo kubeadm upgrade plan` |
 | Which kube packages are frozen? | `apt-mark showhold` |
 | Upgrade a held package | `apt-mark unhold kubeadm && apt-get update && apt-get install -y kubeadm='1.37.4-*' && apt-mark hold kubeadm` |

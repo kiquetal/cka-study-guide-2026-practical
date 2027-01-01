@@ -227,3 +227,92 @@ k delete pdb web-pdb ; k uncordon worker2
 not touch, and why?
 
 Back to [cluster architecture notes](notes-cluster-architecture.md) · [INDEX](../../INDEX.md).
+
+---
+
+## 7. Adding and removing nodes
+
+🎯 Exam scope: "create and manage clusters using kubeadm". Docs-verified, not re-run here.
+The hands-on version of the worker join is
+[`labs/configuring-worker2.md`](labs/configuring-worker2.md).
+
+```
+ cp (already a cluster)                          new node (bare VM)
+ ──────────────────────                          ──────────────────
+ kubeadm token create --print-join-command ──▶   prepare: swap off, containerd, kubeadm+kubelet,
+   prints: kubeadm join 192.168.56.10:6443          same minor version as the cluster
+           --token T --discovery-token-ca-cert-hash sha256:H
+                                                 sudo kubeadm join <that line>
+ kubectl get nodes -w  ◀── node appears NotReady ──┘
+                           Ready once calico-node (a DaemonSet) starts on it
+```
+
+### Add a worker
+
+```bash
+# on cp: a join command with a fresh token (tokens last 24h)
+kubeadm token create --print-join-command
+kubeadm token list                                   # see existing tokens and expiry
+
+# on the new node (as root / sudo)
+sudo kubeadm join 192.168.56.10:6443 --token <T> --discovery-token-ca-cert-hash sha256:<H>
+
+# back on cp
+kubectl get nodes -w                                  # NotReady, then Ready
+kubectl label node worker2 node-role.kubernetes.io/worker=   # optional: fill the ROLES column
+```
+
+- The join address is the **API server endpoint** (`192.168.56.10:6443`), not the node
+  InternalIP. See
+  [`notes-libvirt-nat-and-node-ips.md`](../../environment/notes-libvirt-nat-and-node-ips.md).
+- The new node needs the prerequisites first: swap off, containerd running, `kubeadm` and
+  `kubelet` at the cluster's minor version, and `conntrack` installed. A missing one fails at
+  the preflight step.
+- `NotReady` right after the join is normal. The CNI pod (`calico-node`) is a DaemonSet, so
+  the controller places it on the new node by itself, and the node turns `Ready`.
+
+**Lost the CA hash?** Recompute it on cp:
+
+```bash
+openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt \
+  | openssl rsa -pubin -outform der 2>/dev/null \
+  | openssl dgst -sha256 -hex | sed 's/^.* //'
+```
+
+### Add another control-plane node (HA)
+
+A control-plane join also needs the cluster certificates. Upload them, then join with two
+extra flags:
+
+```bash
+# on an existing control-plane node
+sudo kubeadm init phase upload-certs --upload-certs     # prints a certificate key (valid 2h)
+kubeadm token create --print-join-command               # the usual join line
+
+# on the new control-plane node
+sudo kubeadm join <API-endpoint>:6443 --token <T> --discovery-token-ca-cert-hash sha256:<H> \
+  --control-plane --certificate-key <KEY>
+```
+
+This needs a stable API endpoint shared by all control-plane nodes (a load balancer address
+passed as `--control-plane-endpoint` at `kubeadm init`). Our single-`cp` lab was not built
+that way, so treat this as concept only. Gap in the repo: HA notes do not exist yet.
+
+### Remove a node (the mirror image)
+
+```bash
+kubectl drain worker2 --ignore-daemonsets --delete-emptydir-data   # 1. move the pods off
+kubectl delete node worker2                                        # 2. remove it from the API
+sudo kubeadm reset -f                                              # 3. on worker2: wipe kubeadm state
+```
+
+Drain first, so the pods leave cleanly. `kubectl delete node` only removes the API object. It
+does not touch the machine, which is what `kubeadm reset` cleans. To re-add the same node,
+run `kubeadm reset` then a fresh `kubeadm join`.
+
+| Symptom when joining | Usual cause |
+|----------------------|-------------|
+| `token ... not found` / `unauthorized` | token expired (24h), mint a new one |
+| hangs at TLS bootstrap / timeout | wrong API address or port 6443 not reachable |
+| preflight error | swap on, runtime down, `conntrack` missing, ports in use |
+| joined but stays `NotReady` | CNI pod not running on it yet, or kubelet down (`journalctl -u kubelet`) |
