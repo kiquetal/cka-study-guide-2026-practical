@@ -39,6 +39,7 @@ Read in this order the first time: **1 → 2 → 3 → 4**. After that, jump by 
 | 4. "Service types, Ingress, Gateway API, NetworkPolicy, CoreDNS basics" | [`notes-services-networking.md`](notes-services-networking.md) | the main exam note | 🎯 |
 | Service has **no endpoints** / selector mismatch | `notes-services-networking.md` §0 · [`../05-troubleshooting/tasks/03-service-selector-mismatch.md`](../05-troubleshooting/tasks/03-service-selector-mismatch.md) | drill | 🎯 |
 | A name **does not resolve** (CoreDNS broken or misconfigured) | `notes-services-networking.md` §4 · [`../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md`](../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md) | drill | 🎯 |
+| Pod names resolve oddly: `10-244-2-7.ns.pod.cluster.local`, **`pods insecure`/`verified`/`disabled`** | [`notes-coredns-pod-records.md`](notes-coredns-pod-records.md) | concept + lab plan | 🎯 the Corefile, 🚀 the detail |
 | DNS is **slow or intermittent**: is CoreDNS the bottleneck? | [`notes-dns-bottleneck-real-world.md`](notes-dns-bottleneck-real-world.md) | real-world scenarios + lab plan | 🚀 |
 | I need to **test the network from inside the cluster** | [`notes-netshoot.md`](notes-netshoot.md) | tool tutorial (busybox fallback) | 🎯 the ladder, 🚀 netshoot |
 | Why the lab has **two IPs per node**, which one to join with | [`../../environment/notes-libvirt-nat-and-node-ips.md`](../../environment/notes-libvirt-nat-and-node-ips.md) | lab-specific | 🎯 join IP |
