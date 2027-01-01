@@ -47,6 +47,10 @@ Each address family comes from a range someone configured:
 | Pod range | none, you choose | `kubeadm init --pod-network-cidr=...` (becomes the controller-manager's `--cluster-cidr`), and the CNI's own pool must match |
 
 ```bash
+# the Service range as an API object (Kubernetes 1.33+): NAME kubernetes, CIDRS 10.96.0.0/12
+kubectl get servicecidr
+kubectl get ipaddresses                               # one object per ClusterIP in use
+
 # on cp: what the API server hands ClusterIPs from
 sudo grep -E 'service-cluster-ip-range' /etc/kubernetes/manifests/kube-apiserver.yaml
 sudo grep -E 'cluster-cidr|service-cluster-ip-range' /etc/kubernetes/manifests/kube-controller-manager.yaml
@@ -55,6 +59,9 @@ kubectl cluster-info dump | grep -m2 -E 'cluster-cidr|service-cluster-ip-range'
 
 *(not run on your lab)*
 
+- `ServiceCIDR` and the `kubernetes` Service are two different objects with the same name: the
+  first is the range, the second is the API server's Service (ClusterIP `10.96.0.1`). Details in
+  [`notes-ip-ranges-explained.md`](notes-ip-ranges-explained.md) §4.
 - The API server picks each new Service's ClusterIP from `--service-cluster-ip-range`. You can
   ask for a fixed one with `spec.clusterIP`, but it must be inside the range, or the create
   fails with an error saying the IP is not in the valid range.
