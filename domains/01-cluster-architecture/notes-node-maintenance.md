@@ -10,6 +10,10 @@ the lab at the bottom and replace this line with the real output.
 
 ## 1. The three commands in one picture
 
+![cordon, drain, uncordon](diagrams/05-node-maintenance.png)
+
+*Steps numbered 1-3 like the boxes: [lab commands](#6-lab-run-it-then-paste-the-real-output-above). Editable source: `diagrams/05-node-maintenance.drawio`.*
+
 ```
                  node worker1, running web-1 web-2 (Deployment) + calico-node (DaemonSet)
 
@@ -79,6 +83,46 @@ kubectl taint nodes worker1 maintenance=true:NoExecute-      # remove (trailing 
 Use `drain` for planned maintenance (it is the polite, PDB-aware way). Use taints to
 reserve a node for certain workloads. Details in
 [`notes-taints-tolerations.md`](../02-workloads-scheduling/notes-taints-tolerations.md).
+
+## 2b. When to use which
+
+```
+ Why are you touching the node?
+   │
+   ├─ "Stop new pods, but leave what runs"  (investigate, node looks sick, pause placement)
+   │        └──▶ cordon ─── done? ──▶ uncordon
+   │
+   ├─ "Reboot / upgrade / replace the node" (planned downtime)
+   │        └──▶ drain  (it cordons for you) ─▶ do the work ─▶ uncordon
+   │
+   ├─ "Reserve the node for certain pods"   (GPU, dedicated team)
+   │        └──▶ taint + toleration (NoSchedule), not cordon
+   │
+   └─ "Push off pods that do not tolerate X right now"
+            └──▶ taint NoExecute (no PDB-aware eviction), drain is the polite way
+```
+
+| Situation | Command | Remember |
+|-----------|---------|----------|
+| Before `kubeadm upgrade node` or a reboot | `drain`, later `uncordon` | drain already cordons, no need to run both |
+| Node misbehaving, want to look first | `cordon` only | pods keep running, so no disruption |
+| After maintenance | `uncordon` | forgetting it leaves the node `SchedulingDisabled` |
+| The node is the only place pods can run | do not drain | pods go `Pending` |
+
+**The node argument** is the node **name** from `kubectl get nodes`, not an IP.
+
+**Who sets the name?** The kubelet registers the node with the machine's hostname, so the
+name comes from whatever created the machine (override: `kubeadm` `nodeRegistration.name`
+or kubelet `--hostname-override`):
+
+| Environment | Who picks the hostname | Node names |
+|-------------|------------------------|------------|
+| this kubeadm lab | `Vagrantfile` (`vm.hostname`) | `cp`, `worker1`, `worker2` |
+| kind | kind names each node container `<cluster>-control-plane`, `<cluster>-worker`, `<cluster>-worker2` | default cluster `kind` gives `kind-worker`; our `kind-cluster.yaml` is named `cka-lab`, so `cka-lab-worker` |
+| cloud | the provider (often the private DNS name) | e.g. `ip-10-0-1-5.ec2.internal` |
+
+So in a `kind-worker` example, `kind` is the cluster name and `worker` is the node's role.
+Always copy the name from `kubectl get nodes`.
 
 ## 3. Drain flags you will need
 
