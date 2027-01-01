@@ -111,18 +111,13 @@ reserve a node for certain workloads. Details in
 
 **The node argument** is the node **name** from `kubectl get nodes`, not an IP.
 
-**Who sets the name?** The kubelet registers the node with the machine's hostname, so the
-name comes from whatever created the machine (override: `kubeadm` `nodeRegistration.name`
-or kubelet `--hostname-override`):
+**Who sets the name?** The kubelet registers the node with the machine's hostname. On this
+kubeadm lab the `Vagrantfile` sets it (`vm.hostname`), so the nodes are `cp`, `worker1` and
+`worker2`. Always copy the name from `kubectl get nodes`.
 
-| Environment | Who picks the hostname | Node names |
-|-------------|------------------------|------------|
-| this kubeadm lab | `Vagrantfile` (`vm.hostname`) | `cp`, `worker1`, `worker2` |
-| kind | kind names each node container `<cluster>-control-plane`, `<cluster>-worker`, `<cluster>-worker2` | default cluster `kind` gives `kind-worker`; our `kind-cluster.yaml` is named `cka-lab`, so `cka-lab-worker` |
-| cloud | the provider (often the private DNS name) | e.g. `ip-10-0-1-5.ec2.internal` |
-
-So in a `kind-worker` example, `kind` is the cluster name and `worker` is the node's role.
-Always copy the name from `kubectl get nodes`.
+> Book examples often use kind, where nodes are named `<cluster>-worker` (`kind-worker` is
+> the default cluster `kind` plus the role `worker`). Same command, different name. Our
+> lab does not use kind for this.
 
 ## 3. Drain flags you will need
 
