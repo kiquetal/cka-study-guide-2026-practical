@@ -19,6 +19,10 @@ is a machine.**
 
 ## 2. Three ranges, three jobs
 
+![node, pod and Service ranges](diagrams/03-ip-ranges.png)
+
+*Editable source: `diagrams/03-ip-ranges.drawio`. Addresses are examples from the lab's ranges, not read from your cluster.*
+
 ```
   NODE range    192.168.56.0/24     "where the machines live"
   ──────────    cp .10  worker1 .11  worker2 .12
