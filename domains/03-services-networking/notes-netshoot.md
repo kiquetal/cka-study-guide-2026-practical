@@ -95,6 +95,9 @@ kubectl delete pod tmp                      # if you did not use --rm
 # ephemeral containers (kubectl debug ...) are removed only by deleting the pod
 ```
 
+DNS slow or failing? See [DNS in the real world](notes-dns-bottleneck-real-world.md) for the tests that tell
+CoreDNS apart from kube-proxy and the upstream resolver.
+
 Related: [CNI and pod networking](notes-cni-and-pod-networking.md) ·
 [Service IPs and kube-proxy](notes-service-ip-kube-proxy-overlay.md) ·
 [IP ranges](notes-ip-ranges-explained.md) · [INDEX](../../INDEX.md).
