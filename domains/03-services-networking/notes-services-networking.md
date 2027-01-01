@@ -26,6 +26,28 @@ balance to the current pod IPs.
 > 🎯 **#1 networking bug on the exam:** Service has **no Endpoints** because its
 > `selector` doesn't match the pods' labels. Always check `kubectl get endpoints`.
 
+### 0b. The address ranges: who sets them, who makes them work
+
+```
+   Node IP      192.168.56.x   the VM network
+   Pod IP       10.244.x.x     from the pod range; the CNI plugin makes it reachable
+   Service IP   10.96.x.x      from the service range; kube-proxy rewrites it to a pod IP
+   DNS name     web.default.svc.cluster.local   CoreDNS answers with the Service IP
+```
+
+| Range | Default (kubeadm) | Where it is set | Find it |
+|-------|-------------------|-----------------|---------|
+| Service (ClusterIP) range | `10.96.0.0/12` | `kube-apiserver --service-cluster-ip-range`; at init `--service-cidr` | `sudo grep service-cluster-ip-range /etc/kubernetes/manifests/kube-apiserver.yaml` |
+| Pod range | you choose | `kubeadm init --pod-network-cidr`; the CNI pool must match | `kubectl cluster-info dump \| grep -m1 cluster-cidr` |
+
+The two ranges must not overlap each other or the node network. A Service IP is virtual (no
+interface owns it), so `ping <ClusterIP>` fails while `wget` works. Not run on the lab yet.
+
+📎 **Deep dives (each with a diagram):**
+[CNI and pod networking](notes-cni-and-pod-networking.md) (how pod packets cross nodes, Flannel vs Calico) ·
+[Service IPs, kube-proxy and overlays](notes-service-ip-kube-proxy-overlay.md) (how a Service IP becomes a pod IP, ranges, Service troubleshooting) ·
+[node IPs and libvirt NAT](../../environment/notes-libvirt-nat-and-node-ips.md) (why the lab has two NICs)
+
 ---
 
 ## 1. Service types
