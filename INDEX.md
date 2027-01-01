@@ -50,6 +50,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | 🧪 | Lab: configure a bare worker node + join | [`domains/01-cluster-architecture/labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) |
 | 🧪 | Lab: user via CSR + kubeconfig + RBAC | [`domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md`](domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md) |
 | 🧪 | Lab: etcd snapshot save + restore (+ diagram) | [`domains/01-cluster-architecture/labs/02-etcd-backup-restore.md`](domains/01-cluster-architecture/labs/02-etcd-backup-restore.md) |
+| 📖 | Node maintenance: cordon vs drain vs uncordon vs taints, PDB (lab not run yet) | [`domains/01-cluster-architecture/notes-node-maintenance.md`](domains/01-cluster-architecture/notes-node-maintenance.md) |
 
 ## Domain 03 — Services & Networking (20%) 🎯
 

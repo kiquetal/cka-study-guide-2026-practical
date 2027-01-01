@@ -54,7 +54,8 @@ Done when: you can solve any backlog item in under 7 minutes without hints.
 - [ ] **`kubeadm upgrade` one minor version** — control plane first, then drain/upgrade
       a worker. v1.38 is due 2026-12-16, so v1.37 → v1.38 is real practice.
 - [x] ServiceAccount + Role/RoleBinding + tokens → [`notes-serviceaccount-tokens.md`](../domains/01-cluster-architecture/notes-serviceaccount-tokens.md) (run on the lab 2026-12-28)
-- [ ] **Node maintenance**: cordon / drain / uncordon lab (no dedicated note yet)
+- [ ] **Node maintenance**: cordon / drain / uncordon lab. Note written 2027-01-01 →
+      [`notes-node-maintenance.md`](../domains/01-cluster-architecture/notes-node-maintenance.md); lab not run yet
 - [ ] Notes + lab: **Helm and Kustomize** (no notes yet)
 - [ ] Notes + lab: **CRDs and operators** (no notes yet)
 - [ ] Notes: **HA control plane** (no notes yet; concepts, stacked vs external etcd)

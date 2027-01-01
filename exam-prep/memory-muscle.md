@@ -145,9 +145,11 @@ rules:
 
 | Goal | Line |
 |------|------|
-| Cordon (no new pods) | `k cordon <node>` |
-| Drain for maintenance | `k drain <node> --ignore-daemonsets --delete-emptydir-data` |
-| Uncordon | `k uncordon <node>` |
+| Cordon (no new pods, running pods stay) | `k cordon <node>` |
+| Drain for maintenance (cordon + evict) | `k drain <node> --ignore-daemonsets --delete-emptydir-data` |
+| Uncordon (allow new pods; nothing moves back) | `k uncordon <node>` |
+| Drain hangs on a PDB / see what it would do | `k drain <node> --ignore-daemonsets --timeout=30s` / `--dry-run=client` |
+| Is a node cordoned? | `k get nodes` (`SchedulingDisabled`) / `k describe node <n> \| grep -E 'Taints\|Unschedulable'` |
 | Taint / untaint | `k taint nodes <n> key=val:NoSchedule` / `...:NoSchedule-` |
 | Label a node | `k label node <n> disk=ssd` |
 
