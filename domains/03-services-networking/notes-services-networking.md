@@ -44,6 +44,7 @@ The two ranges must not overlap each other or the node network. A Service IP is 
 interface owns it), so `ping <ClusterIP>` fails while `wget` works. Not run on the lab yet.
 
 📎 **Deep dives (each with a diagram):**
+[IP ranges made simple](notes-ip-ranges-explained.md) (start here: node vs pod vs Service range, ServiceCIDR, where to look each one up) ·
 [CNI and pod networking](notes-cni-and-pod-networking.md) (how pod packets cross nodes, Flannel vs Calico) ·
 [Service IPs, kube-proxy and overlays](notes-service-ip-kube-proxy-overlay.md) (how a Service IP becomes a pod IP, ranges, Service troubleshooting) ·
 [node IPs and libvirt NAT](../../environment/notes-libvirt-nat-and-node-ips.md) (why the lab has two NICs)
