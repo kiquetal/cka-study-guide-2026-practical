@@ -130,4 +130,13 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | kubelet systemd / journalctl / node NotReady | `domains/01-cluster-architecture/notes-kubelet-systemd-journald.md` |
 | broke the cluster, debugging | `domains/05-troubleshooting/notes-troubleshooting.md` |
 | set up / choose a lab environment | `environment/README.md` |
+| what node / pod / Service ranges mean, ServiceCIDR | `domains/03-services-networking/notes-ip-ranges-explained.md` |
+| how a Service IP reaches a pod (kube-proxy), which IP I see where | `domains/03-services-networking/notes-service-ip-kube-proxy-overlay.md` |
+| pods across nodes, Flannel vs Calico, node NotReady with no CNI | `domains/03-services-networking/notes-cni-and-pod-networking.md` |
+| DNS slow or intermittent, is CoreDNS the bottleneck | `domains/03-services-networking/notes-dns-bottleneck-real-world.md` |
+| test the network from inside the cluster (netshoot, busybox) | `domains/03-services-networking/notes-netshoot.md` |
+| which networking note do I read now | `domains/03-services-networking/README.md` ("When to read what") |
+| drain, cordon, uncordon, add or remove a node | `domains/01-cluster-architecture/notes-node-maintenance.md` |
+| rolling update, maxSurge, Recreate, blue/green, canary | `domains/02-workloads-scheduling/strategies/README.md` |
+| `kubectl top` fails, metrics-server x509 error | `domains/05-troubleshooting/notes-troubleshooting.md` §6b |
 | fast kubectl one-liners for exam day | `exam-prep/memory-muscle.md` |
