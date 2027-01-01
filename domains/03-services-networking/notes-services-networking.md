@@ -160,6 +160,10 @@ spec:
 
 ## 4. CoreDNS — in-cluster DNS
 
+![CoreDNS setup and the API server](diagrams/04-coredns-and-apiserver.png)
+
+*Numbers 1-6 follow one lookup of `web`. Editable source: `diagrams/04-coredns-and-apiserver.drawio`. See also the search-list diagram below.*
+
 Every Service gets a DNS name. Pods resolve names via CoreDNS (runs in
 `kube-system`).
 
