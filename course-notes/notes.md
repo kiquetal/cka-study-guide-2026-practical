@@ -4,6 +4,27 @@
 
 ---
 
+## 2027-01-01 — Crowell ch.5 (running applications, deployment strategies)
+
+- a Deployment update makes a new ReplicaSet. **Strategy** decides how old and new
+  overlap: `Recreate` (stop all, then start: downtime), `RollingUpdate` (default: gradual).
+- `maxSurge` = extra pods allowed above `replicas` (rounds up). `maxUnavailable` = pods
+  allowed below (rounds down). Defaults 25% / 25%. Both `0` is rejected.
+  `maxSurge: 1, maxUnavailable: 0` = never lose capacity, needs one pod of headroom.
+- blue/green and canary are not strategy types. They are two Deployments plus a Service:
+  blue/green flips the Service selector, canary shares one selector and the ratio is the
+  replica counts.
+- `kubectl annotate deploy/web kubernetes.io/change-cause="..."` before `set image` fills
+  the `CHANGE-CAUSE` column in `rollout history`.
+- status: checked against the official Deployment docs only. **Not run on the lab** (VMs
+  were off). Run the commands and update the note.
+
+📎 **formalized in:**
+[`domains/02-workloads-scheduling/strategies/`](../domains/02-workloads-scheduling/strategies/README.md) (4 ASCII files) ·
+[`exam-prep/memory-muscle.md`](../exam-prep/memory-muscle.md) (Deployments section)
+
+---
+
 ## 2026-12-22 — Crowell ch.3 (Identity and access management)
 
 - a **Role** only DEFINES permissions (verbs on resources). It gives nothing to anyone by itself.

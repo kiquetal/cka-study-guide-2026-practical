@@ -65,6 +65,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | | Domain overview + objectives | [`domains/02-workloads-scheduling/README.md`](domains/02-workloads-scheduling/README.md) |
 | 📖 | Notes (workloads, autoscaling incl. HPA scale-to-zero) | [`domains/02-workloads-scheduling/notes-workloads.md`](domains/02-workloads-scheduling/notes-workloads.md) |
 | 📖 | Notes: taints & tolerations | [`domains/02-workloads-scheduling/notes-taints-tolerations.md`](domains/02-workloads-scheduling/notes-taints-tolerations.md) |
+| 📖 | Deployment strategies: Recreate, RollingUpdate/maxSurge, blue/green, canary (ASCII) | [`domains/02-workloads-scheduling/strategies/README.md`](domains/02-workloads-scheduling/strategies/README.md) |
 
 ## Domain 04 — Storage (10%) 🎯
 

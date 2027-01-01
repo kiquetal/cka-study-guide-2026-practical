@@ -194,6 +194,40 @@ rules:
 
 ---
 
+## Deployments: create, strategy, rollout, change-cause
+
+Detail and ASCII: [`strategies/`](../domains/02-workloads-scheduling/strategies/README.md).
+"Docs-verified, not yet run on the v1.37 lab."
+
+| Goal | Line |
+|------|------|
+| Create a Deployment | `k create deploy web --image=nginx:1.26 --replicas=4` |
+| Generate the YAML, edit, apply | `k create deploy web --image=nginx:1.26 --replicas=4 $do > web.yaml` |
+| See the current strategy | `k describe deploy web \| grep -E 'StrategyType\|RollingUpdateStrategy'` |
+| Tune the rollout (safe: no capacity loss) | `k patch deploy web -p '{"spec":{"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}}}'` |
+| Switch to Recreate (must null the block) | `k patch deploy web -p '{"spec":{"strategy":{"type":"Recreate","rollingUpdate":null}}}'` |
+| Record WHY before the rollout | `k annotate deploy/web kubernetes.io/change-cause="bump nginx to 1.27"` |
+| Roll out the change | `k set image deploy/web nginx=nginx:1.27` |
+| Watch it (exit 1 = deadline exceeded) | `k rollout status deploy/web` |
+| History with the change-cause column | `k rollout history deploy/web` |
+| Look at one revision | `k rollout history deploy/web --revision=2` |
+| Undo / undo to a revision | `k rollout undo deploy/web` / `k rollout undo deploy/web --to-revision=1` |
+| Pause, batch edits, resume | `k rollout pause deploy/web` / `k rollout resume deploy/web` |
+| Restart all pods, same image | `k rollout restart deploy/web` |
+
+- **change-cause** is the annotation `kubernetes.io/change-cause`. It fills the
+  `CHANGE-CAUSE` column of `rollout history`. Without it the column shows `<none>`.
+- Annotate **before** `set image`. The Deployment's annotation is copied onto the
+  revision the change creates, so the new revision carries the new text. Annotating
+  after the change: not verified, so don't rely on it.
+- `--record` (the old way) is deprecated. Use the annotation.
+- A change to `.spec.template` makes a new revision. `scale` and `annotate` on the
+  Deployment itself do not.
+- `maxSurge` rounds **up**, `maxUnavailable` rounds **down**, both cannot be `0`,
+  defaults `25%` / `25%`.
+
+---
+
 ## The 5 reflexes that save the most time
 
 1. **`alias k=kubectl` + completion** — do it first, every exam.

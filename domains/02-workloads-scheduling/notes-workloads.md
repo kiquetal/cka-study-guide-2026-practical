@@ -77,6 +77,9 @@ kubectl autoscale deployment web --min=2 --max=10 --cpu-percent=80
    RollingUpdate (default): zero downtime, controlled by maxSurge/maxUnavailable
 ```
 
+> Strategies (Recreate, RollingUpdate + maxSurge worked example, blue/green, canary) with
+> ASCII maps: [`strategies/`](strategies/README.md).
+
 ```bash
 kubectl set image deployment/web nginx=nginx:1.26   # trigger a rollout
 kubectl rollout status deployment/web               # watch it
