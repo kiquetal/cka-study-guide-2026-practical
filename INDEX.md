@@ -59,6 +59,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | | Domain overview + objectives | [`domains/03-services-networking/README.md`](domains/03-services-networking/README.md) |
 | 📖 | Notes (Service types, Ingress/Gateway API, NetPol, CoreDNS) | [`domains/03-services-networking/notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) |
 | 📖 | CNI and pod networking: bridge vs Flannel vs Calico, overlay vs routed, kind comparison (not run yet) | [`domains/03-services-networking/notes-cni-and-pod-networking.md`](domains/03-services-networking/notes-cni-and-pod-networking.md) |
+| 📖 | netshoot: toolbox pod for network debugging, three ways to use it, the DNS-to-pod test ladder (not run yet) | [`domains/03-services-networking/notes-netshoot.md`](domains/03-services-networking/notes-netshoot.md) |
 | 📖 | IP ranges made simple: node vs pod vs Service range, per-node slices, ServiceCIDR object, lookup card | [`domains/03-services-networking/notes-ip-ranges-explained.md`](domains/03-services-networking/notes-ip-ranges-explained.md) |
 | 📖 | Service IP vs pod IP, kube-proxy rules, NodePort, overlay MTU, Service troubleshooting (not run yet) | [`domains/03-services-networking/notes-service-ip-kube-proxy-overlay.md`](domains/03-services-networking/notes-service-ip-kube-proxy-overlay.md) |
 

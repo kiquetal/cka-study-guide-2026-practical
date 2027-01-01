@@ -47,6 +47,7 @@ interface owns it), so `ping <ClusterIP>` fails while `wget` works. Not run on t
 [IP ranges made simple](notes-ip-ranges-explained.md) (start here: node vs pod vs Service range, ServiceCIDR, where to look each one up) ·
 [CNI and pod networking](notes-cni-and-pod-networking.md) (how pod packets cross nodes, Flannel vs Calico) ·
 [Service IPs, kube-proxy and overlays](notes-service-ip-kube-proxy-overlay.md) (how a Service IP becomes a pod IP, ranges, Service troubleshooting) ·
+[netshoot, the debug toolbox pod](notes-netshoot.md) (test ladder: DNS, Service, pod IP, other node) ·
 [node IPs and libvirt NAT](../../environment/notes-libvirt-nat-and-node-ips.md) (why the lab has two NICs)
 
 ---
