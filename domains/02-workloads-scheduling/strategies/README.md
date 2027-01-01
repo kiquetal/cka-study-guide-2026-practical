@@ -15,6 +15,8 @@ summary of the chapter; the ASCII and commands here are our own.
 | 3 | [`03-blue-green.md`](03-blue-green.md) | two Deployments, switch the Service selector | no | a full second copy |
 | 4 | [`04-canary.md`](04-canary.md) | two Deployments behind one Service, ratio = replica counts | no | a few |
 
+Apply-ready manifests for all four (with the `change-cause` annotation): [`yaml/`](yaml/).
+
 ## Pick one (decision table)
 
 | Situation | Use |

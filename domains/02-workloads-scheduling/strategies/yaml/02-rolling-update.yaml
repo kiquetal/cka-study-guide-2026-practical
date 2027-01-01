@@ -1,0 +1,41 @@
+# RollingUpdate with explicit maxSurge / maxUnavailable.
+# 4 replicas, surge 1, unavailable 0: pod count stays between 4 and 5, capacity never drops.
+# Needs room for one extra pod on the nodes.
+# Try: kubectl apply -f 02-rolling-update.yaml
+#      kubectl annotate deploy/web kubernetes.io/change-cause="bump nginx to 1.27"
+#      kubectl set image deploy/web nginx=nginx:1.27
+#      kubectl rollout status deploy/web ; kubectl rollout history deploy/web
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  annotations:
+    kubernetes.io/change-cause: "initial nginx 1.26"
+spec:
+  replicas: 4
+  minReadySeconds: 5              # a new pod must stay Ready 5s before it counts
+  progressDeadlineSeconds: 120    # default 600; rollout status exits 1 after this
+  revisionHistoryLimit: 10        # old ReplicaSets kept for rollout undo
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                 # number or %, rounds up. Not 0 together with maxUnavailable 0
+      maxUnavailable: 0           # number or %, rounds down
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.26
+        ports:
+        - containerPort: 80
+        readinessProbe:           # without a probe, "Ready" just means "started"
+          httpGet:
+            path: /
+            port: 80
+          periodSeconds: 2

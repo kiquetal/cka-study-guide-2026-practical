@@ -1,0 +1,61 @@
+# Canary: one Service selects BOTH Deployments (shared label app=web, no track label).
+# Traffic share ~ pod count: 9 stable + 1 canary ~ 10% to the canary.
+# Try: kubectl apply -f 04-canary.yaml
+#      kubectl get endpoints web                       # 10 IPs
+#      kubectl scale deploy web-canary --replicas=3    # ~25%
+#      abort:   kubectl delete deploy web-canary
+#      promote: kubectl set image deploy/web-stable nginx=nginx:1.27 ; then delete the canary
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-stable
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: web
+      track: stable      # unique per Deployment so the two ReplicaSets never adopt each other's pods
+  template:
+    metadata:
+      labels:
+        app: web
+        track: stable
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.26
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: web
+        track: canary
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web             # only the shared label: matches stable AND canary pods
+  ports:
+  - port: 80
+    targetPort: 80

@@ -1,0 +1,27 @@
+# Recreate: all old pods stop, then the new ones start (downtime).
+# Try: kubectl apply -f 01-recreate.yaml
+#      kubectl annotate deploy/web kubernetes.io/change-cause="bump nginx to 1.27"
+#      kubectl set image deploy/web nginx=nginx:1.27 ; kubectl get pods -w
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  annotations:
+    kubernetes.io/change-cause: "initial nginx 1.26"   # shows in: rollout history
+spec:
+  replicas: 3
+  strategy:
+    type: Recreate            # no rollingUpdate block allowed with Recreate
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.26
+        ports:
+        - containerPort: 80

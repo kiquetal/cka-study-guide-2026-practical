@@ -1,0 +1,64 @@
+# Blue/green: two full Deployments, the Service selector decides which one is live.
+# Try: kubectl apply -f 03-blue-green.yaml ; kubectl get endpoints web     # blue IPs
+#      kubectl patch svc web -p '{"spec":{"selector":{"app":"web","version":"green"}}}'
+#      kubectl get endpoints web                                          # green IPs
+#      rollback: patch the selector back to version=blue
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-blue
+  annotations:
+    kubernetes.io/change-cause: "blue = nginx 1.26"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+      version: blue
+  template:
+    metadata:
+      labels:          # the Service matches these POD labels
+        app: web
+        version: blue
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.26
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-green
+  annotations:
+    kubernetes.io/change-cause: "green = nginx 1.27"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+      version: green
+  template:
+    metadata:
+      labels:
+        app: web
+        version: green
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+    version: blue      # <- the switch
+  ports:
+  - port: 80
+    targetPort: 80
