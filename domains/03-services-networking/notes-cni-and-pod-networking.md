@@ -165,4 +165,6 @@ kubectl get ippools.crd.projectcalico.org -o yaml | grep -E 'cidr|ipipMode|vxlan
  pod reaches the IP but not the Service?   → kube-proxy / endpoints    → kubectl get endpoints <svc>
 ```
 
+Next: [Service IPs, kube-proxy and overlays](notes-service-ip-kube-proxy-overlay.md) (how a Service address becomes a pod address before the CNI takes over).
+
 Back to [services & networking notes](notes-services-networking.md) · [INDEX](../../INDEX.md).
