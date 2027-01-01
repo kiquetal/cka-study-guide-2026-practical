@@ -65,6 +65,14 @@ kubectl uncordon worker1                            # flag and taint removed
 DaemonSet pods tolerate this taint, which is why they keep running and why `drain`
 needs `--ignore-daemonsets`.
 
+**Why DaemonSets are the exception:** a DaemonSet pod is a per-node agent (`calico-node`,
+`kube-proxy`, log collectors). Another node already has its own copy, and if drain deleted
+it the DaemonSet controller would recreate it on the same node at once. The controller adds
+tolerations to its pods automatically: `node.kubernetes.io/unschedulable:NoSchedule`
+(cordon), `not-ready` and `unreachable` (`NoExecute`), and the pressure taints. Check on
+the lab: `k -n kube-system get pod -l k8s-app=calico-node -o jsonpath='{.items[0].spec.tolerations}'`
+(not run yet).
+
 ### Your own taint vs cordon vs drain
 
 | | Stops new pods | Removes running pods | Who is affected |

@@ -150,6 +150,11 @@ rules:
 | Uncordon (allow new pods; nothing moves back) | `k uncordon <node>` |
 | Drain hangs on a PDB / see what it would do | `k drain <node> --ignore-daemonsets --timeout=30s` / `--dry-run=client` |
 | Is a node cordoned? | `k get nodes` (`SchedulingDisabled`) / `k describe node <n> \| grep -E 'Taints\|Unschedulable'` |
+| Drain error: `DaemonSet-managed Pods` | add `--ignore-daemonsets` |
+| Drain error: `local storage` | add `--delete-emptydir-data` |
+| Drain error: `declare no controller` | add `--force` (those pods are lost for good) |
+| Drain error: `violate the pod's disruption budget` | scale up, relax the PDB, or last resort `--disable-eviction` |
+| Taint NoSchedule vs NoExecute | `NoSchedule` = block new pods; `NoExecute` = block new + evict running ones without a toleration |
 | Taint / untaint | `k taint nodes <n> key=val:NoSchedule` / `...:NoSchedule-` |
 | Label a node | `k label node <n> disk=ssd` |
 
