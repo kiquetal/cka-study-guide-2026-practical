@@ -180,6 +180,9 @@ kubectl get pods -n kube-system -l k8s-app=kube-dns    # CoreDNS healthy?
 ```
 CoreDNS down → every in-cluster name fails. Classic cascading symptom.
 
+Slow or intermittent DNS, not just broken? See
+[DNS in the real world](notes-dns-bottleneck-real-world.md): A-vs-B test, `ndots`, upstream, load.
+
 ### How a short name like `web` gets resolved
 
 ![DNS search list and CoreDNS](diagrams/01-dns-search-coredns.png)
