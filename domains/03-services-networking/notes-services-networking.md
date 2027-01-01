@@ -37,7 +37,7 @@ balance to the current pod IPs.
 
 | Range | Default (kubeadm) | Where it is set | Find it |
 |-------|-------------------|-----------------|---------|
-| Service (ClusterIP) range | `10.96.0.0/12` | `kube-apiserver --service-cluster-ip-range`; at init `--service-cidr` | `sudo grep service-cluster-ip-range /etc/kubernetes/manifests/kube-apiserver.yaml` |
+| Service (ClusterIP) range | `10.96.0.0/12` | `kube-apiserver --service-cluster-ip-range`; at init `--service-cidr` | `kubectl get servicecidr` (1.33+) or `sudo grep service-cluster-ip-range /etc/kubernetes/manifests/kube-apiserver.yaml` |
 | Pod range | you choose | `kubeadm init --pod-network-cidr`; the CNI pool must match | `kubectl cluster-info dump \| grep -m1 cluster-cidr` |
 
 The two ranges must not overlap each other or the node network. A Service IP is virtual (no
