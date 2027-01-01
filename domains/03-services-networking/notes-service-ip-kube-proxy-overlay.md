@@ -37,6 +37,35 @@ only as a match in the node's packet-filter rules. That is why:
 - the ClusterIP cannot be reached from outside the cluster: outside machines have no
   rules that rewrite it.
 
+### Where the ranges are set
+
+Each address family comes from a range someone configured:
+
+| Range | Default (kubeadm) | Set where |
+|-------|-------------------|-----------|
+| Service / ClusterIP range | `10.96.0.0/12` | `kube-apiserver --service-cluster-ip-range=...` (static pod manifest). At `kubeadm init`: `--service-cidr` or `networking.serviceSubnet` |
+| Pod range | none, you choose | `kubeadm init --pod-network-cidr=...` (becomes the controller-manager's `--cluster-cidr`), and the CNI's own pool must match |
+
+```bash
+# on cp: what the API server hands ClusterIPs from
+sudo grep -E 'service-cluster-ip-range' /etc/kubernetes/manifests/kube-apiserver.yaml
+sudo grep -E 'cluster-cidr|service-cluster-ip-range' /etc/kubernetes/manifests/kube-controller-manager.yaml
+kubectl cluster-info dump | grep -m2 -E 'cluster-cidr|service-cluster-ip-range'
+```
+
+*(not run on your lab)*
+
+- The API server picks each new Service's ClusterIP from `--service-cluster-ip-range`. You can
+  ask for a fixed one with `spec.clusterIP`, but it must be inside the range, or the create
+  fails with an error saying the IP is not in the valid range.
+- kubeadm gives CoreDNS the 10th address of the range (`10.96.0.10` for the default). Pods find
+  it in `/etc/resolv.conf` as their `nameserver`.
+- The service range and the pod range must not overlap each other or the node network. Bad
+  overlap shows up as odd routing failures (see `environment/notes-libvirt-nat-and-node-ips.md`).
+- Changing the range on a running cluster is a hard, disruptive operation. Treat it as
+  fixed once the cluster exists. On the exam, a task is more likely to ask you to *find* it
+  than change it.
+
 ## 2. The pieces and who does what
 
 ```
