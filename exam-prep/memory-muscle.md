@@ -69,6 +69,36 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Can this SA/user do X? | `k auth can-i <verb> <resource> --as=<user>` |
 | Resource usage | `k top nodes` / `k top pods` |
 
+### systemd: kubelet and containerd (on the node)
+
+| Goal | Line |
+|------|------|
+| Edited a **unit file or drop-in** (`10-kubeadm.conf`) | `sudo systemctl daemon-reload && sudo systemctl restart kubelet` |
+| Edited kubelet `config.yaml` or `kubeadm-flags.env` | `sudo systemctl restart kubelet` (no daemon-reload, those are not unit files) |
+| Status says "unit file changed on disk" | you forgot `daemon-reload` |
+| See the unit plus all drop-ins and their paths | `systemctl cat kubelet` |
+| Start now and on every boot | `sudo systemctl enable --now kubelet` |
+| Running? Starts at boot? | `systemctl is-active kubelet` / `systemctl is-enabled kubelet` |
+| Last 50 log lines / follow / recent only | `journalctl -u kubelet --no-pager -n 50` / `-f` / `--since "10 min ago"` |
+| Restart the runtime | `sudo systemctl restart containerd` (config: `/etc/containerd/config.toml`) |
+| Edited a static pod manifest | no systemctl: the kubelet notices. To force it, move the file out and back |
+| Failed unit, list what is broken | `systemctl --failed` |
+
+> Rule: **unit file changed, `daemon-reload` first**. Only settings the unit reads (config file,
+> env file) need just a `restart`.
+
+### netshoot / network test pod
+
+Detail: [`notes-netshoot.md`](../domains/03-services-networking/notes-netshoot.md). Not yet run on the lab.
+
+| Goal | Line |
+|------|------|
+| Throwaway toolbox pod | `k run tmp --rm -it --image=nicolaka/netshoot --restart=Never -- bash` |
+| Fallback if the image cannot be pulled | `k run tmp --rm -it --image=busybox:1.36 --restart=Never -- sh` |
+| Debug inside a broken pod | `k debug -it <pod> --image=nicolaka/netshoot --target=<container>` |
+| Look at a node's network | `k debug node/worker1 -it --image=nicolaka/netshoot` |
+| Test ladder: DNS, Service, pod IP | `nslookup web` → `wget -qO- -T2 http://web` → `wget -qO- -T2 http://<pod-ip>` |
+
 ## RBAC — create, then prove with `auth can-i`
 
 | Goal | Line |
