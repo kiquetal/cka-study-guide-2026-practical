@@ -27,6 +27,25 @@ Where each official objective is covered. § = section number inside the note.
 | Know how to use Ingress controllers and Ingress resources | [`notes-services-networking.md`](notes-services-networking.md) §2 |
 | Understand and use CoreDNS | [`notes-services-networking.md`](notes-services-networking.md) §4 ([diagram](diagrams/01-dns-search-coredns.png)) · 🧪 [`../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md`](../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md) |
 
+## When to read what (networking)
+
+Read in this order the first time: **1 → 2 → 3 → 4**. After that, jump by the situation.
+
+| Situation or question | Read | Kind | Exam? |
+|-----------------------|------|------|-------|
+| 1. "What are the node, pod and Service ranges? What is the ServiceCIDR?" | [`notes-ip-ranges-explained.md`](notes-ip-ranges-explained.md) (start here) | concept + lookup card | 🎯 |
+| 2. "How does a Service IP reach a pod? Which IP do I see where?" | [`notes-service-ip-kube-proxy-overlay.md`](notes-service-ip-kube-proxy-overlay.md) | concept + troubleshooting table | 🎯 (the rest 🚀) |
+| 3. "How do pods on different nodes talk? Flannel vs Calico? Node NotReady, no CNI?" | [`notes-cni-and-pod-networking.md`](notes-cni-and-pod-networking.md) | concept + kind lab | 🎯 NetworkPolicy/CNI choice, 🚀 the rest |
+| 4. "Service types, Ingress, Gateway API, NetworkPolicy, CoreDNS basics" | [`notes-services-networking.md`](notes-services-networking.md) | the main exam note | 🎯 |
+| Service has **no endpoints** / selector mismatch | `notes-services-networking.md` §0 · [`../05-troubleshooting/tasks/03-service-selector-mismatch.md`](../05-troubleshooting/tasks/03-service-selector-mismatch.md) | drill | 🎯 |
+| A name **does not resolve** (CoreDNS broken or misconfigured) | `notes-services-networking.md` §4 · [`../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md`](../05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md) | drill | 🎯 |
+| DNS is **slow or intermittent**: is CoreDNS the bottleneck? | [`notes-dns-bottleneck-real-world.md`](notes-dns-bottleneck-real-world.md) | real-world scenarios + lab plan | 🚀 |
+| I need to **test the network from inside the cluster** | [`notes-netshoot.md`](notes-netshoot.md) | tool tutorial (busybox fallback) | 🎯 the ladder, 🚀 netshoot |
+| Why the lab has **two IPs per node**, which one to join with | [`../../environment/notes-libvirt-nat-and-node-ips.md`](../../environment/notes-libvirt-nat-and-node-ips.md) | lab-specific | 🎯 join IP |
+
+Diagrams: [`diagrams/`](diagrams/) (`01` DNS search list, `01` CNI pod-to-pod, `02` Service to
+pod, `03` the three ranges, `04` CoreDNS and the API server).
+
 ## Study material here
 
 - 📖 [`notes-services-networking.md`](notes-services-networking.md) — why Services
