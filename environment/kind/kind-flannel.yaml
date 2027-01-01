@@ -1,0 +1,28 @@
+# kind cluster with NO default CNI, for comparing CNI plugins (Flannel vs Calico).
+# Nodes stay NotReady until you install a CNI yourself.
+#
+#   kind create cluster --name cni-lab --config kind-flannel.yaml
+#   kubectl get nodes                       # NotReady: no CNI yet (expected)
+#   kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+#   kubectl get nodes -w                    # Ready once kube-flannel pods run
+#   kind delete cluster --name cni-lab
+#
+# podSubnet must match the CNI pool. Flannel's default is 10.244.0.0/16.
+# For Calico instead, use podSubnet 192.168.0.0/16 (Calico's default pool) or edit its pool.
+#
+# Needs kind >= v0.33.0 for this node image (same note as kind-cluster.yaml).
+# Flannel also needs the br_netfilter module on the HOST: `sudo modprobe br_netfilter`.
+# Status: written from the docs, not run yet.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: cni-lab
+networking:
+  disableDefaultCNI: true        # skip kind's built-in kindnet
+  podSubnet: "10.244.0.0/16"
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5

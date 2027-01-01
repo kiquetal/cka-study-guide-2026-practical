@@ -58,6 +58,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 |---|-----|------|
 | | Domain overview + objectives | [`domains/03-services-networking/README.md`](domains/03-services-networking/README.md) |
 | 📖 | Notes (Service types, Ingress/Gateway API, NetPol, CoreDNS) | [`domains/03-services-networking/notes-services-networking.md`](domains/03-services-networking/notes-services-networking.md) |
+| 📖 | CNI and pod networking: bridge vs Flannel vs Calico, overlay vs routed, kind comparison (not run yet) | [`domains/03-services-networking/notes-cni-and-pod-networking.md`](domains/03-services-networking/notes-cni-and-pod-networking.md) |
 
 ## Domain 02 — Workloads & Scheduling (15%) 🎯
 
