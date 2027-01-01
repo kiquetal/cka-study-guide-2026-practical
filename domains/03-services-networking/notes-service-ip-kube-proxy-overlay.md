@@ -175,6 +175,45 @@ The node network only knows node IPs. Pod IPs must get across it one of two ways
 - **On your lab** the CNI is Calico. Its default mode was not checked, so see the read-only
   commands in §6 to find out whether it wraps packets or routes them.
 
+## 5b. Which IP do I see, and where?
+
+The same request shows a Service IP at one point and a pod IP at another. The rewrite (box 5 in
+the diagram) sits between them.
+
+```
+   client pod                 node A                          network / node B           server pod
+ ┌────────────┐      ┌─────────────────────┐             ┌──────────────────────┐     ┌────────────┐
+ │ curl web   │ ───▶ │ kube-proxy rules    │ ──────────▶ │ CNI delivers         │ ──▶ │ nginx      │
+ │ dst =      │      │ DNAT:               │             │ dst = 10.244.2.7     │     │ dst = its  │
+ │ 10.96.0.50 │      │ 10.96.0.50 → 10.244.2.7           │                      │     │ own pod IP │
+ └────────────┘      └─────────────────────┘             └──────────────────────┘     └────────────┘
+   sees SERVICE IP      ▲ rewrite happens here               sees POD IP                  sees POD IP
+   (tcpdump in the      (conntrack remembers it,             (tcpdump on the node          (tcpdump in the
+    client pod,          so the reply is turned back)         after the rewrite)            server pod)
+    dig, the app)
+```
+
+| Where you look | What you see |
+|----------------|--------------|
+| inside the client pod: `curl`, `dig`, the app, `tcpdump` | the **Service IP** (the client never sees the pod IP) |
+| `dig web.default.svc.cluster.local` answer | the **Service IP** (a headless Service returns pod IPs instead) |
+| `dig` line `SERVER: 10.96.0.10#53` | the Service IP of CoreDNS (`kube-dns`) |
+| `tcpdump` on the node after the rewrite | the **pod IP** as destination |
+| `tcpdump` inside the server pod | its own pod IP as destination, normally the client pod IP as source |
+| `kubectl get pods -o wide` | pod IPs |
+| `kubectl get svc` | Service IPs |
+| `kubectl get endpoints <svc>` | the **pod IPs behind the Service**: where the two sides meet |
+
+Rules of thumb:
+
+1. You asked for a **name or Service** → the client's view is the Service IP.
+2. You look at a **pod**, or at traffic **after** the node rewrote it → the pod IP.
+3. To test the pod and skip the Service, call the **pod IP** yourself (test B in
+   [`notes-dns-bottleneck-real-world.md`](notes-dns-bottleneck-real-world.md)).
+
+Normally the server sees the client **pod** IP as source. With NodePort and the default
+`externalTrafficPolicy: Cluster`, the source may be rewritten to a node IP.
+
 ## 6. Prove each hop on the lab (read-only, *not run*)
 
 ```bash
