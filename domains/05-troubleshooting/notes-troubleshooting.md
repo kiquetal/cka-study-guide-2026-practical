@@ -247,8 +247,9 @@ New failure modes to recognize after a v1.37 upgrade:
   kernel throttles (via cgroup v2 `memory.high`) *before* the hard limit, so a
   container may slow down rather than OOMKill outright. Know this when diagnosing
   "pod is slow but not restarting."
-- **`kubectl top` is stable** — Metrics API (`metrics.k8s.io`) reached v1; still needs
-  metrics-server installed.
+- **`kubectl top` still needs metrics-server installed.** The Metrics API it uses is served as
+  `v1beta1.metrics.k8s.io` by metrics-server 0.9.0 (chart 3.14.0). See §6b for the install and the
+  `--kubelet-insecure-tls` fix.
 
 ## 9. Diagrams — who does what in the control plane
 
