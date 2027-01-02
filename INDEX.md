@@ -50,6 +50,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | 🧪 | Lab: configure a bare worker node + join | [`domains/01-cluster-architecture/labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) |
 | 🧪 | Lab: user via CSR + kubeconfig + RBAC | [`domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md`](domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md) |
 | 🧪 | Lab: etcd snapshot save + restore (+ diagram) | [`domains/01-cluster-architecture/labs/02-etcd-backup-restore.md`](domains/01-cluster-architecture/labs/02-etcd-backup-restore.md) |
+| 📖 | Helm and Kustomize: charts, releases, values vs base, overlays, patches, exam card | [`domains/01-cluster-architecture/notes-helm-kustomize.md`](domains/01-cluster-architecture/notes-helm-kustomize.md) |
 | 📖 | Node maintenance: cordon vs drain vs uncordon vs taints, PDB (lab not run yet) | [`domains/01-cluster-architecture/notes-node-maintenance.md`](domains/01-cluster-architecture/notes-node-maintenance.md) |
 
 ## Domain 03 — Services & Networking (20%) 🎯
@@ -140,4 +141,5 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | drain, cordon, uncordon, add or remove a node | `domains/01-cluster-architecture/notes-node-maintenance.md` |
 | rolling update, maxSurge, Recreate, blue/green, canary | `domains/02-workloads-scheduling/strategies/README.md` |
 | `kubectl top` fails, metrics-server x509 error | `domains/05-troubleshooting/notes-troubleshooting.md` §6b |
+| install software with Helm, customize YAML with Kustomize | `domains/01-cluster-architecture/notes-helm-kustomize.md` |
 | fast kubectl one-liners for exam day | `exam-prep/memory-muscle.md` |
