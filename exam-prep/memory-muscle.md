@@ -66,6 +66,9 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 | Node not Ready — kubelet status | `systemctl status kubelet` |
 | Control-plane static pods (on cp) | `ls /etc/kubernetes/manifests/` |
 | Is the API server up (crictl) | `sudo crictl ps | grep apiserver` |
+| No `crictl` on the node? (lab `cp` has none): running / all containers | `sudo ctr -n k8s.io tasks ls` / `sudo ctr -n k8s.io containers ls` (needs `-n k8s.io`) |
+| Container logs without `crictl` or the API | `sudo cat /var/log/containers/<pod>_<ns>_<container>-<id>.log` |
+| API server up without any runtime tool | `ps aux \| grep kube-apiserver` / `sudo ss -tlnp \| grep 6443` |
 | Service has no endpoints? (selector bug) | `k get endpoints <svc>` |
 | Can this SA/user do X? | `k auth can-i <verb> <resource> --as=<user>` |
 | Resource usage | `k top nodes` / `k top pods` |
