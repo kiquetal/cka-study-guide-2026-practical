@@ -143,6 +143,26 @@ sudo crictl images            # is the image even pulled?
 sudo crictl pods               # pod sandboxes
 ```
 
+> ⚠️ **Lab finding (2027-01-02): `crictl` is NOT installed on your kubeadm `cp`** (no binary, no
+> `cri-tools` package). The commands above fail with `crictl: command not found`. containerd's own
+> CLI **`ctr`** is there. Real outputs from the lab:
+>
+> | crictl | `ctr` on this node (containers live in the `k8s.io` namespace) |
+> |--------|-----------------------------------------------------------------|
+> | `crictl ps` | `sudo ctr -n k8s.io tasks ls` (PID + STATUS) |
+> | `crictl ps -a` | `sudo ctr -n k8s.io containers ls` (30 on `cp`; the image column holds the name) |
+> | `crictl ps \| grep apiserver` | `sudo ctr -n k8s.io containers ls \| grep kube-apiserver` |
+> | `crictl images` | `sudo ctr -n k8s.io images ls` |
+> | `crictl inspect <id>` | `sudo ctr -n k8s.io containers info <id>` |
+> | `crictl logs <id>` | no `ctr logs`: read `/var/log/containers/<pod>_<ns>_<container>-<id>.log` with `sudo` |
+> | `crictl pods` | no equivalent (sandboxes appear as `pause` containers) |
+>
+> No runtime tool at all: `ps aux | grep kube-apiserver`, `sudo ss -tlnp | grep 6443`,
+> `sudo journalctl -u kubelet`, `ls /etc/kubernetes/manifests/`. The containerd socket is
+> `/run/containerd/containerd.sock` (for a `crictl` config: `runtime-endpoint: unix:///run/containerd/containerd.sock`).
+> Whether the exam nodes have `crictl` is **not verified**: practise both.
+
+
 ---
 
 ## 6. Resource exhaustion
