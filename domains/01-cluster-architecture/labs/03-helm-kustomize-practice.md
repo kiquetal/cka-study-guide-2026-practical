@@ -8,7 +8,9 @@ components". 🖥️ **Environment:** Part 1 needs no cluster. Part 2 needs the 
 - **Verified on the host:** every `kubectl kustomize` step, `helm create/lint/template/show values`,
   and the two chart repos below (they exist, `helm repo add` works, and the
   `--set 'args={--kubelet-insecure-tls}'` flag shows up in the rendered metrics-server container).
-- **Not run:** everything that talks to the cluster (`apply -k`, `helm install/upgrade/rollback`).
+- **Run on the kubeadm lab (`cp`, Kubernetes v1.37.1, Helm v4.1.0, 2027-01-02):** 2.3 install, upgrade,
+  rollback and the `--reuse-values` check. Results in the box under 2.3.
+- **Not run yet:** `apply -k` (1.4), the metrics-server install (2.4), `helm uninstall`.
   If an output differs from what I describe, tell me and I'll fix the lab.
 
 How to use it: **type every command yourself, do not copy-paste**. Then delete your work and
@@ -173,6 +175,25 @@ helm rollback hw 1 -n hw
 helm history hw -n hw                            # revision 3 = a copy of revision 1
 k get deploy -n hw -o wide                       # back to 2 replicas, nginx:1.16.0
 ```
+
+**Verified on the lab (2027-01-02, real output):**
+
+```
+ helm history hw -n hw
+ REVISION  STATUS      DESCRIPTION
+ 1         superseded  Install complete
+ 2         superseded  Upgrade complete
+ 3         superseded  Rollback to 1          ← the rollback is a NEW revision that copies revision 1
+ 4         deployed    Upgrade complete       ← --set image.tag=1.27 only
+
+ helm get values hw -n hw        →  USER-SUPPLIED VALUES:  image: {tag: "1.27"}
+ kubectl get deploy -n hw -o wide →  hw-hello-world  1/1  image nginx:1.27
+```
+
+- Revision 3 is `deployed` after a rollback, and 1 and 2 become `superseded`.
+- The upgrade without `--set replicaCount=...` went back to **1 replica** (the chart default).
+  `helm upgrade` only keeps the values you pass in *that* command.
+- To keep earlier values: `--reuse-values`, or a values file passed with `-f` every time.
 
 **Check yourself:**
 1. After the rollback, which revision number is current, and why is it not 1?
