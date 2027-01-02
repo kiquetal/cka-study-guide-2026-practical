@@ -17,6 +17,10 @@ leaves open: **who creates what, when to use each access mode, emptyDir vs hostP
 
 ## 1. The claim-vs-create question: who makes what
 
+![Storage: static vs dynamic, access modes, volume types](diagrams/01-static-dynamic-modes.png)
+
+*Editable source: `diagrams/01-static-dynamic-modes.drawio`. Details for each box are in the sections below.*
+
 You always **claim**. Whether you also **create a PV** depends on static or dynamic.
 
 ```
