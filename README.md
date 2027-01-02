@@ -161,7 +161,7 @@ Take notes freely in [`course-notes/`](course-notes/) as you watch/read.
 | [`environment/`](environment/) | Isolated lab setup: kubeadm VMs + kind | ✅ Ready |
 | [`roadmap/`](roadmap/2027-study-plan.md) | Phased timeline to the 2027 exam, with status | ✅ Ready |
 | [`domains/`](domains/README.md) | 🎯 Per-domain notes + hands-on labs (status per domain in its README) | ✅ Ready |
-| [`exam-prep/`](exam-prep/) | 🎯 Logistics, global cheatsheet, mock-exam tracker | 🕓 Later |
+| [`exam-prep/`](exam-prep/) | 🎯 Cheatsheet (`memory-muscle.md`) and dry-run note are ready; logistics and mock-exam tracker planned | 🟡 Partial |
 | [`beyond-exam/istio-ambient/`](beyond-exam/istio-ambient/) | 🚀 Istio Ambient mesh (real-world) | 🕓 Later |
 | [`PLAN.md`](PLAN.md) | Full multi-increment plan | ✅ Ready |
 
