@@ -135,8 +135,8 @@ Find the exam objective, click the file. Ordered by exam weight. Each domain's R
 
 | Objective | Go to |
 |-----------|-------|
-| Implement storage classes and dynamic volume provisioning | [`notes-storage.md`](domains/04-storage/notes-storage.md) §1, §5 |
-| Configure volume types, access modes, and reclaim policies | [`notes-storage.md`](domains/04-storage/notes-storage.md) §2, §3 |
+| Implement storage classes and dynamic volume provisioning | [`notes-storage.md`](domains/04-storage/notes-storage.md) §1, §5 · [`notes-storage-static-dynamic-modes.md`](domains/04-storage/notes-storage-static-dynamic-modes.md) §1, §2 |
+| Configure volume types, access modes, and reclaim policies | [`notes-storage.md`](domains/04-storage/notes-storage.md) §2, §3 · [`notes-storage-static-dynamic-modes.md`](domains/04-storage/notes-storage-static-dynamic-modes.md) §4, §5, §6 |
 | Manage persistent volumes and persistent volume claims | [`notes-storage.md`](domains/04-storage/notes-storage.md) §0, §1, §4, §6 |
 
 ## Primary learning resources (O'Reilly)
