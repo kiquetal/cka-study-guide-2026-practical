@@ -14,6 +14,7 @@ Goal: zero thinking on exam day. Drill until your fingers type these without you
 |------|------|
 | Alias + enable completion (saves thousands of keystrokes) | `alias k=kubectl; source <(kubectl completion bash); complete -o default -F __start_kubectl k` |
 | Fast dry-run → yaml var | `export do="--dry-run=client -o yaml"` |
+| Verify hand-written YAML with the real API server (nothing saved) | `k apply --dry-run=server -f x.yaml` (client mode passes bad values, missing namespaces, typo fields) |
 | Fast force-delete var | `export now="--force --grace-period=0"` |
 | Set namespace for the task (stop typing -n) | `k config set-context --current --namespace=<ns>` |
 
