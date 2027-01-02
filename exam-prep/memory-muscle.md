@@ -214,7 +214,7 @@ rules:
 
 ## Helm and Kustomize
 
-Detail: [`notes-helm-kustomize.md`](../domains/01-cluster-architecture/notes-helm-kustomize.md). Offline commands run on the host; install commands not yet run on the lab.
+Detail: [`notes-helm-kustomize.md`](../domains/01-cluster-architecture/notes-helm-kustomize.md). Install, upgrade, rollback run on the lab 2027-01-02; `apply -k` not yet.
 
 | Goal | Line |
 |------|------|
@@ -225,7 +225,8 @@ Detail: [`notes-helm-kustomize.md`](../domains/01-cluster-architecture/notes-hel
 | Helm: preview without installing | `helm template <rel> <chart> --set k=v` / `helm install ... --dry-run` |
 | Helm: install into a new namespace | `helm install <rel> <repo/chart> -n <ns> --create-namespace --set k=v` (or `-f values.yaml`) |
 | Helm: what is installed (all namespaces) | `helm list -A` |
-| Helm: change a setting | `helm upgrade <rel> <chart> -n <ns> --set k=v` (add `--reuse-values` to keep the rest) |
+| Helm: change ONE setting, keep the rest | `helm upgrade <rel> <repo/chart> -n <ns> --reuse-values --set k=v` (without it, unset values reset to the chart defaults) |
+| Helm: see what is currently set | `helm get values <rel> -n <ns>` |
 | Helm: history, undo | `helm history <rel> -n <ns>` / `helm rollback <rel> <rev> -n <ns>` |
 | Helm: remove | `helm uninstall <rel> -n <ns>` |
 | Helm: what did I override? | `helm get values <rel> -n <ns>` |
