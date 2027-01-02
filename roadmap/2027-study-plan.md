@@ -42,7 +42,7 @@ session, 7-minute budget, cause unknown in advance. Write each up as a task file
 - [x] C4 controller-manager down → [`tasks/07`](../domains/05-troubleshooting/tasks/07-controller-manager-down.md)
 - [x] C2 apiserver wrong etcd port → [`tasks/08`](../domains/05-troubleshooting/tasks/08-apiserver-wrong-etcd-port.md) (cert case still open)
 - [x] S3 CoreDNS wrong cluster domain → [`tasks/09`](../domains/05-troubleshooting/tasks/09-coredns-wrong-cluster-domain.md) (CoreDNS-down case still open)
-- [ ] the rest of the backlog: N4–N7, P2, P4, P5 (partial), S2, S4, S5, R1 (12 of 23 done)
+- [ ] the rest of the backlog: N4–N7, P2, P4, P5 (partial), S2, S4, S5, R1 (12 of 23 backlog items marked done in `BACKLOG.md`; 9 of them have a `tasks/NN-*.md` write-up)
 - [ ] Write up P1 (ErrImagePull from node DNS, seen live 2026-12-06)
 
 Done when: you can solve any backlog item in under 7 minutes without hints.
