@@ -116,8 +116,31 @@ Real data from the lab (`name`, and the verbs the API offers):
   verbs: ["create"]
 ```
 
-Check a subresource permission: `kubectl auth can-i get pods --subresource=log --as=jane -n dev`
-*(flag from kubectl's documented options; not run on the lab)*.
+Check a subresource permission with `--subresource`:
+
+```bash
+kubectl auth can-i get pods --as=jane -n dev                       # the Pod objects
+kubectl auth can-i get pods --subresource=log --as=jane -n dev     # kubectl logs
+kubectl auth can-i create pods --subresource=exec --as=jane -n dev # kubectl exec
+```
+
+**Verified on the lab (2027-01-02, throwaway namespace, deleted afterwards).** Role `podreader`
+(`get,list` on `pods`) bound to user `jane`:
+
+| Check (as jane) | Result |
+|-----------------|--------|
+| `get pods` | **yes** |
+| `get pods --subresource=log` | **no**: `pods` does not cover `pods/log` |
+| `create pods --subresource=exec` | **no** |
+| ... after adding a second Role for `pods/log` (`get`) | `get pods/log` → **yes**, `create pods/exec` → still **no** |
+
+`kubectl auth can-i --list --as=jane -n <ns>` then shows each as its own row:
+
+```
+Resources   Non-Resource URLs   Resource Names   Verbs
+pods        []                  []               [get list]
+pods/log    []                  []               [get]
+```
 
 ## 4. Use it for RBAC
 
