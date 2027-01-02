@@ -62,6 +62,63 @@ are in the **core** group. It has **no name**, so:
 kubectl get deploy -n kube-system -v=6 2>&1 | grep GET | tail -1      # shows the path
 ```
 
+## 3b. Kind, resource and short name (three names for one thing)
+
+| Name | Example | Written | Used in |
+|------|---------|---------|---------|
+| **Kind** | `Service` | singular, CamelCase | YAML `kind:`, `roleRef.kind`, `subjects[].kind` |
+| **Resource** (the plural) | `services` | plural, lowercase | `kubectl get`, **Role `resources:`**, the URL |
+| **Short name** | `svc` | short | `kubectl get svc` |
+
+`apiVersion` + `kind` identify the type (`apps/v1` + `Deployment`). The *plural* is the last
+collection name in the URL, so Roles use it: `resources: ["services"]`, never `"Service"`.
+
+## 3c. Subresources: `pods/log`, `pods/exec`, `deployments/scale`
+
+A subresource is an extra endpoint **under one object**. The URL has a segment after the object
+name:
+
+```
+ /api/v1/namespaces/kube-system/pods/web-1/log
+                                 └ plural └ object └ subresource   →  Role resources: ["pods/log"]
+```
+
+`kubectl api-resources` does **not** list subresources. List them from the API itself:
+
+```bash
+kubectl get --raw /api/v1            # core group: names with a slash are subresources
+kubectl get --raw /apis/apps/v1      # a named group
+```
+
+Real data from the lab (`name`, and the verbs the API offers):
+
+| Subresource | Used by | Verbs |
+|-------------|---------|-------|
+| `pods/log` | `kubectl logs` | `get` |
+| `pods/exec` | `kubectl exec` | `create`, `get` |
+| `pods/portforward` | `kubectl port-forward` | `create`, `get` |
+| `pods/status` | status updates | `get`, `patch`, `update` |
+| `services/status` | status updates | `get`, `patch`, `update` |
+| `deployments/scale` | `kubectl scale` | `get`, `patch`, `update` |
+| `deployments/status` | status updates | `get`, `patch`, `update` |
+
+**Rule:** a rule for `pods` does **not** cover `pods/log` or `pods/exec`. Give each its own entry:
+
+```yaml
+- apiGroups: [""]
+  resources: ["pods"]            # get, list, watch the Pod objects
+  verbs: ["get","list","watch"]
+- apiGroups: [""]
+  resources: ["pods/log"]        # kubectl logs
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["pods/exec"]       # kubectl exec needs create
+  verbs: ["create"]
+```
+
+Check a subresource permission: `kubectl auth can-i get pods --subresource=log --as=jane -n dev`
+*(flag from kubectl's documented options; not run on the lab)*.
+
 ## 4. Use it for RBAC
 
 ```
