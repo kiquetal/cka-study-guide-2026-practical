@@ -133,6 +133,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | talk to etcd / component health / logs | `domains/01-cluster-architecture/notes-interacting-with-control-plane.md` |
 | Services, Ingress, Gateway API, NetworkPolicy, CoreDNS | `domains/03-services-networking/notes-services-networking.md` |
 | scheduling, taints/tolerations, HPA | `domains/02-workloads-scheduling/` |
+| sidecar containers, init containers, `restartPolicy: Always` in initContainers | `domains/02-workloads-scheduling/notes-workloads.md` §5b |
 | PV/PVC/StorageClass | `domains/04-storage/notes-storage.md` |
 | kubelet systemd / journalctl / node NotReady | `domains/01-cluster-architecture/notes-kubelet-systemd-journald.md` |
 | broke the cluster, debugging | `domains/05-troubleshooting/notes-troubleshooting.md` |
