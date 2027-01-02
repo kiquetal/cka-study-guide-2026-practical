@@ -108,6 +108,8 @@ Detail: [`notes-netshoot.md`](../domains/03-services-networking/notes-netshoot.m
 | Bind it to a ServiceAccount | `k create rolebinding build-rs --role=rs-and-pods --serviceaccount=dev:build -n dev` |
 | Cluster-wide | `k create clusterrole node-reader --verb=get,list --resource=nodes` / `k create clusterrolebinding jane-nodes --clusterrole=node-reader --user=jane` |
 | Which API group is a resource in? | `k api-resources \| grep -E 'NAME\|replicasets\|pods'` (`apps/v1` vs `v1` = core `""`) |
+| See the REST path kubectl calls (core `/api/v1`, named `/apis/<group>/<ver>`) | `k get deploy -n kube-system -v=6 2>&1 \| grep GET \| tail -1` |
+| List kinds in one group / cluster-wide kinds | `k api-resources --api-group=apps` / `k api-resources --namespaced=false` |
 | Can I? | `k auth can-i create pods` |
 | Am I cluster-admin? | `k auth can-i '*' '*'` |
 | Can jane? (allowed → yes) | `k auth can-i list replicasets.apps --as=jane -n dev` |
