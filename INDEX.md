@@ -91,6 +91,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 |---|-----|------|
 | | Exam prep overview (logistics, cheatsheet, mocks) | [`exam-prep/README.md`](exam-prep/README.md) |
 | 🧠 | **Muscle-memory cheatsheet** (compact one-liners for d-day) | [`exam-prep/memory-muscle.md`](exam-prep/memory-muscle.md) |
+| 🧠 | `--dry-run=client` vs `--dry-run=server`, real output, when to use which | [`exam-prep/notes-dry-run-client-vs-server.md`](exam-prep/notes-dry-run-client-vs-server.md) |
 
 ## Course notes & queue
 
