@@ -1,0 +1,20 @@
+resources:
+- ../../base
+namespace: prod
+namePrefix: prod-
+replicas:
+- name: web
+  count: 5
+images:
+- name: nginx
+  newTag: "1.27"
+labels:
+- pairs:
+    env: prod
+  includeSelectors: false
+patches:
+- path: resources-patch.yaml
+configMapGenerator:
+- name: web-config
+  literals:
+  - LOG_LEVEL=warn
