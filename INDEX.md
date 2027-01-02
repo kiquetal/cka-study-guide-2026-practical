@@ -51,6 +51,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | 🧪 | Lab: user via CSR + kubeconfig + RBAC | [`domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md`](domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md) |
 | 🧪 | Lab: Helm + Kustomize practice steps, timed drills (offline parts verified) | [`domains/01-cluster-architecture/labs/03-helm-kustomize-practice.md`](domains/01-cluster-architecture/labs/03-helm-kustomize-practice.md) |
 | 🧪 | Lab: etcd snapshot save + restore (+ diagram) | [`domains/01-cluster-architecture/labs/02-etcd-backup-restore.md`](domains/01-cluster-architecture/labs/02-etcd-backup-restore.md) |
+| 📖 | API groups and `kubectl api-resources`: core group, apiVersion vs REST path vs Role apiGroups (real output) | [`domains/01-cluster-architecture/notes-api-groups-and-resources.md`](domains/01-cluster-architecture/notes-api-groups-and-resources.md) |
 | 📖 | Helm and Kustomize: charts, releases, values vs base, overlays, patches, exam card | [`domains/01-cluster-architecture/notes-helm-kustomize.md`](domains/01-cluster-architecture/notes-helm-kustomize.md) |
 | 📖 | Node maintenance: cordon vs drain vs uncordon vs taints, PDB (lab not run yet) | [`domains/01-cluster-architecture/notes-node-maintenance.md`](domains/01-cluster-architecture/notes-node-maintenance.md) |
 
@@ -143,4 +144,5 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | rolling update, maxSurge, Recreate, blue/green, canary | `domains/02-workloads-scheduling/strategies/README.md` |
 | `kubectl top` fails, metrics-server x509 error | `domains/05-troubleshooting/notes-troubleshooting.md` §6b |
 | install software with Helm, customize YAML with Kustomize | `domains/01-cluster-architecture/notes-helm-kustomize.md` |
+| what apiVersion, apiGroups and the core group mean; which REST path a kubectl call uses | `domains/01-cluster-architecture/notes-api-groups-and-resources.md` |
 | fast kubectl one-liners for exam day | `exam-prep/memory-muscle.md` |
