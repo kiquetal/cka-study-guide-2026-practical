@@ -124,6 +124,15 @@ By default, **all pods can talk to all pods**. A NetworkPolicy restricts that.
 Policies are *additive allow-lists*: once any policy selects a pod, everything not
 explicitly allowed is denied (for the selected direction).
 
+> ⚠️ **Trap on a Calico cluster: two kinds named `networkpolicies`.** Real output from the lab's
+> `kubectl api-resources`:
+> ```
+> networkpolicies            crd.projectcalico.org/v1   true   NetworkPolicy   ← Calico's own kind
+> networkpolicies  netpol    networking.k8s.io/v1       true   NetworkPolicy   ← the Kubernetes one
+> ```
+> Use the short name `kubectl get netpol`, or the full `kubectl get networkpolicies.networking.k8s.io`,
+> so you are sure you are reading the Kubernetes objects. In a Role, the group is `networking.k8s.io`.
+
 ```
    No policy          → all ingress + egress allowed (default-allow)
    Policy selects pod → only explicitly-allowed traffic; rest DENIED
