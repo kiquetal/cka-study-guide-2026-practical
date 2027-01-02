@@ -9,6 +9,9 @@
   troubleshooting, nodes, kubeadm lifecycle (etcd save, verify, restore, apiserver
   restart), storage. Cover the right column and type from memory.
 
+- **[`notes-dry-run-client-vs-server.md`](notes-dry-run-client-vs-server.md)** — what
+  `--dry-run=client` and `--dry-run=server` catch, with real output from the lab.
+
 ## Planned
 
 - **`logistics.md`** — booking the exam, the PSI proctored environment, allowed
