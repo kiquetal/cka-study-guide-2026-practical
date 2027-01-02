@@ -102,6 +102,23 @@ Only some generators (`create deploy`) work fully offline. `kubectl run` and `ap
 the API for discovery or the schema. If a dry-run fails with `connection refused` or `failed to download openapi`, you are on the wrong
 context, the kubeconfig is wrong, or the API server is down: run `kubectl config current-context` first.
 
+## 4b. Does a dry-run need RBAC permission?
+
+Tested with user `jane`, who has no Roles (`kubectl auth can-i create pods --as=jane` → `no`):
+
+| Command as jane | Result |
+|-----------------|--------|
+| `kubectl create deploy web --image=nginx --dry-run=client -o yaml --as=jane` | **works**: no API call, so no RBAC |
+| `kubectl apply --dry-run=client -f ok.yaml --as=jane` | **Forbidden**: `User "jane" cannot get resource "pods" in API group "" in the namespace "default"` |
+| `kubectl apply --dry-run=server -f ok.yaml --as=jane` | **Forbidden**: same error |
+| `kubectl apply --dry-run=server -f ok.yaml` (admin) | `pod/dr-ok created (server dry run)` |
+
+- A **server** dry-run is treated like the real request: RBAC and admission both apply.
+- `create ... --dry-run=client -o yaml` makes **no** API call, so RBAC does not apply.
+- **`apply --dry-run=client` is not free:** `apply` first does a `get` on the object, so it needs
+  that permission even in client mode.
+- Use `kubectl auth can-i <verb> <resource> --as=<user> -n <ns>` for the clean permission check.
+
 ## 5. Related flags
 
 ```bash
