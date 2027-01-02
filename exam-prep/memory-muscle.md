@@ -212,6 +212,24 @@ rules:
 | restart the apiserver after a restore | `mv /etc/kubernetes/manifests/kube-apiserver.yaml /root/ && sleep 15 && mv /root/kube-apiserver.yaml /etc/kubernetes/manifests/` |
 | etcdctl hangs with no error | add `--dial-timeout=5s` (missing/wrong TLS flags) |
 
+## Helm and Kustomize
+
+Detail: [`notes-helm-kustomize.md`](../domains/01-cluster-architecture/notes-helm-kustomize.md). Offline commands run on the host; install commands not yet run on the lab.
+
+| Goal | Line |
+|------|------|
+| Kustomize: print the result, change nothing | `k kustomize <dir>` |
+| Kustomize: build and apply / delete | `k apply -k <dir>` / `k delete -k <dir>` |
+| Helm: add repo, refresh, find a chart | `helm repo add <n> <url>` / `helm repo update` / `helm search repo <kw>` |
+| Helm: which settings can I change? | `helm show values <repo/chart>` |
+| Helm: preview without installing | `helm template <rel> <chart> --set k=v` / `helm install ... --dry-run` |
+| Helm: install into a new namespace | `helm install <rel> <repo/chart> -n <ns> --create-namespace --set k=v` (or `-f values.yaml`) |
+| Helm: what is installed (all namespaces) | `helm list -A` |
+| Helm: change a setting | `helm upgrade <rel> <chart> -n <ns> --set k=v` (add `--reuse-values` to keep the rest) |
+| Helm: history, undo | `helm history <rel> -n <ns>` / `helm rollback <rel> <rev> -n <ns>` |
+| Helm: remove | `helm uninstall <rel> -n <ns>` |
+| Helm: what did I override? | `helm get values <rel> -n <ns>` |
+
 ## Metrics (`kubectl top`, HPA)
 
 Detail: [`notes-troubleshooting.md` §6b](../domains/05-troubleshooting/notes-troubleshooting.md). Not yet run on the lab.
