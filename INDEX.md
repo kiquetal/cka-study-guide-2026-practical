@@ -49,6 +49,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | 🧪 | Lab: first cluster bring-up by hand | [`domains/01-cluster-architecture/labs/00-first-cluster-bringup.md`](domains/01-cluster-architecture/labs/00-first-cluster-bringup.md) |
 | 🧪 | Lab: configure a bare worker node + join | [`domains/01-cluster-architecture/labs/configuring-worker2.md`](domains/01-cluster-architecture/labs/configuring-worker2.md) |
 | 🧪 | Lab: user via CSR + kubeconfig + RBAC | [`domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md`](domains/01-cluster-architecture/labs/01-user-csr-and-kubeconfig.md) |
+| 🧪 | Lab: Helm + Kustomize practice steps, timed drills (offline parts verified) | [`domains/01-cluster-architecture/labs/03-helm-kustomize-practice.md`](domains/01-cluster-architecture/labs/03-helm-kustomize-practice.md) |
 | 🧪 | Lab: etcd snapshot save + restore (+ diagram) | [`domains/01-cluster-architecture/labs/02-etcd-backup-restore.md`](domains/01-cluster-architecture/labs/02-etcd-backup-restore.md) |
 | 📖 | Helm and Kustomize: charts, releases, values vs base, overlays, patches, exam card | [`domains/01-cluster-architecture/notes-helm-kustomize.md`](domains/01-cluster-architecture/notes-helm-kustomize.md) |
 | 📖 | Node maintenance: cordon vs drain vs uncordon vs taints, PDB (lab not run yet) | [`domains/01-cluster-architecture/notes-node-maintenance.md`](domains/01-cluster-architecture/notes-node-maintenance.md) |
