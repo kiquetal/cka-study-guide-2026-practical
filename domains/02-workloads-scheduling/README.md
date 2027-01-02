@@ -19,7 +19,7 @@ Where each official objective is covered. § = section number inside the note.
 | Understand application deployments and how to perform rolling updates and rollbacks | [`notes-workloads.md`](notes-workloads.md) §0, §1, §2 · [`strategies/`](strategies/README.md) (Recreate, RollingUpdate/maxSurge, blue/green, canary, `change-cause`; YAML in `strategies/yaml/`; not run on the lab yet) |
 | Use ConfigMaps and Secrets to configure applications | [`notes-workloads.md`](notes-workloads.md) §3 |
 | Configure workload autoscaling | [`notes-workloads.md`](notes-workloads.md) §1 (HPA, scale-to-zero), §7 |
-| Understand the primitives used to create robust, self-healing application deployments | [`notes-workloads.md`](notes-workloads.md) §0 (controllers), §5 (probes) |
+| Understand the primitives used to create robust, self-healing application deployments | [`notes-workloads.md`](notes-workloads.md) §0 (controllers), §5 (probes), §5b (sidecar containers vs init containers, [diagram](diagrams/01-sidecar-vs-init.png); verified on v1.37) |
 | Configure Pod admission and scheduling (limits, node affinity, etc.) | [`notes-workloads.md`](notes-workloads.md) §4 (requests/limits) · [`notes-taints-tolerations.md`](notes-taints-tolerations.md) (taints, nodeSelector, node affinity; §4 inter-pod affinity; §5b dedicated node) |
 
 ## Study material here
