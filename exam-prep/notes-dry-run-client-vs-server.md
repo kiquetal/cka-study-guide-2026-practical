@@ -95,11 +95,12 @@ With the cluster address pointed at nothing (`--server=https://127.0.0.1:9`), re
 | `kubectl run x --image=nginx --dry-run=client -o yaml` | **fails**: `couldn't get current server API group list ... connection refused` |
 | `kubectl apply --dry-run=client -f ok.yaml` | **fails**: `failed to download openapi` |
 | `kubectl apply --dry-run=client --validate=false -f ok.yaml` | **fails**: `unable to recognize "ok.yaml"`: kubectl needs the API to map the `kind` |
-| `kubectl apply --dry-run=server -f ok.yaml` | fails (expected) |
+| `kubectl apply --dry-run=server -f ok.yaml` | **fails, as it must**: the server mode has to ask the API server. Real error: `failed to download openapi: Get "https://127.0.0.1:9/openapi/v2...": connect: connection refused` |
 
 So "client" means *the object is not sent for validation or storage*, **not** "no network needed".
 Only some generators (`create deploy`) work fully offline. `kubectl run` and `apply` still talk to
-the API for discovery or the schema. If a dry-run hangs on an exam, check you can reach the cluster.
+the API for discovery or the schema. If a dry-run fails with `connection refused` or `failed to download openapi`, you are on the wrong
+context, the kubeconfig is wrong, or the API server is down: run `kubectl config current-context` first.
 
 ## 5. Related flags
 
