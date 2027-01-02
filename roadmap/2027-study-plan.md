@@ -56,7 +56,7 @@ Done when: you can solve any backlog item in under 7 minutes without hints.
 - [x] ServiceAccount + Role/RoleBinding + tokens → [`notes-serviceaccount-tokens.md`](../domains/01-cluster-architecture/notes-serviceaccount-tokens.md) (run on the lab 2026-12-28)
 - [ ] **Node maintenance**: cordon / drain / uncordon lab. Note written 2027-01-01 →
       [`notes-node-maintenance.md`](../domains/01-cluster-architecture/notes-node-maintenance.md); lab not run yet
-- [ ] Notes + lab: **Helm and Kustomize** (no notes yet)
+- [ ] **Helm and Kustomize**: note written 2027-01-01 → [`notes-helm-kustomize.md`](../domains/01-cluster-architecture/notes-helm-kustomize.md); Kustomize built offline, Helm install/upgrade/rollback still to run on the lab
 - [ ] Notes + lab: **CRDs and operators** (no notes yet)
 - [ ] Notes: **HA control plane** (no notes yet; concepts, stacked vs external etcd)
 - [ ] Extend notes: extension interfaces (CNI, CSI, CRI)
