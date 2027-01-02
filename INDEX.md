@@ -83,6 +83,7 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 |---|-----|------|
 | | Domain overview + objectives | [`domains/04-storage/README.md`](domains/04-storage/README.md) |
 | 📖 | Notes | [`domains/04-storage/notes-storage.md`](domains/04-storage/notes-storage.md) |
+| 📖 | Static vs dynamic provisioning, StorageClass, access modes (when to use which), emptyDir vs hostPath vs PVC, Filesystem vs Block (YAML validated, not run) | [`domains/04-storage/notes-storage-static-dynamic-modes.md`](domains/04-storage/notes-storage-static-dynamic-modes.md) |
 
 ## Exam prep (cross-domain)
 
@@ -145,4 +146,5 @@ navigation and fast inference. Legend: 🎯 exam scope · 🧪 hands-on lab ·
 | `kubectl top` fails, metrics-server x509 error | `domains/05-troubleshooting/notes-troubleshooting.md` §6b |
 | install software with Helm, customize YAML with Kustomize | `domains/01-cluster-architecture/notes-helm-kustomize.md` |
 | what apiVersion, apiGroups and the core group mean; which REST path a kubectl call uses | `domains/01-cluster-architecture/notes-api-groups-and-resources.md` |
+| who creates the PV, static vs dynamic, RWO vs RWX, emptyDir vs hostPath, StorageClass default | `domains/04-storage/notes-storage-static-dynamic-modes.md` |
 | fast kubectl one-liners for exam day | `exam-prep/memory-muscle.md` |
