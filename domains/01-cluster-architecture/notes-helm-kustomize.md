@@ -194,4 +194,6 @@ Many teams use both.
 5. How do you see what Helm *would* install without installing it? (Two ways.)
 6. A release is "missing". What is the first command you run?
 
+Hands-on steps to type from memory: [`labs/03-helm-kustomize-practice.md`](labs/03-helm-kustomize-practice.md).
+
 Back to [cluster architecture README](README.md) · [INDEX](../../INDEX.md).
