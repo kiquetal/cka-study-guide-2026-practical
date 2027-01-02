@@ -205,8 +205,10 @@ Mostly matters for **upgrades** (this domain) and troubleshooting after one.
   old cAdvisor flag is set (only `--housekeeping-interval` kept). Some metric series
   (`container_tasks_state`, `container_cpu_load_average_10s`) are gone — check
   dashboards. (Cross-ref: Troubleshooting "node NotReady / kubelet won't start".)
-- **Metrics API (`metrics.k8s.io`) reached v1** — underpins `kubectl top` /
-  metrics-server; stable now.
+- **Metrics API (`metrics.k8s.io`)** — underpins `kubectl top` / metrics-server. The metrics-server
+  chart 3.14.0 (app 0.9.0) still registers the APIService **`v1beta1.metrics.k8s.io`**, so the version
+  you see in a cluster is `v1beta1`. An earlier version of this note said "reached v1"; that is not
+  supported by the metrics-server chart or README. Check yours: `kubectl get apiservice v1beta1.metrics.k8s.io`.
 - **Node declared features (GA)** — during a mixed-version upgrade, the scheduler
   only places feature-using Pods on nodes that advertise support (fewer
   "scheduled but failing" surprises).
