@@ -271,11 +271,20 @@ Detail: [`notes-troubleshooting.md` §6b](../domains/05-troubleshooting/notes-tr
 
 ## Storage (10%)
 
+Detail: [`notes-storage-static-dynamic-modes.md`](../domains/04-storage/notes-storage-static-dynamic-modes.md). Commands below not yet run on the lab.
+
+
 | Goal | Line |
 |------|------|
 | PVCs and their PVs/status | `k get pvc,pv` |
 | Why PVC Pending (events) | `k describe pvc <name>` |
 | StorageClasses | `k get sc` |
+| Default class? (`(default)` next to the name) | `k get sc` |
+| Make a class the default | `k patch sc <name> -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` |
+| Keep the data when the PVC goes | `k patch pv <pv> -p '{"spec":{"persistentVolumeReclaimPolicy":"Retain"}}'` |
+| Which PV does a PVC use? | `k get pvc <c> -o jsonpath='{.spec.volumeName}'` |
+| PV says `Released`: why no rebind | Retain keeps the old `claimRef`; clear it or make a new PV |
+| Fields of a PV/PVC | `k explain pv.spec` / `k explain pvc.spec` |
 
 ## Imperative time-savers
 
