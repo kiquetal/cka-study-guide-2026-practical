@@ -14,9 +14,9 @@ Where each official objective is covered. § = section number inside the note.
 
 | Objective | Covered in |
 |-----------|------------|
-| Implement storage classes and dynamic volume provisioning | [`notes-storage.md`](notes-storage.md) §1, §5 |
-| Configure volume types, access modes, and reclaim policies | [`notes-storage.md`](notes-storage.md) §2, §3 |
-| Manage persistent volumes and persistent volume claims | [`notes-storage.md`](notes-storage.md) §0, §1, §4, §6 |
+| Implement storage classes and dynamic volume provisioning | [`notes-storage.md`](notes-storage.md) §1, §5 · [`notes-storage-static-dynamic-modes.md`](notes-storage-static-dynamic-modes.md) §1 (who creates what), §2 (StorageClass), §7 (lab has no provisioner) |
+| Configure volume types, access modes, and reclaim policies | [`notes-storage.md`](notes-storage.md) §2, §3 · [`notes-storage-static-dynamic-modes.md`](notes-storage-static-dynamic-modes.md) §4 (access modes: when to use which), §5 (emptyDir vs hostPath vs PVC), §6 (Filesystem vs Block) |
+| Manage persistent volumes and persistent volume claims | [`notes-storage.md`](notes-storage.md) §0, §1, §4, §6 · [`notes-storage-static-dynamic-modes.md`](notes-storage-static-dynamic-modes.md) §3 (binding rules), §8 (static PV lab, not run) |
 
 ## Study material here
 
