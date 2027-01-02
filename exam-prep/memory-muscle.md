@@ -117,6 +117,9 @@ Detail: [`notes-netshoot.md`](../domains/03-services-networking/notes-netshoot.m
 | Can jane? (allowed → yes) | `k auth can-i list replicasets.apps --as=jane -n dev` |
 | Can jane? (not granted → no) | `k auth can-i delete pods --as=jane -n dev` |
 | Can a ServiceAccount? | `k auth can-i list pods --as=system:serviceaccount:dev:build -n dev` |
+| Can jane read logs? (a subresource) | `k auth can-i get pods --subresource=log --as=jane -n dev` |
+| Can jane exec? | `k auth can-i create pods --subresource=exec --as=jane -n dev` |
+| Everything jane can do (subresources are separate rows) | `k auth can-i --list --as=jane -n dev` |
 | Can a group? | `k auth can-i list pods --as=jane --as-group=devs -n dev` |
 | Everything jane can do | `k auth can-i --list --as=jane -n dev` |
 | Script check (exit 0 = yes) | `k auth can-i get pods --as=jane -n dev --quiet; echo $?` |
