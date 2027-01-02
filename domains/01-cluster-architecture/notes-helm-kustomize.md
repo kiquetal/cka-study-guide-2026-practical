@@ -9,8 +9,11 @@ or change something. Speed with a handful of commands decides it.
   `kubectl kustomize` (kubectl v1.30, Kustomize v5.0.4). The output below is real.
 - **Helm, offline commands** (`create`, `lint`, `template`, `show values`): run on the host
   with Helm v4.1.0. Output real.
-- **Not run:** `helm install/upgrade/rollback/uninstall`, `kubectl apply -k`. They need a
-  cluster. The VMs were off. Marked *(not run)*.
+- **Run on the kubeadm lab (2027-01-02, Helm v4.1.0, Kubernetes v1.37.1):** `helm install`, `upgrade`,
+  `history`, `get values`, `rollback` with the `examples/hello-world` chart. Findings are in the
+  lab file. A rollback creates a new revision; an upgrade without `--reuse-values` resets unset
+  values to the chart defaults (`replicaCount` fell back to 1).
+- **Not run yet:** `helm uninstall`, `kubectl apply -k`. Marked *(not run)*.
 - Host Helm is **v4.1.0**. I did not verify which Helm major version the exam uses. The commands
   in this note are the common ones; check `helm --help` if a flag is rejected.
 
@@ -183,7 +186,10 @@ Many teams use both.
 - On the exam, the docs (helm.sh and kubernetes.io) may be open. Confirm which sites are allowed
   on the current candidate handbook.
 - `helm upgrade` without `--reuse-values` resets unspecified values to the chart defaults. Pass the
-  values you want to keep (`-f` or `--reuse-values`).
+  values you want to keep (`-f` or `--reuse-values`). **Seen on the lab:** the upgrade with only
+  `--set image.tag=1.27` took `replicaCount` from 3 back to the default 1.
+- Helm v4.1.0 also has `--reset-then-reuse-values` (new chart defaults, then your last values, then
+  your overrides). Check `helm upgrade --help`.
 
 ## 6. Self-test
 
