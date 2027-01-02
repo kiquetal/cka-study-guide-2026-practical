@@ -231,6 +231,24 @@ Detail: [`notes-helm-kustomize.md`](../domains/01-cluster-architecture/notes-hel
 | Helm: remove | `helm uninstall <rel> -n <ns>` |
 | Helm: what did I override? | `helm get values <rel> -n <ns>` |
 
+### Helm name decoder (drill: cover the right column)
+
+```
+ helm upgrade  hw   examples/hello-world   -n hw   --reuse-values --set k=v
+               rel  repo / chart           ns
+```
+
+| Word in the command | Means | Find it with |
+|---------------------|-------|--------------|
+| `<rel>` (`hw`) | the release you installed | `helm list -A` (1st column) |
+| `<repo>` (`examples`) | the repo nickname | `helm repo list` |
+| `<chart>` (`hello-world`) | the package in that repo | `helm search repo <repo>` |
+| `<repo/chart>` | used by `install` and `upgrade` | `helm search repo <keyword>` |
+| `-n <ns>` | the release's namespace | `helm list -A` (2nd column) |
+
+> `install` and `upgrade` need `rel` + `repo/chart`. Everything else (`status`, `history`,
+> `get values`, `rollback`, `uninstall`) needs only `rel` + `-n`.
+
 ## Metrics (`kubectl top`, HPA)
 
 Detail: [`notes-troubleshooting.md` §6b](../domains/05-troubleshooting/notes-troubleshooting.md). Not yet run on the lab.
