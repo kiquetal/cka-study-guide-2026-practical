@@ -155,6 +155,33 @@ helm uninstall rel -n web                              # remove the release
 - Helm keeps release data as Secrets in the release's namespace (`kubectl get secret -n web`
   shows `sh.helm.release.v1...`). This is how `history` and `rollback` work. Not run.
 
+### Decoder: what goes in `<rel>`, `<repo/chart>` and `<ns>`
+
+```
+ helm upgrade  hw   examples/hello-world   -n hw    --reuse-values --set replicaCount=3
+               │    │        │              │
+               │    │        │              └ NAMESPACE where the release lives
+               │    │        └ CHART  = <repo>/<chart>
+               │    └ REPO name (you chose it in: helm repo add examples <url>)
+               └ RELEASE name (you chose it in: helm install hw ...)
+```
+
+| Placeholder | Meaning | You choose it when... | Lab value | How to find it later |
+|-------------|---------|------------------------|-----------|----------------------|
+| `<rel>` | release = one installed copy | `helm install <rel> ...` | `hw` | `helm list -A` (first column) |
+| `<repo>` | the chart repo's nickname | `helm repo add <repo> <url>` | `examples` | `helm repo list` |
+| `<chart>` | the package inside the repo | (the repo decides) | `hello-world` | `helm search repo <repo>` |
+| `<repo/chart>` | both, joined by `/` | | `examples/hello-world` | `helm search repo <keyword>` (NAME column) |
+| `<ns>` | namespace of the release | `-n <ns>` at install | `hw` | `helm list -A` (second column) |
+
+- **Where each appears:** `install`, `upgrade` need `<rel>` and `<repo/chart>`. `list`, `status`,
+  `history`, `get values`, `rollback`, `uninstall` need only `<rel>` (and `-n <ns>`).
+- **The release name shows up in the objects it creates:** Deployment `hw-hello-world` =
+  `<rel>-<chart>` (seen on the lab).
+- **Same chart, many releases:** `helm install a examples/hello-world` and
+  `helm install b examples/hello-world` are two independent releases.
+- **"I cannot find my release":** you forgot `-n`. Run `helm list -A`.
+
 ## 4. Side by side
 
 | | Kustomize | Helm |
